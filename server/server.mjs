@@ -16,6 +16,7 @@ import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import crypto from "node:crypto";
+import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -383,7 +384,12 @@ const MIME = {
   ".woff2": "font/woff2",
   ".svg": "image/svg+xml",
   ".ico": "image/x-icon",
+  ".txt": "text/plain; charset=utf-8",
 };
+
+// Nén sẵn những loại này (Phaser 1,5 MB -> ~350 KB, quan trọng với 4G)
+const COMPRESSIBLE = new Set([".html", ".js", ".mjs", ".css", ".json", ".svg", ".txt"]);
+const gzipCache = new Map();   // file -> { mtimeMs, buf }
 
 const PAGES = {
   "/": "index.html",
@@ -392,14 +398,16 @@ const PAGES = {
   "/host": "host.html",
 };
 
+// Đường dẫn không bao giờ được phục vụ (có đáp án đúng, docx gốc, mã nguồn nội bộ)
+const BLOCKED = /^\/(data|source|server|tools|research)(\/|$)/i;
+
 function serveStatic(req, res) {
   const url = new URL(req.url, "http://x");
   let rel = decodeURIComponent(url.pathname);
   if (PAGES[rel]) rel = "/" + PAGES[rel];
 
-  // Chặn đọc thẳng những đường dẫn không bao giờ được phục vụ
-  // (file câu hỏi có đáp án đúng, docx gốc, tài liệu nội bộ).
-  if (/^\/(data|source|server|tools|research)(\/|$)/i.test(rel)) {
+  // Chặn đọc thẳng những đường dẫn không bao giờ được phục vụ.
+  if (BLOCKED.test(rel)) {
     res.writeHead(404, { "content-type": "text/plain; charset=utf-8" }).end("404");
     return;
   }
@@ -409,17 +417,49 @@ function serveStatic(req, res) {
     res.writeHead(403).end("forbidden");
     return;
   }
+
   fs.stat(file, (err, st) => {
     if (err || !st.isFile()) {
       res.writeHead(404, { "content-type": "text/plain; charset=utf-8" }).end("404");
       return;
     }
-    res.writeHead(200, {
-      "content-type": MIME[path.extname(file).toLowerCase()] || "application/octet-stream",
-      "cache-control": rel.endsWith(".html") ? "no-store" : "public, max-age=300",
-      "content-length": st.size,
+
+    const ext = path.extname(file).toLowerCase();
+    const type = MIME[ext] || "application/octet-stream";
+    const etag = `W/"${st.size}-${Math.floor(st.mtimeMs)}"`;
+    const cache = rel.endsWith(".html") ? "no-store" : "public, max-age=600";
+    const headers = { "content-type": type, "cache-control": cache, etag, vary: "Accept-Encoding" };
+
+    // Trình duyệt đã có bản này -> 304, không gửi lại thân
+    if (req.headers["if-none-match"] === etag) {
+      res.writeHead(304, headers).end();
+      return;
+    }
+
+    const wantsGzip = /\bgzip\b/.test(req.headers["accept-encoding"] || "");
+    if (!wantsGzip || !COMPRESSIBLE.has(ext)) {
+      res.writeHead(200, { ...headers, "content-length": st.size });
+      fs.createReadStream(file).pipe(res);
+      return;
+    }
+
+    const hit = gzipCache.get(file);
+    if (hit && hit.mtimeMs === st.mtimeMs) {
+      res.writeHead(200, { ...headers, "content-encoding": "gzip", "content-length": hit.buf.length });
+      res.end(hit.buf);
+      return;
+    }
+
+    fs.readFile(file, (readErr, buf) => {
+      if (readErr) {
+        res.writeHead(500, { "content-type": "text/plain; charset=utf-8" }).end("500");
+        return;
+      }
+      const gz = zlib.gzipSync(buf, { level: 9 });
+      gzipCache.set(file, { mtimeMs: st.mtimeMs, buf: gz });
+      res.writeHead(200, { ...headers, "content-encoding": "gzip", "content-length": gz.length });
+      res.end(gz);
     });
-    fs.createReadStream(file).pipe(res);
   });
 }
 

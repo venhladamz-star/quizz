@@ -159,6 +159,55 @@ async function main() {
   const raw = JSON.stringify(r1);
   ok("payload không có trường đáp án", !/"correct"\s*:\s*\d/.test(raw), raw.slice(0, 120));
 
+  /* ------------------------------- G. bằng điểm thì ai tới trước thắng */
+  console.log("\nG. Xếp hạng khi bằng điểm");
+  await api("host.reset", { key: KEY });
+  const g1 = await api("join", { name: "Nguoi Truoc" });
+  const g2 = await api("join", { name: "Nguoi Sau" });
+  await api("host.start", { key: KEY });
+
+  async function oneCorrect(token) {
+    const n = await api("next", { token });
+    const q = byStem.get(n.encounter.stem);
+    return api("answer", { token, encounterId: n.encounter.id, choice: q.correct });
+  }
+
+  await oneCorrect(g1.token);          // 1 điểm, tới trước
+  await sleep(60);
+  await oneCorrect(g2.token);          // 1 điểm, tới sau
+
+  const gb = await api("board");
+  ok("hai người cùng 1 điểm", gb.players[0].score === 1 && gb.players[1].score === 1,
+    JSON.stringify(gb.players.map((x) => x.score)));
+  ok("người đạt điểm sớm hơn xếp trên",
+    gb.players[0].name === "Nguoi Truoc" && gb.players[1].name === "Nguoi Sau",
+    gb.players.map((x) => `${x.name}@${x.scoreAt}`).join(" | "));
+
+  /* --------------------------------------- H. không lặp câu */
+  console.log("\nH. Không lặp câu trong cùng một cấp");
+  await api("host.reset", { key: KEY });
+  const h1 = await api("join", { name: "Khong Lap" });
+  await api("host.start", { key: KEY });
+
+  const level1 = [];
+  const seenIds = new Set();
+  let dupes = 0;
+  for (let i = 0; i < 26; i += 1) {
+    const n = await api("next", { token: h1.token });
+    if (!n.ok || !n.encounter) break;
+    const enc = n.encounter;
+    if (enc.level === 1) {
+      const id = byStem.get(enc.stem).id;
+      if (seenIds.has(id)) dupes += 1;
+      seenIds.add(id);
+    }
+    const q = byStem.get(enc.stem);
+    const a = await api("answer", { token: h1.token, encounterId: enc.id, choice: q.correct });
+    if (!a.ok || a.over) break;
+  }
+  ok(`26 trận, không câu Quái 1 nào lặp (${seenIds.size} câu khác nhau)`, dupes === 0, `lặp ${dupes} lần`);
+  ok("số câu Quái 1 khác nhau >= 15", seenIds.size >= 15, String(seenIds.size));
+
   await api("host.reset", { key: KEY });
 
   console.log(`\n${pass} pass, ${fail} fail`);
