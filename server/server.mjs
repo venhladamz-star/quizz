@@ -24,8 +24,18 @@ const ROOT = path.resolve(__dirname, "..");
 const APP = path.join(ROOT, "app");
 
 const PORT = Number(process.env.PORT || 8080);
-const HOST_CODE = process.env.HOST_CODE || "0001";
+
+// Mã điều khiển: KHÔNG bao giờ mặc định về 0001 (mã ai cũng đoán được).
+//  - Có biến môi trường HOST_CODE  -> dùng mã đó.
+//  - Không có                     -> sinh mã ngẫu nhiên cho lần chạy này và in ra log.
+// Nhờ vậy bản deploy công khai không bao giờ ở trạng thái "cửa mở".
+const RAW_HOST_CODE = String(process.env.HOST_CODE || "").trim();
+const HOST_CODE_GENERATED = RAW_HOST_CODE.length === 0;
+const HOST_CODE = HOST_CODE_GENERATED
+  ? crypto.randomBytes(9).toString("base64url")   // 12 ký tự, ~72 bit
+  : RAW_HOST_CODE;
 const HOST_HASH = crypto.createHash("sha256").update(HOST_CODE).digest("hex");
+
 const TARGET = Number(process.env.TARGET || 30);
 const LIMIT_MS = Number(process.env.LIMIT_MS || 15000);
 const LEVEL_NAMES = { 1: "Nhớt", 2: "Quỷ lửa", 3: "Trùm" };
@@ -497,6 +507,9 @@ const server = http.createServer(async (req, res) => {
         target: TARGET,
         uptime: Math.round(process.uptime()),
         pid: process.pid,
+        // Cho biết mã điều khiển là do cấu hình hay do máy tự sinh.
+        // KHÔNG bao giờ trả chính mã ra.
+        hostCodeGenerated: HOST_CODE_GENERATED,
       });
       res.writeHead(200, {
         "content-type": "application/json; charset=utf-8",
@@ -559,5 +572,22 @@ server.listen(PORT, "0.0.0.0", () => {
   console.log(`  Máy này:      http://localhost:${PORT}`);
   for (const ip of lanAddresses()) console.log(`  Điện thoại:   http://${ip}:${PORT}`);
   console.log(`  Bảng xếp hạng: http://localhost:${PORT}/board`);
-  console.log(`  Điều khiển:    http://localhost:${PORT}/host  (mã ${HOST_CODE === "0001" ? "0001" : "***"})\n`);
+
+  if (HOST_CODE_GENERATED) {
+    console.log("");
+    console.log("  ⚠  CHƯA ĐẶT HOST_CODE — đã sinh mã ngẫu nhiên cho lần chạy này:");
+    console.log(`     MÃ ĐIỀU KHIỂN: ${HOST_CODE}`);
+    console.log("     Mã này đổi mỗi lần khởi động. Đặt biến môi trường HOST_CODE");
+    console.log("     để có mã cố định (và không phải đọc log mỗi lần deploy).");
+    console.log("");
+  } else {
+    const weak = HOST_CODE === "0001" || HOST_CODE.length < 6;
+    console.log(`  Điều khiển:    http://localhost:${PORT}/host  (mã: ${weak ? HOST_CODE : "***"})`);
+    if (weak) {
+      console.log("");
+      console.log(`  ⚠  HOST_CODE đang quá yếu ("${HOST_CODE}"). Hãy đổi sang mã >= 8 ký tự:`);
+      console.log("     ai đoán được mã này có thể xoá bảng xếp hạng giữa giờ.");
+    }
+  }
+  console.log("");
 });

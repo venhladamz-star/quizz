@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const BASE = (process.argv[2] || process.env.BASE || "").replace(/\/+$/, "");
-const KEY = process.argv[3] || process.env.HOST_CODE || "0001";
+const KEY = process.argv[3] || process.env.HOST_CODE || "";
 
 if (!BASE) {
   console.error("Dùng: node tools/run-remote.mjs https://ten.onrender.com [ma-host]");

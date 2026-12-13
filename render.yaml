@@ -15,7 +15,9 @@ services:
         value: "20"
       # Đổi mã này sau khi tạo service (Dashboard → Environment).
       - key: HOST_CODE
-        sync: false
+        # Render tự sinh một chuỗi ngẫu nhiên mạnh, cất trong dashboard.
+        # Không nằm trong repo, không phải 0001. Xem giá trị ở Environment.
+        generateValue: true
       - key: TARGET
         value: "30"
       - key: LIMIT_MS

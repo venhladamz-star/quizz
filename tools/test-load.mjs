@@ -13,7 +13,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const BASE = (process.env.BASE || "http://127.0.0.1:8181").replace(/\/+$/, "");
-const KEY = process.env.HOST_CODE || "0001";
+const KEY = process.env.HOST_CODE || "test-code-4821";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const questions = JSON.parse(fs.readFileSync(path.join(HERE, "..", "data", "questions.json"), "utf8"));
 const byStem = new Map(questions.map((q) => [q.stem, q]));

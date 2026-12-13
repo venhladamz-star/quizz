@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const BASE = process.env.BASE || "http://127.0.0.1:8181";
-const KEY = process.env.HOST_CODE || "0001";
+const KEY = process.env.HOST_CODE || "test-code-4821";
 const SHOTS = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "shots");
 
 async function api(action, payload = {}) {
@@ -99,6 +99,27 @@ for (const p of paths) {
   if (res.status === 200) badPaths.push(`${p} -> 200`);
 }
 check("không đọc được file nội bộ qua HTTP", badPaths.length === 0, badPaths.join(", "));
+
+/* ------------------------------------- mã điều khiển không được mặc định */
+// 0001 là mã cũ, ai cũng đoán được. Sau khi sửa, server phải TỪ CHỐI nó
+// (trừ khi người vận hành cố tình đặt HOST_CODE=0001 — khi đó họ đã được cảnh báo).
+const legacy = [
+  ["host.start", { key: "0001" }],
+  ["host.end", { key: "0001" }],
+  ["host.reset", { key: "0001" }],
+  ["host.state", { key: "0001" }],
+];
+for (const [action, payload] of legacy) {
+  const r = await api(action, payload);
+  check(`${action} với mã cũ 0001 bị từ chối`, r.ok === false && r.code === "BAD_KEY",
+    JSON.stringify(r).slice(0, 80));
+}
+
+const health = await (await fetch(`${BASE}/health`)).json();
+check("/health khai báo mã là do máy sinh hay do cấu hình",
+  typeof health.hostCodeGenerated === "boolean", String(health.hostCodeGenerated));
+check("/health KHÔNG trả mã điều khiển",
+  !JSON.stringify(health).match(/hostCode"|host_code"|"key"/), JSON.stringify(health).slice(0, 120));
 
 /* ------------------------------------------- tên trùng / quá dài */
 const longName = "x".repeat(40);

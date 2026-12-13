@@ -8,7 +8,7 @@
  */
 
 const BASE = process.env.BASE || "http://127.0.0.1:8178";
-const KEY = process.env.HOST_CODE || "0001";
+const KEY = process.env.HOST_CODE || "test-code-4821";
 
 import fs from "node:fs";
 import path from "node:path";

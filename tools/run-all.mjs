@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, "..");
-const KEY = process.env.HOST_CODE || "0001";
+const KEY = process.env.HOST_CODE || "test-code-4821";
 
 const NORMAL = { port: 8181, limit: "15000" };
 const FAST = { port: 8180, limit: "1500" };
