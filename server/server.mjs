@@ -492,7 +492,10 @@ const server = http.createServer(async (req, res) => {
         game: S.game.status,
         players: S.players.size,
         questions: QUESTIONS.length,
+        limitMs: LIMIT_MS,
+        target: TARGET,
         uptime: Math.round(process.uptime()),
+        pid: process.pid,
       });
       res.writeHead(200, {
         "content-type": "application/json; charset=utf-8",

@@ -40,10 +40,12 @@ Giữ ấm 24/7 (tuỳ chọn): tạo một monitor miễn phí ở https://cron
 
 | Host | Cách làm | Ghi chú |
 |---|---|---|
-| **Koyeb** | New → Web service → Dockerfile | free tier, có thể ngủ |
 | **Railway** | New project → Deploy from repo | có $5 dùng thử, sau đó trả phí |
-| **Fly.io** | `fly launch` (dùng `Dockerfile`) | cần thẻ, free allowance nhỏ |
-| **VPS bất kỳ** | `docker build -t dtn . && docker run -p 80:8080 dtn` | kiểm soát hoàn toàn |
+| **Koyeb** | New → Web service → Buildpack (Node) | free tier, có thể ngủ |
+| **VPS bất kỳ** | `git clone` → `PORT=80 node server/server.mjs` (hoặc dùng pm2) | kiểm soát hoàn toàn |
+
+> Bản này **không kèm Dockerfile** vì máy phát triển không có Docker để kiểm chứng.
+> Nếu bạn chọn host bắt buộc Docker, nói mình thêm lại kèm test build thật.
 
 ### Sau khi có link
 
@@ -219,6 +221,7 @@ node tools/test-finish.mjs    # kết thúc khi đang chơi + reboot khi đang c
 node tools/test-resume.mjs    # F5 giữ điểm, 2 tab, hết giờ tự nộp
 node tools/test-links.mjs     # không có request 404 / lỗi JS, font nạp đúng
 node tools/test-security.mjs  # XSS qua tên, đường dẫn nội bộ, API rác
+node tools/test-4g.mjs        # Pixel 7 + mạng 4G bị bóp: đo dung lượng và độ trễ
 ```
 
 Chạy tất cả:

@@ -43,6 +43,14 @@ async function main() {
   const questions = JSON.parse(fs.readFileSync(QUESTIONS_FILE, "utf8"));
   const byStem = new Map(questions.map((q) => [q.stem, q]));
 
+  // Kiểm tra server đang chạy đúng cấu hình thời gian, tránh kết luận sai.
+  const health = await (await fetch(`${BASE}/health`)).json();
+  if (String(health.limitMs) !== String(LIMIT)) {
+    console.error(`Server ở ${BASE} có limitMs=${health.limitMs}, test cần ${LIMIT}.`);
+    console.error("Bật server bằng: LIMIT_MS=1500 node server/server.mjs");
+    process.exit(1);
+  }
+
   await api("host.reset", { key: KEY });
 
   /* ---------------------------------------------------- A. tên trùng */
