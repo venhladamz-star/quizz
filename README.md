@@ -259,8 +259,12 @@ node tools/test-reboot.mjs    # nút Reboot trên bảng xếp hạng
 node tools/test-finish.mjs    # kết thúc khi đang chơi + reboot khi đang chờ
 node tools/test-resume.mjs    # F5 giữ điểm, 2 tab, hết giờ tự nộp
 node tools/test-links.mjs     # không có request 404 / lỗi JS, font nạp đúng
-node tools/test-security.mjs  # XSS qua tên, đường dẫn nội bộ, API rác
+node tools/test-security.mjs  # XSS qua tên, đường dẫn nội bộ, API rác, mã 0001 bị chặn
 node tools/test-4g.mjs        # Pixel 7 + mạng 4G bị bóp: đo dung lượng và độ trễ
+node tools/test-load.mjs      # 40 người vào cùng lúc, tranh chấp mốc 30 điểm
+node tools/test-device.mjs    # màn hình chọn thiết bị, 2 bố cục
+node tools/test-viewports.mjs # 10 khổ màn hình + toàn vẹn chữ tiếng Việt
+node tools/test-failclosed.mjs# không đặt HOST_CODE -> sinh mã ngẫu nhiên, 0001 bị chặn
 ```
 
 Chạy tất cả:

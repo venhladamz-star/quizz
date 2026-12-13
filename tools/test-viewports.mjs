@@ -88,19 +88,26 @@ for (const vp of VIEWPORTS) {
       answersBelowFold: answers.filter((r) => r.bottom > vh + 1).length,
       answerCount: answers.length,
       minTap: answers.length ? Math.min(...answers.map((r) => r.height)) : 0,
+      overflowPx: answers.length ? Math.round(Math.max(...answers.map((r) => r.bottom)) - vh) : 0,
+      stemLen: (document.getElementById("qstem")?.textContent || "").length,
+      cardH: Math.round(document.getElementById("qcard")?.getBoundingClientRect().height || 0),
+      arenaH: Math.round(document.getElementById("shell")?.getBoundingClientRect().height || 0),
     };
   });
 
-  // Đo tối đa 3 lần, lấy lần cuối (bố cục có thể nhích 1 nhịp khi ảnh cuối tải xong)
+  // Đo tới khi bố cục ổn định (tối đa 6 s) — dưới tải nặng máy chậm render hơn,
+  // đo một lần sẽ ra kết quả sai.
   let m = await measure();
-  for (let i = 0; i < 2 && m.answersBelowFold > 0; i += 1) {
-    await page.waitForTimeout(500);
+  const deadline = Date.now() + 6000;
+  while (m.answersBelowFold > 0 && Date.now() < deadline) {
+    await page.waitForTimeout(300);
     m = await measure();
   }
 
   check("không tràn ngang", m.overflowX <= 1, `tràn ${m.overflowX}px`);
   check("có đủ 4 đáp án", m.answerCount === 4, String(m.answerCount));
-  check("cả 4 đáp án nằm trong màn hình", m.answersBelowFold === 0, `${m.answersBelowFold} nút dưới màn hình`);
+  check("cả 4 đáp án nằm trong màn hình", m.answersBelowFold === 0,
+    `${m.answersBelowFold} nút dưới màn hình | tràn ${m.overflowPx}px | câu ${m.stemLen} ký tự | card ${m.cardH}px | arena ${m.arenaH}px`);
   check("nút đáp án >= 48px để chạm", m.minTap >= 48, `${m.minTap.toFixed(0)}px`);
 
   const want = vp.dev === "phone" ? [480, 400] : [960, 340];

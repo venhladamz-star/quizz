@@ -128,6 +128,7 @@ async function main() {
     ["test-load.mjs", envN],
     ["test-device.mjs", envN],
     ["test-viewports.mjs", envN],
+    ["test-failclosed.mjs", envN],
   ];
 
   const results = [];
