@@ -67,9 +67,12 @@ for (const vp of VIEWPORTS) {
   page.on("pageerror", (e) => errs.push(String(e).slice(0, 120)));
   await page.goto(`${BASE}/play.html`, { waitUntil: "networkidle" });
   await page.waitForSelector(".ans", { timeout: 15000 });
-  await page.waitForTimeout(700);
+  // Font thay đổi chiều cao chữ -> đợi font xong rồi mới đo, nếu không kết quả
+  // sẽ chập chờn giữa các lần chạy (đã gặp trên mạng chậm).
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(900);
 
-  const m = await page.evaluate(() => {
+  const measure = () => page.evaluate(() => {
     const doc = document.documentElement;
     const c = document.querySelector("#shell canvas");
     const answers = [...document.querySelectorAll(".ans")].map((b) => b.getBoundingClientRect());
@@ -82,6 +85,13 @@ for (const vp of VIEWPORTS) {
       minTap: answers.length ? Math.min(...answers.map((r) => r.height)) : 0,
     };
   });
+
+  // Đo tối đa 3 lần, lấy lần cuối (bố cục có thể nhích 1 nhịp khi ảnh cuối tải xong)
+  let m = await measure();
+  for (let i = 0; i < 2 && m.answersBelowFold > 0; i += 1) {
+    await page.waitForTimeout(500);
+    m = await measure();
+  }
 
   check("không tràn ngang", m.overflowX <= 1, `tràn ${m.overflowX}px`);
   check("có đủ 4 đáp án", m.answerCount === 4, String(m.answerCount));
