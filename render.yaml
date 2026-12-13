@@ -9,7 +9,7 @@ services:
     buildCommand: npm install --omit=dev
     startCommand: node server/server.mjs
     healthCheckPath: /health
-    autoDeploy: true
+    autoDeployTrigger: commit
     envVars:
       - key: NODE_VERSION
         value: "20"
