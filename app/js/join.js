@@ -22,10 +22,12 @@
     joinHead.hidden = false;
     if (rulesCard) rulesCard.hidden = false;
     deviceName.textContent = LABEL[Device.current] || Device.current;
+    document.body.dataset.step = "join";
     nameEl.focus();
   }
 
   function showPick() {
+    document.body.dataset.step = "pick";
     pickEl.hidden = false;
     joinCard.hidden = true;
     joinHead.hidden = true;
