@@ -649,6 +649,12 @@ table.board tr.top3 { background: linear-gradient(180deg, #3a2a25, #26201d); }
 .lobby { max-width: 620px; display: flex; flex-direction: column; gap: 14px; }
 /* Ở bước chọn thiết bị thì canh giữa dọc cho đỡ trống */
 body[data-step="pick"] .lobby { min-height: calc(100svh - 32px); justify-content: center; }
+body[data-step="pick"] {
+  background-image:
+    radial-gradient(820px 420px at 50% 16%, rgba(140, 110, 200, 0.20), transparent 68%),
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.035) 1px, transparent 0);
+  background-size: auto, 22px 22px;
+}
 
 .lobby-head { text-align: center; padding: 10px 0 4px; }
 .lobby-head h1 {
