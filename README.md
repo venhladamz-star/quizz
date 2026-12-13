@@ -126,6 +126,24 @@ Cloudflare thỉnh thoảng trả **429** (giới hạn tạm thời) — chạy
 
 ---
 
+## 2c. Chọn thiết bị (điện thoại / laptop)
+
+Lần đầu mở link, app hỏi **Laptop hay Điện thoại** rồi nhớ lựa chọn. Đổi lại được bằng
+liên kết *"đang chơi trên … · đổi thiết bị"* ở trang nhập tên.
+
+| | Điện thoại | Laptop |
+|---|---|---|
+| Nhận diện (khi chưa chọn) | con trỏ cảm ứng hoặc cạnh ngắn < 600px (Material 3 *compact*) | còn lại |
+| Khung sân đấu | 480 × 400 (tỉ lệ 1,2) | 960 × 340 (tỉ lệ 2,82) |
+| Đáp án | 1 cột, nút ≥ 52px | 2 cột, nút ≥ 62px |
+| Chiều cao sân tối đa | 28svh | 40svh |
+
+Dùng `svh` chứ không phải `vh`: trên điện thoại `100vh` tính cả phần bị thanh địa chỉ che,
+nên nút cuối dễ bị khuất; `svh` là chiều cao lúc thanh địa chỉ đang hiện, luôn vừa màn hình.
+
+Mọi trang đọc `document.documentElement.dataset.device`; mở thẳng `/play` mà chưa chọn
+thì app tự đoán.
+
 ## 3. Luật chơi
 
 | Trạng thái mỗi người | Ý nghĩa |
