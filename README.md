@@ -214,11 +214,31 @@ Biến môi trường (không cần, chỉ khi muốn đổi):
 | Biến | Mặc định | Ý nghĩa |
 |---|---|---|
 | `PORT` | `8080` | cổng |
-| `HOST_CODE` | `0001` | mã vào `/host` |
+| `HOST_CODE` | **không có mặc định** | mã vào `/host` |
 | `TARGET` | `30` | điểm kết thúc |
 | `LIMIT_MS` | `15000` | thời gian mỗi câu |
 
-Ví dụ: `HOST_CODE=2468 TARGET=20 node server/server.mjs`
+**`HOST_CODE` fail-closed:** nếu không đặt, server **sinh mã ngẫu nhiên 12 ký tự** cho
+lần chạy đó và in ra log. Không bao giờ rơi về `0001`.
+
+```
+⚠  CHƯA ĐẶT HOST_CODE — đã sinh mã ngẫu nhiên cho lần chạy này:
+   MÃ ĐIỀU KHIỂN: _O-ECCMFSkhn
+```
+
+Trên Render: **Environment → HOST_CODE**. Nếu để trống, mã nằm trong **Logs** (dòng
+"MÃ ĐIỀU KHIỂN") và đổi sau mỗi lần deploy — nên đặt hẳn một mã ≥ 8 ký tự.
+
+Mã quá yếu (`0001` hoặc < 6 ký tự) vẫn chạy nhưng in cảnh báo đỏ.
+
+Ví dụ: `HOST_CODE=lop-k66-2026 TARGET=20 node server/server.mjs`
+
+Kiểm tra nhanh bản deploy không còn nhận mã cũ:
+
+```bash
+node tools/check-live-code.mjs                    # mặc định trỏ domain Render
+BASE=https://... node tools/check-live-code.mjs
+```
 
 ---
 
