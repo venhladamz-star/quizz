@@ -1,0 +1,22 @@
+# Cấu hình deploy Render (miễn phí).
+# Render đọc file này khi bạn "New → Blueprint" và trỏ vào repo.
+services:
+  - type: web
+    name: dau-truong-trac-nghiem
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --omit=dev
+    startCommand: node server/server.mjs
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      # Đổi mã này sau khi tạo service (Dashboard → Environment).
+      - key: HOST_CODE
+        sync: false
+      - key: TARGET
+        value: "30"
+      - key: LIMIT_MS
+        value: "15000"

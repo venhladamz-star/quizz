@@ -1,0 +1,9 @@
+# không đưa lên git
+node_modules/
+tools/bin/
+tools/bin/public-url.txt
+shots/
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/

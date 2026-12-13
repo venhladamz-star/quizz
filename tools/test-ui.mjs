@@ -1,0 +1,155 @@
+﻿/**
+ * Kiểm tra giao diện bằng trình duyệt thật: vào phòng, chơi, chụp ảnh.
+ *   node tools/test-ui.mjs
+ * Yêu cầu: server chạy ở BASE (mặc định http://127.0.0.1:8181, giới hạn 15s/câu).
+ */
+import { chromium } from "playwright";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const BASE = process.env.BASE || "http://127.0.0.1:8181";
+const KEY = process.env.HOST_CODE || "0001";
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const SHOTS = path.join(HERE, "..", "shots");
+
+fs.mkdirSync(SHOTS, { recursive: true });
+
+async function api(action, payload = {}) {
+  const res = await fetch(`${BASE}/api`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ action, ...payload }),
+  });
+  return res.json();
+}
+
+const shot = (page, name) => page.screenshot({ path: path.join(SHOTS, `${name}.png`) });
+
+const out = { errors: [], console: [] };
+const browser = await chromium.launch();
+
+/* ---- 1. Trang vào trận ---- */
+const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+const page = await ctx.newPage();
+page.on("pageerror", (e) => out.errors.push(String(e).slice(0, 200)));
+page.on("console", (m) => { if (m.type() === "error") out.console.push(m.text().slice(0, 160)); });
+
+await api("host.reset", { key: KEY });
+await page.goto(BASE, { waitUntil: "domcontentloaded" });
+await page.waitForTimeout(500);
+await shot(page, "01-join");
+
+/* ---- 2. Vào phòng ---- */
+await page.fill("#name", "Lan K66");
+await page.click("#heroes .hero-pick:nth-child(2)");
+await page.click("#go");
+await page.waitForURL(/play\.html/, { timeout: 8000 });
+await page.waitForTimeout(1200);
+await shot(page, "02-waiting");
+
+/* ---- 3. Trùng tên bị chặn ---- */
+const ctx2 = await browser.newContext({ viewport: { width: 1000, height: 800 } });
+const p2 = await ctx2.newPage();
+await p2.goto(BASE, { waitUntil: "domcontentloaded" });
+await p2.waitForTimeout(400);
+await p2.fill("#name", "  lan   k66 ");
+await p2.click("#go");
+await p2.waitForTimeout(800);
+const dupText = await p2.locator("#err").innerText();
+out.dupText = dupText;
+out.dupRejected = /đã có người dùng/i.test(dupText);
+await shot(p2, "01b-dup-name");
+await ctx2.close();
+
+/* ---- 4. Bắt đầu, chơi 4 câu ---- */
+await api("host.start", { key: KEY });
+await page.reload({ waitUntil: "domcontentloaded" });
+await page.waitForSelector(".ans", { timeout: 10000 });
+await shot(page, "03-question");
+
+const questions = await (await fetch(`${BASE}/data/questions.json`)).json();
+const byStem = new Map(questions.map((q) => [q.stem, q]));
+
+const seen = [];
+for (let i = 0; i < 4; i += 1) {
+  await page.waitForSelector(".ans:not([disabled])", { timeout: 12000 });
+  const stem = (await page.locator("#qstem").innerText()).trim();
+  const tag = await page.locator("#tag").innerText();
+  const q = byStem.get(stem);
+  if (!q) { out.errors.push(`không tìm thấy câu: ${stem.slice(0, 60)}`); break; }
+  seen.push({ tag, stem: stem.slice(0, 46), correct: q.correct });
+
+  if (i === 0) await shot(page, "04-arena");
+  await page.locator(".ans").nth(q.correct).click();
+  await page.waitForTimeout(i === 0 ? 500 : 1400);
+  if (i === 0) await shot(page, "05-hit");
+  await page.waitForTimeout(1500);
+}
+
+out.answered = seen;
+out.score = await page.locator("#score").innerText();
+await shot(page, "06-after");
+
+/* ---- 4b. Thêm vài người chơi để bảng xếp hạng có hạng 2, 3 ---- */
+async function bot(name, target) {
+  const j = await api("join", { name });
+  if (!j.ok) { out.errors.push(`bot ${name}: ${j.error}`); return; }
+  for (let i = 0; i < 40; i += 1) {
+    const n = await api("next", { token: j.token });
+    if (!n.ok || !n.encounter || n.player.score >= target) break;
+    const q = byStem.get(n.encounter.stem);
+    const a = await api("answer", { token: j.token, encounterId: n.encounter.id, choice: q.correct });
+    if (!a.ok || a.over || a.player.score >= target) break;
+  }
+  return j.token;
+}
+
+await bot("Vy - K65", 7);
+await bot("Hùng - K66", 3);
+await bot("Trang - K65", 1);
+
+/* ---- 5. Bảng xếp hạng ---- */
+const board = await ctx.newPage();
+await board.goto(`${BASE}/board`, { waitUntil: "domcontentloaded" });
+await board.waitForTimeout(1200);
+await shot(board, "07-board");
+out.boardRows = await board.locator("#rows tr").count();
+out.boardText = (await board.locator("#rows").innerText()).replace(/\s+/g, " ").slice(0, 220);
+
+/* ---- 6. Điện thoại ---- */
+const phoneCtx = await browser.newContext({
+  viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
+});
+const phone = await phoneCtx.newPage();
+phone.on("pageerror", (e) => out.errors.push("phone: " + String(e).slice(0, 160)));
+await phone.goto(`${BASE}/board`, { waitUntil: "domcontentloaded" });
+await phone.waitForTimeout(1000);
+await shot(phone, "08-board-phone");
+
+const phone2Ctx = await browser.newContext({
+  viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
+});
+const phone2 = await phone2Ctx.newPage();
+phone2.on("pageerror", (e) => out.errors.push("phone2: " + String(e).slice(0, 160)));
+await phone2.goto(BASE, { waitUntil: "domcontentloaded" });
+await phone2.waitForTimeout(400);
+await phone2.fill("#name", "Minh - K66");
+await phone2.click("#go");
+await phone2.waitForURL(/play\.html/, { timeout: 8000 });
+await phone2.waitForSelector(".ans", { timeout: 12000 });
+await phone2.waitForTimeout(500);
+await shot(phone2, "09-play-phone");
+
+/* ---- 7. Kết thúc + Top 3 ---- */
+await api("host.end", { key: KEY });
+await board.waitForTimeout(1600);
+await shot(board, "10-winners");
+out.winnersShown = await board.locator("#winners").isVisible();
+out.podium = (await board.locator("#podium").innerText()).replace(/\s+/g, " ").slice(0, 220);
+
+await api("host.reset", { key: KEY });
+await browser.close();
+
+console.log(JSON.stringify(out, null, 1));
+if (out.errors.length) process.exitCode = 1;

@@ -1,0 +1,503 @@
+/**
+ * Đấu trường trắc nghiệm — máy chủ chấm điểm (server-authoritative).
+ *
+ * Chạy:  node server/server.mjs
+ * Mở:    http://localhost:8080
+ *
+ * Vì sao có server này: điểm và đồng hồ phải do server quyết định, không để
+ * trình duyệt tự tính. Cùng hợp đồng API với Supabase Edge Function
+ * (supabase/functions/api/index.ts), nên đổi backend chỉ cần sửa app/js/config.js.
+ *
+ * Không phụ thuộc thư viện ngoài. Node >= 18.
+ */
+
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import os from "node:os";
+import crypto from "node:crypto";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
+const APP = path.join(ROOT, "app");
+
+const PORT = Number(process.env.PORT || 8080);
+const HOST_CODE = process.env.HOST_CODE || "0001";
+const HOST_HASH = crypto.createHash("sha256").update(HOST_CODE).digest("hex");
+const TARGET = Number(process.env.TARGET || 30);
+const LIMIT_MS = Number(process.env.LIMIT_MS || 15000);
+const LEVEL_NAMES = { 1: "Nhớt", 2: "Quỷ lửa", 3: "Trùm" };
+
+/* ------------------------------------------------------------------ câu hỏi */
+
+const QUESTIONS = JSON.parse(
+  fs.readFileSync(path.join(APP, "data", "questions.json"), "utf8"),
+);
+const Q_BY_ID = new Map(QUESTIONS.map((q) => [q.id, q]));
+const POOLS = { 1: [], 2: [], 3: [] };
+for (const q of QUESTIONS) POOLS[q.level].push(q.id);
+
+if (QUESTIONS.length !== 60) {
+  console.warn(`[cảnh báo] cần 60 câu, đang có ${QUESTIONS.length}`);
+}
+
+/* ------------------------------------------------------------------- trạng thái */
+
+const S = {
+  game: { status: "lobby", target: TARGET, limitMs: LIMIT_MS, startedAt: null, endedAt: null },
+  players: new Map(),      // id -> player
+  byToken: new Map(),      // token -> id
+  byName: new Map(),       // nameKey -> id
+  encs: new Map(),         // id -> encounter
+  openByPlayer: new Map(), // playerId -> encounterId
+};
+
+const now = () => Date.now();
+const uuid = () => crypto.randomUUID();
+
+function shuffle(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/** Chuẩn hoá tên: bỏ khoảng trắng đầu/cuối, gộp khoảng trắng giữa, không phân biệt hoa/thường. */
+function nameKeyOf(name) {
+  return String(name || "").trim().replace(/\s+/g, " ").toLowerCase();
+}
+
+function makeDecks() {
+  const decks = {};
+  for (const level of [1, 2, 3]) decks[level] = { ids: shuffle(POOLS[level]), pos: 0 };
+  return decks;
+}
+
+function drawQuestion(p, level) {
+  const deck = p.decks[level];
+  if (deck.pos >= deck.ids.length) {
+    deck.ids = shuffle(deck.ids);
+    deck.pos = 0;
+  }
+  const id = deck.ids[deck.pos];
+  deck.pos += 1;
+  return Q_BY_ID.get(id);
+}
+
+function nextEnemy(p) {
+  if (p.count2 >= 3) return 3;
+  if (p.streak1 >= 3) return 2;
+  return 1;
+}
+
+/* ------------------------------------------------------------------ người chơi */
+
+function publicPlayer(p) {
+  return {
+    id: p.id,
+    name: p.name,
+    score: p.score,
+    streak1: p.streak1,
+    count2: p.count2,
+    scoreAt: p.scoreAt,
+    place: p.place,
+  };
+}
+
+function snapshot(p, extra = {}) {
+  return {
+    ok: true,
+    now: now(),
+    game: { ...S.game },
+    player: p ? publicPlayer(p) : null,
+    ...extra,
+  };
+}
+
+function joinPlayer(rawName) {
+  const name = String(rawName || "").trim().replace(/\s+/g, " ");
+  if (name.length < 2) return { error: "Tên phải có ít nhất 2 ký tự.", code: "NAME_SHORT" };
+  if (name.length > 24) return { error: "Tên tối đa 24 ký tự.", code: "NAME_LONG" };
+
+  const key = nameKeyOf(name);
+  if (S.byName.has(key)) {
+    return { error: `Tên "${name}" đã có người dùng. Chọn tên khác.`, code: "NAME_TAKEN" };
+  }
+  if (S.game.status === "over") {
+    return { error: "Ván đã kết thúc. Chờ giáo viên mở ván mới.", code: "GAME_OVER" };
+  }
+
+  const p = {
+    id: uuid(),
+    token: uuid(),
+    name,
+    nameKey: key,
+    score: 0,
+    streak1: 0,
+    count2: 0,
+    scoreAt: now(),
+    joinedAt: now(),
+    place: null,
+    decks: makeDecks(),
+  };
+  S.players.set(p.id, p);
+  S.byToken.set(p.token, p.id);
+  S.byName.set(key, p.id);
+  return { player: p, token: p.token };
+}
+
+function playerFromToken(token) {
+  const id = S.byToken.get(String(token || ""));
+  return id ? S.players.get(id) : null;
+}
+
+/* -------------------------------------------------------------------- trận đấu */
+
+function createEncounter(p) {
+  const level = nextEnemy(p);
+  // Quái 2 "đã gặp" được tính ngay khi xuất hiện, không phải khi thắng.
+  if (level === 2) {
+    p.streak1 = 0;
+    p.count2 += 1;
+  }
+  const q = drawQuestion(p, level);
+  const enc = {
+    id: uuid(),
+    playerId: p.id,
+    level,
+    qid: q.id,
+    startedAt: now(),
+    deadline: now() + LIMIT_MS,
+    status: "open",
+    choice: null,
+    correct: null,
+    points: 0,
+  };
+  S.encs.set(enc.id, enc);
+  S.openByPlayer.set(p.id, enc.id);
+  return enc;
+}
+
+function encounterView(enc) {
+  const q = Q_BY_ID.get(enc.qid);
+  return {
+    id: enc.id,
+    level: enc.level,
+    levelName: LEVEL_NAMES[enc.level],
+    stem: q.stem,
+    opts: q.opts,          // KHÔNG gửi đáp án đúng
+    startedAt: enc.startedAt,
+    deadline: enc.deadline,
+  };
+}
+
+/** Chấm một trận. choice = null/undefined nghĩa là hết giờ hoặc bỏ. */
+function resolveEncounter(enc, choice) {
+  const p = S.players.get(enc.playerId);
+  const q = Q_BY_ID.get(enc.qid);
+  const expired = now() > enc.deadline;
+  const picked = Number.isInteger(choice) && choice >= 0 && choice <= 3 ? choice : null;
+  const correct = !expired && picked !== null && picked === q.correct;
+
+  enc.status = "closed";
+  enc.choice = picked;
+  enc.correct = correct;
+  enc.answeredAt = now();
+
+  if (correct) {
+    enc.points = enc.level;
+    p.score += enc.points;
+    if (enc.level === 1) p.streak1 += 1;
+  } else {
+    enc.points = -1;
+    p.score = Math.max(0, p.score - 1);   // sàn 0
+    p.streak1 = 0;
+  }
+  p.scoreAt = now();
+  if (enc.level === 3) p.count2 = 0;      // xong Boss (thắng hay thua) -> về chu kỳ đầu
+
+  S.openByPlayer.delete(p.id);
+
+  if (p.score >= S.game.target && S.game.status === "running") endGame();
+
+  return { correct, expired, points: enc.points };   // không trả đáp án đúng
+}
+
+function endGame() {
+  S.game.status = "over";
+  S.game.endedAt = now();
+  const ranked = [...S.players.values()].sort(
+    (a, b) => b.score - a.score || a.scoreAt - b.scoreAt,
+  );
+  ranked.forEach((p, i) => { p.place = i + 1; });
+  const top = ranked.slice(0, 3).map((p) => ({
+    name: p.name, score: p.score, scoreAt: p.scoreAt, place: p.place,
+  }));
+  console.log("[kết thúc]", top.map((t) => `${t.place}. ${t.name} ${t.score}`).join(" | "));
+  return top;
+}
+
+/* ----------------------------------------------------------------- hành động */
+
+const actions = {
+  join({ name }) {
+    const r = joinPlayer(name);
+    if (r.error) return { ok: false, code: r.code, error: r.error };
+    return snapshot(r.player, { token: r.token });
+  },
+
+  resume({ token }) {
+    const p = playerFromToken(token);
+    if (!p) return { ok: false, code: "NO_SESSION", error: "Phiên không còn." };
+    return snapshot(p);
+  },
+
+  state({ token }) {
+    const p = playerFromToken(token);
+    if (!p) return { ok: false, code: "NO_SESSION", error: "Phiên không còn." };
+    const encId = S.openByPlayer.get(p.id);
+    const enc = encId ? S.encs.get(encId) : null;
+    return snapshot(p, enc && now() <= enc.deadline ? { encounter: encounterView(enc) } : {});
+  },
+
+  next({ token }) {
+    const p = playerFromToken(token);
+    if (!p) return { ok: false, code: "NO_SESSION", error: "Phiên không còn." };
+    if (S.game.status === "over") return snapshot(p, { over: true });
+    if (S.game.status === "lobby") {
+      return snapshot(p, { waiting: true, error: "Chờ giáo viên bắt đầu." });
+    }
+
+    const openId = S.openByPlayer.get(p.id);
+    if (openId) {
+      const enc = S.encs.get(openId);
+      if (now() <= enc.deadline) {
+        return snapshot(p, { encounter: encounterView(enc) });   // trả lại trận đang mở
+      }
+      const res = resolveEncounter(enc, null);                   // quá hạn -> thua
+      if (S.game.status === "over") return snapshot(p, { over: true, result: res });
+    }
+
+    const enc = createEncounter(p);
+    return snapshot(p, { encounter: encounterView(enc) });
+  },
+
+  answer({ token, encounterId, choice }) {
+    const p = playerFromToken(token);
+    if (!p) return { ok: false, code: "NO_SESSION", error: "Phiên không còn." };
+    if (S.game.status !== "running") {
+      return snapshot(p, { over: S.game.status === "over", error: "Ván chưa chạy hoặc đã kết thúc." });
+    }
+
+    const enc = S.encs.get(String(encounterId || ""));
+    if (!enc || enc.playerId !== p.id) {
+      return { ok: false, code: "NO_ENCOUNTER", error: "Không tìm thấy trận." };
+    }
+    if (enc.status !== "open") {
+      return { ok: false, code: "ALREADY_ANSWERED", error: "Câu này đã trả lời." };
+    }
+
+    const res = resolveEncounter(enc, choice);
+    return snapshot(p, { result: { ...res, level: enc.level }, over: S.game.status === "over" });
+  },
+
+  board() {
+    const players = [...S.players.values()]
+      .sort((a, b) => b.score - a.score || a.scoreAt - b.scoreAt)
+      .map((p) => ({ name: p.name, score: p.score, scoreAt: p.scoreAt, place: p.place }));
+    return {
+      ok: true,
+      now: now(),
+      game: { status: S.game.status, target: S.game.target, endedAt: S.game.endedAt },
+      count: players.length,
+      players,
+    };
+  },
+
+  "host.state"({ key }) {
+    if (!hostOk(key)) return { ok: false, code: "BAD_KEY", error: "Sai mã." };
+    return {
+      ok: true,
+      now: now(),
+      game: { ...S.game },
+      count: S.players.size,
+      players: [...S.players.values()]
+        .sort((a, b) => b.score - a.score || a.scoreAt - b.scoreAt)
+        .map((p) => ({ name: p.name, score: p.score, place: p.place })),
+    };
+  },
+
+  "host.start"({ key }) {
+    if (!hostOk(key)) return { ok: false, code: "BAD_KEY", error: "Sai mã." };
+    if (S.game.status === "running") return { ok: false, error: "Ván đang chạy." };
+    if (S.players.size === 0) return { ok: false, error: "Chưa có người chơi nào." };
+    S.game.status = "running";
+    S.game.startedAt = now();
+    S.game.endedAt = null;
+    console.log("[bắt đầu]", S.players.size, "người chơi");
+    return { ok: true, game: { ...S.game } };
+  },
+
+  "host.end"({ key }) {
+    if (!hostOk(key)) return { ok: false, code: "BAD_KEY", error: "Sai mã." };
+    if (S.game.status === "over") return { ok: true, game: { ...S.game } };
+    S.game.status = "running";           // để endGame() chạy nhánh chốt
+    const top = endGame();
+    return { ok: true, game: { ...S.game }, top };
+  },
+
+  "host.reset"({ key }) {
+    if (!hostOk(key)) return { ok: false, code: "BAD_KEY", error: "Sai mã." };
+    S.players.clear();
+    S.byToken.clear();
+    S.byName.clear();
+    S.encs.clear();
+    S.openByPlayer.clear();
+    S.game = { status: "lobby", target: TARGET, limitMs: LIMIT_MS, startedAt: null, endedAt: null };
+    console.log("[reset] xoá toàn bộ người chơi");
+    return { ok: true, game: { ...S.game } };
+  },
+};
+
+function hostOk(key) {
+  if (!key) return false;
+  const h = crypto.createHash("sha256").update(String(key)).digest("hex");
+  return crypto.timingSafeEqual(Buffer.from(h), Buffer.from(HOST_HASH));
+}
+
+/* --------------------------------------------------------------------- HTTP */
+
+const MIME = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".mjs": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".png": "image/png",
+  ".woff2": "font/woff2",
+  ".svg": "image/svg+xml",
+  ".ico": "image/x-icon",
+};
+
+const PAGES = {
+  "/": "index.html",
+  "/play": "play.html",
+  "/board": "board.html",
+  "/host": "host.html",
+};
+
+function serveStatic(req, res) {
+  const url = new URL(req.url, "http://x");
+  let rel = decodeURIComponent(url.pathname);
+  if (PAGES[rel]) rel = "/" + PAGES[rel];
+
+  const file = path.normalize(path.join(APP, rel));
+  if (!file.startsWith(APP)) {           // chặn ../..
+    res.writeHead(403).end("forbidden");
+    return;
+  }
+  fs.stat(file, (err, st) => {
+    if (err || !st.isFile()) {
+      res.writeHead(404, { "content-type": "text/plain; charset=utf-8" }).end("404");
+      return;
+    }
+    res.writeHead(200, {
+      "content-type": MIME[path.extname(file).toLowerCase()] || "application/octet-stream",
+      "cache-control": rel.endsWith(".html") ? "no-store" : "public, max-age=300",
+      "content-length": st.size,
+    });
+    fs.createReadStream(file).pipe(res);
+  });
+}
+
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    let raw = "";
+    req.on("data", (c) => {
+      raw += c;
+      if (raw.length > 64 * 1024) { reject(new Error("body too large")); req.destroy(); }
+    });
+    req.on("end", () => {
+      try { resolve(raw ? JSON.parse(raw) : {}); } catch (e) { reject(e); }
+    });
+    req.on("error", reject);
+  });
+}
+
+const server = http.createServer(async (req, res) => {
+  try {
+    if (req.url === "/health") {
+      const json = JSON.stringify({
+        ok: true,
+        now: now(),
+        game: S.game.status,
+        players: S.players.size,
+        questions: QUESTIONS.length,
+        uptime: Math.round(process.uptime()),
+      });
+      res.writeHead(200, {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store",
+      }).end(json);
+      return;
+    }
+
+    if (req.url.startsWith("/api")) {
+      if (req.method !== "POST") {
+        res.writeHead(405, { "content-type": "application/json" }).end('{"ok":false,"error":"POST only"}');
+        return;
+      }
+      const body = await readBody(req).catch(() => null);
+      if (!body || typeof body !== "object") {
+        res.writeHead(400, { "content-type": "application/json; charset=utf-8" })
+          .end(JSON.stringify({ ok: false, code: "BAD_JSON", error: "Body phải là JSON." }));
+        return;
+      }
+      const fn = actions[body.action];
+      if (!fn) {
+        res.writeHead(400, { "content-type": "application/json" })
+          .end(JSON.stringify({ ok: false, code: "NO_ACTION", error: "action lạ" }));
+        return;
+      }
+      let out;
+      try {
+        out = fn(body);
+      } catch (err) {
+        console.error("[api]", body.action, err);
+        out = { ok: false, code: "SERVER_ERROR", error: "Lỗi máy chủ." };
+      }
+      const json = JSON.stringify(out);
+      res.writeHead(200, {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store",
+        "content-length": Buffer.byteLength(json),
+      }).end(json);
+      return;
+    }
+    serveStatic(req, res);
+  } catch (err) {
+    console.error(err);
+    res.writeHead(500, { "content-type": "text/plain; charset=utf-8" }).end("500");
+  }
+});
+
+function lanAddresses() {
+  const out = [];
+  for (const list of Object.values(os.networkInterfaces())) {
+    for (const net of list || []) {
+      if (net.family === "IPv4" && !net.internal) out.push(net.address);
+    }
+  }
+  return out;
+}
+
+server.listen(PORT, "0.0.0.0", () => {
+  console.log(`\n  Đấu trường trắc nghiệm — ${QUESTIONS.length} câu, mục tiêu ${TARGET} điểm, ${LIMIT_MS / 1000}s/câu`);
+  console.log(`  Máy này:      http://localhost:${PORT}`);
+  for (const ip of lanAddresses()) console.log(`  Điện thoại:   http://${ip}:${PORT}`);
+  console.log(`  Bảng xếp hạng: http://localhost:${PORT}/board`);
+  console.log(`  Điều khiển:    http://localhost:${PORT}/host  (mã ${HOST_CODE === "0001" ? "0001" : "***"})\n`);
+});

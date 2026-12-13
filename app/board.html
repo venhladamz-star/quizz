@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng xếp hạng — Đấu trường trắc nghiệm</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23ffcf5c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<main class="board-page">
+  <div class="board-head">
+    <div>
+      <p class="eyebrow">Chương 8 · Thiết bị điện điều khiển</p>
+      <h1>Bảng xếp hạng</h1>
+    </div>
+    <div style="text-align:right">
+      <div class="live" id="live"><span class="dot"></span><span id="liveText">Đang kết nối…</span></div>
+      <p class="hint" id="meta" style="margin:6px 0 0">—</p>
+      <button class="wipe" id="wipe" type="button">↺ Reboot</button>
+    </div>
+  </div>
+
+  <table class="board">
+    <thead>
+      <tr>
+        <th>Hạng</th>
+        <th>Tên</th>
+        <th class="r">Điểm</th>
+        <th class="r">Cập nhật lúc</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <p class="empty" id="empty" hidden>Chưa có ai vào phòng. Mở <b id="joinUrl">…</b> trên điện thoại.</p>
+</main>
+
+<div class="winners" id="winners" hidden>
+  <div class="box">
+    <h2>🏆 Kết thúc</h2>
+    <div class="podium" id="podium"></div>
+  </div>
+</div>
+
+<dialog class="wipe-dialog" id="wipeDialog">
+  <form method="dialog" class="wipe-form">
+    <p class="eyebrow">Trước khi test / trước giờ vào lớp</p>
+    <h2>Reboot bảng xếp hạng?</h2>
+    <p class="sub">Xoá toàn bộ người chơi, điểm và trận đang mở. Mọi máy sẽ phải nhập tên lại. Không hoàn tác được.</p>
+    <label>Mã điều khiển
+      <input id="wipeCode" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" required>
+    </label>
+    <p class="wipe-error" id="wipeError" role="alert"></p>
+    <div class="wipe-actions">
+      <button type="button" class="wipe-cancel" id="wipeCancel">Huỷ</button>
+      <button type="button" class="wipe-go" id="wipeGo">Xoá sạch</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/board.js"></script>
+</body>
+</html>

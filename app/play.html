@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đấu trường — chiến đấu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23e04a3a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<div class="game">
+  <div class="hud">
+    <div class="who" id="who">…</div>
+    <div class="score"><span id="score">0</span><small>ĐIỂM</small></div>
+    <div class="right">
+      <div class="streakline">Chuỗi <span class="pips" id="pips"><i></i><i></i><i></i></span></div>
+      <div>Quái 2 · <b id="c2">0</b>/3</div>
+    </div>
+  </div>
+
+  <div class="arena-shell" id="shell">
+    <div class="tag lv1" id="tag">Quái 1 · Nhớt</div>
+  </div>
+
+  <div class="qcard" id="qcard" hidden>
+    <div class="qbar" id="qbar"><i id="qfill"></i></div>
+    <div class="qmeta">
+      <span id="qmeta">Câu hỏi</span>
+      <span class="qtime" id="qtime">15.0s</span>
+    </div>
+    <p class="qstem" id="qstem">Đang tải…</p>
+    <div class="answers" id="answers"></div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="box" id="overlayBox"></div>
+</div>
+
+<button class="mute" id="mute" aria-label="Tắt/bật âm thanh">🔊</button>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/sfx.js"></script>
+<script src="lib/phaser.min.js"></script>
+<script src="js/play.js"></script>
+</body>
+</html>

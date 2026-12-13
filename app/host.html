@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Điều khiển — Đấu trường trắc nghiệm</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2342c88a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<main class="wrap" style="max-width:760px;display:flex;flex-direction:column;gap:14px">
+  <header>
+    <p class="eyebrow">Máy của giáo viên</p>
+    <h1>Điều khiển ván đấu</h1>
+    <p class="sub">Mở bảng xếp hạng trên máy chiếu trước, rồi bấm Bắt đầu khi cả lớp đã vào phòng.</p>
+  </header>
+
+  <section class="card" id="gate">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <label class="hint" for="key" style="font-weight:600">Mã điều khiển</label>
+      <input class="input" id="key" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
+      <p class="error" id="err"></p>
+      <button class="btn btn-primary" id="enter">Mở bảng điều khiển</button>
+    </div>
+  </section>
+
+  <section id="panel" class="stack" hidden style="gap:12px">
+    <div class="card">
+      <div class="host-grid">
+        <div class="stat"><span>Trạng thái</span><b id="status">—</b></div>
+        <div class="stat"><span>Người chơi</span><b id="count">0</b></div>
+      </div>
+      <p class="hint" style="margin:14px 0 4px">Link cho sinh viên</p>
+      <p class="join-url" id="joinUrl">—</p>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-primary" id="start">▶ Bắt đầu</button>
+        <button class="btn btn-danger" id="end">■ Kết thúc</button>
+        <button class="btn" id="reset">Xoá dữ liệu</button>
+        <a class="btn" href="board.html" target="_blank" style="text-decoration:none">Bảng xếp hạng ↗</a>
+      </div>
+      <p class="error" id="msg"></p>
+    </div>
+
+    <div class="card">
+      <p class="hint" style="margin:0 0 8px;font-weight:700;color:var(--cream)">Danh sách người chơi</p>
+      <div class="list" id="list"></div>
+    </div>
+  </section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/host.js"></script>
+</body>
+</html>

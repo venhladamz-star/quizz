@@ -1,0 +1,160 @@
+/**
+ * Kiểm thử luật chơi chạy trên server thật (không mock).
+ *
+ *   node server/server.mjs           (cửa sổ 1, PORT=8178 LIMIT_MS=1500)
+ *   node tools/test-rules.mjs        (cửa sổ 2)
+ *
+ * Chạy với LIMIT_MS nhỏ để test được cả trường hợp hết giờ.
+ */
+
+const BASE = process.env.BASE || "http://127.0.0.1:8178";
+const KEY = process.env.HOST_CODE || "0001";
+const LIMIT = Number(process.env.LIMIT_MS || 1500);
+
+let pass = 0;
+let fail = 0;
+const fails = [];
+
+function ok(name, cond, detail = "") {
+  if (cond) { pass += 1; console.log(`  ✓ ${name}`); }
+  else { fail += 1; fails.push(`${name} ${detail}`); console.log(`  ✗ ${name} ${detail}`); }
+}
+
+async function api(action, payload = {}) {
+  const res = await fetch(`${BASE}/api`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ action, ...payload }),
+  });
+  return res.json();
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function main() {
+  const questions = await (await fetch(`${BASE}/data/questions.json`)).json();
+  const byStem = new Map(questions.map((q) => [q.stem, q]));
+
+  await api("host.reset", { key: KEY });
+
+  /* ---------------------------------------------------- A. tên trùng */
+  console.log("\nA. Chống trùng tên");
+  const a1 = await api("join", { name: "Lan K66" });
+  ok("join lần 1 thành công", a1.ok && !!a1.token);
+
+  const a2 = await api("join", { name: "  lan   k66  " });
+  ok("trùng tên (khác hoa/thường + khoảng trắng) bị chặn", a2.code === "NAME_TAKEN", JSON.stringify(a2));
+
+  const a3 = await api("join", { name: "Minh" });
+  ok("tên khác vẫn vào được", a3.ok);
+
+  const a4 = await api("join", { name: "A" });
+  ok("tên quá ngắn bị chặn", a4.code === "NAME_SHORT");
+
+  /* ------------------------------------------- B. tiến hoá + điểm */
+  console.log("\nB. Tiến hoá quái + tính điểm + kết thúc");
+  await api("host.reset", { key: KEY });
+
+  const solo = await api("join", { name: "Solo" });
+  const token = solo.token;
+  const start = await api("host.start", { key: KEY });
+  ok("bắt đầu được khi có người", start.ok, JSON.stringify(start));
+
+  const seq = [];
+  const scores = [];
+  const c2s = [];
+  const s1s = [];
+
+  for (let i = 0; i < 30; i += 1) {
+    const r = await api("next", { token });
+    if (!r.ok || !r.encounter) { ok(`lượt ${i + 1}: có câu hỏi`, false, JSON.stringify(r)); break; }
+    const enc = r.encounter;
+    seq.push(enc.level);
+    c2s.push(r.player.count2);
+    s1s.push(r.player.streak1);
+
+    const q = byStem.get(enc.stem);
+    if (!q) { ok("tìm được câu trong ngân hàng", false, enc.stem.slice(0, 40)); break; }
+    const ans = await api("answer", { token, encounterId: enc.id, choice: q.correct });
+    if (!ans.ok) { ok(`lượt ${i + 1}: chấm được`, false, JSON.stringify(ans)); break; }
+    scores.push(ans.player.score);
+
+    if (ans.over) break;
+  }
+
+  ok("13 trận đầu đúng chuỗi quái", JSON.stringify(seq.slice(0, 13)) === JSON.stringify([1, 1, 1, 2, 1, 1, 1, 2, 1, 1, 1, 2, 3]),
+    `nhận ${JSON.stringify(seq.slice(0, 13))}`);
+
+  ok("điểm sau 13 trận = 18", scores[12] === 18, `nhận ${scores[12]}`);
+  ok("điểm sau 3 trận = 3", scores[2] === 3, `nhận ${scores[2]}`);
+  ok("điểm sau trận 4 (Quái 2) = 5", scores[3] === 5, `nhận ${scores[3]}`);
+  ok("streak reset khi gặp Quái 2", s1s[3] === 0, `nhận ${s1s[3]}`);
+  ok("count2 = 1 khi gặp Quái 2 lần đầu", c2s[3] === 1, `nhận ${c2s[3]}`);
+  ok("count2 = 3 ngay trước Trùm", c2s[12] === 3, `nhận ${c2s[12]}`);
+  ok("sau Trùm quay lại Quái 1", seq[13] === 1, `nhận ${seq[13]}`);
+  ok("sau Trùm count2 = 0", c2s[13] === 0, `nhận ${c2s[13]}`);
+  ok("chạm 30 điểm thì dừng", scores[scores.length - 1] >= 30, `nhận ${scores[scores.length - 1]}`);
+
+  const board = await api("board");
+  ok("ván đã kết thúc", board.game.status === "over", board.game.status);
+  ok("người thắng có place = 1", board.players[0].place === 1);
+
+  const late = await api("join", { name: "Vào muộn" });
+  ok("không cho vào khi ván đã kết thúc", late.code === "GAME_OVER", late.code);
+
+  /* ------------------------------------------------- C. trả lời sai */
+  console.log("\nC. Trả lời sai: trừ điểm, sàn 0, reset chuỗi");
+  await api("host.reset", { key: KEY });
+  const p2 = await api("join", { name: "Sai" });
+  await api("host.start", { key: KEY });
+
+  let r = await api("next", { token: p2.token });
+  const q1 = byStem.get(r.encounter.stem);
+  const wrong1 = (q1.correct + 1) % 4;
+  let ans = await api("answer", { token: p2.token, encounterId: r.encounter.id, choice: wrong1 });
+  ok("sai khi đang 0 điểm -> vẫn 0", ans.player.score === 0, `nhận ${ans.player.score}`);
+  ok("sai trả points = -1", ans.result.points === -1);
+
+  r = await api("next", { token: p2.token });
+  const q2 = byStem.get(r.encounter.stem);
+  ans = await api("answer", { token: p2.token, encounterId: r.encounter.id, choice: q2.correct });
+  ok("đúng sau sai -> 1 điểm", ans.player.score === 1, `nhận ${ans.player.score}`);
+
+  r = await api("next", { token: p2.token });
+  const q3 = byStem.get(r.encounter.stem);
+  ans = await api("answer", { token: p2.token, encounterId: r.encounter.id, choice: q3.correct });
+  ok("2 lần đúng liên tiếp -> chuỗi = 2", ans.player.streak1 === 2, `nhận ${ans.player.streak1}`);
+
+  const again = await api("answer", { token: p2.token, encounterId: r.encounter.id, choice: q3.correct });
+  ok("trả lời 2 lần cùng câu bị chặn", again.code === "ALREADY_ANSWERED", again.code);
+
+  /* ---------------------------------------------------- D. hết giờ */
+  console.log("\nD. Hết giờ");
+  await api("host.reset", { key: KEY });
+  const p3 = await api("join", { name: "Cham" });
+  await api("host.start", { key: KEY });
+  r = await api("next", { token: p3.token });
+  const before = r.player.score;
+  await sleep(LIMIT + 400);
+  const after = await api("answer", { token: p3.token, encounterId: r.encounter.id, choice: 0 });
+  ok("trả lời sau hạn bị tính là thua", after.result && after.result.correct === false, JSON.stringify(after.result));
+  ok("hết giờ thì bị trừ 1", after.player.score === Math.max(0, before - 1), `${before} -> ${after.player.score}`);
+
+  /* ------------------------------------ E. trả lại trận đang mở */
+  console.log("\nE. Không tạo trận trùng");
+  const r1 = await api("next", { token: p3.token });
+  const r2 = await api("next", { token: p3.token });
+  ok("gọi next 2 lần trả cùng một trận", r1.encounter.id === r2.encounter.id, `${r1.encounter.id} vs ${r2.encounter.id}`);
+
+  /* --------------------------------------- F. không lộ đáp án */
+  console.log("\nF. Không lộ đáp án");
+  const raw = JSON.stringify(r1);
+  ok("payload không có trường đáp án", !/"correct"\s*:\s*\d/.test(raw), raw.slice(0, 120));
+
+  await api("host.reset", { key: KEY });
+
+  console.log(`\n${pass} pass, ${fail} fail`);
+  if (fail) { console.log(fails.join("\n")); process.exit(1); }
+}
+
+main().catch((e) => { console.error(e); process.exit(1); });

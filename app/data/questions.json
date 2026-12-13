@@ -1,0 +1,782 @@
+[
+ {
+  "id": 1,
+  "level": 1,
+  "stem": "Thiết bị điện điều khiển được hiểu đúng nhất là:",
+  "opts": [
+   "Các khí cụ điện dùng để thu thập tín hiệu, xử lý và điều khiển hoạt động của thiết bị đầu ra trong hệ thống điện công nghiệp, đồng thời bảo vệ an toàn cho toàn hệ thống",
+   "Thiết bị chỉ được dùng trong mạng điện dân dụng một pha",
+   "Thiết bị chỉ dùng để biến đổi điện năng thành cơ năng",
+   "Thiết bị chỉ có chức năng đo lường các đại lượng điện"
+  ],
+  "correct": 0,
+  "explain": "Định nghĩa thiết bị điện điều khiển: thu thập – xử lý – điều khiển đầu ra và bảo vệ hệ thống."
+ },
+ {
+  "id": 2,
+  "level": 1,
+  "stem": "Trong một hệ thống điều khiển tự động, tín hiệu được truyền theo trình tự:",
+  "opts": [
+   "Output → Processing → Input",
+   "Input → Processing → Output",
+   "Processing → Input → Output",
+   "Input → Output → Processing"
+  ],
+  "correct": 1,
+  "explain": "Luồng tín hiệu: Input (cảm biến, nút nhấn) → Processing (PLC, biến tần) → Output (contactor, động cơ)."
+ },
+ {
+  "id": 3,
+  "level": 1,
+  "stem": "Thiết bị nào sau đây thuộc nhóm thu thập tín hiệu vào?",
+  "opts": [
+   "Công tắc hành trình",
+   "Biến tần",
+   "Van điện từ",
+   "Contactor"
+  ],
+  "correct": 0,
+  "explain": "Công tắc hành trình là thiết bị thu thập tín hiệu; contactor và van điện từ thuộc nhóm đầu ra, biến tần thuộc nhóm xử lý."
+ },
+ {
+  "id": 4,
+  "level": 1,
+  "stem": "Nhóm xử lý tín hiệu vào/ra gồm các thiết bị nào?",
+  "opts": [
+   "Contactor, rơ-le trung gian, SSR, van điện từ",
+   "Nút nhấn, cảm biến tiệm cận, công tắc hành trình",
+   "Động cơ, máy bơm, quạt thông gió",
+   "PLC, biến tần, bộ điều khiển nhiệt độ, rơ-le thời gian"
+  ],
+  "correct": 3,
+  "explain": "PLC, biến tần, bộ điều khiển nhiệt độ, rơ-le thời gian, bộ điều khiển servo là nhóm xử lý tín hiệu."
+ },
+ {
+  "id": 5,
+  "level": 1,
+  "stem": "Nút nhấn thông dụng có cấu tạo tiếp điểm:",
+  "opts": [
+   "Com – NO – NC (một tiếp điểm chung, một thường mở, một thường đóng)",
+   "Hai cặp tiếp điểm thường đóng",
+   "Không có tiếp điểm, chỉ có phần tử cảm biến",
+   "Chỉ có một tiếp điểm thường mở (NO)"
+  ],
+  "correct": 0,
+  "explain": "Nút nhấn có cấu tạo Com – NO – NC; tiếp điểm đổi trạng thái khi tác động."
+ },
+ {
+  "id": 6,
+  "level": 1,
+  "stem": "Đặc điểm \"tự phục hồi\" của nút nhấn là:",
+  "opts": [
+   "Tiếp điểm chỉ đổi trạng thái khi có ngoại lực tác động và trở về trạng thái ban đầu khi nhả",
+   "Phải cắt nguồn điện thì tiếp điểm mới trở về",
+   "Tiếp điểm đổi trạng thái theo nhiệt độ môi trường",
+   "Giữ nguyên trạng thái tiếp điểm sau khi nhả tay"
+  ],
+  "correct": 0,
+  "explain": "Tự phục hồi: chỉ đổi trạng thái khi có ngoại lực, trở về khi nhả (thời gian nhả chậm t₂–t₃)."
+ },
+ {
+  "id": 7,
+  "level": 1,
+  "stem": "Nút dừng khẩn cấp (Emergency Stop) được chế tạo với:",
+  "opts": [
+   "Tiếp điểm NC kèm khóa cơ (không tự trở về khi chưa thao tác mở khóa)",
+   "Tiếp điểm NO kèm đèn báo",
+   "Một tiếp điểm NC nhưng không có khóa cơ",
+   "Tiếp điểm NO kèm núm xoay chọn chế độ"
+  ],
+  "correct": 0,
+  "explain": "Nút dừng khẩn cấp dùng tiếp điểm NC + khóa cơ, không tự phục hồi khi chưa mở khóa."
+ },
+ {
+  "id": 8,
+  "level": 1,
+  "stem": "Theo quy ước màu trong bài, nút màu đỏ và nút màu xanh lần lượt dùng để:",
+  "opts": [
+   "Dừng/khẩn cấp – khởi động",
+   "Khởi động – dừng",
+   "Báo có nguồn – đảo chiều quay",
+   "Chọn chế độ – báo lỗi"
+  ],
+  "correct": 0,
+  "explain": "Quy ước: đỏ – dừng/khẩn cấp; xanh – khởi động; đen – chức năng khác."
+ },
+ {
+  "id": 9,
+  "level": 1,
+  "stem": "Công tắc chuyển mạch (selector switch) khác nút nhấn ở điểm:",
+  "opts": [
+   "Chỉ sử dụng được cho mạch một chiều",
+   "Luôn tự trở về vị trí ban đầu ngay khi nhả",
+   "Không có tiếp điểm bên trong",
+   "Giữ nguyên trạng thái sau khi tác động (dùng chọn Auto/Manual, đổi nguồn, chọn chế độ hiển thị)"
+  ],
+  "correct": 3,
+  "explain": "Công tắc chuyển mạch giữ nguyên trạng thái sau tác động (Auto/Manual, đổi nguồn…)."
+ },
+ {
+  "id": 10,
+  "level": 1,
+  "stem": "Cảm biến tiệm cận điện dung khác cảm biến tiệm cận điện cảm ở chỗ:",
+  "opts": [
+   "Bắt buộc phải tiếp xúc trực tiếp với vật cần phát hiện",
+   "Chỉ dùng để đo nhiệt độ của vật",
+   "Phát hiện được vật bất kỳ (nhựa, gỗ, chất lỏng…) mà không cần tiếp xúc",
+   "Chỉ phát hiện được vật liệu kim loại"
+  ],
+  "correct": 2,
+  "explain": "Điện cảm chỉ phát hiện kim loại; điện dung phát hiện vật bất kỳ (nhựa, gỗ, chất lỏng) không cần tiếp xúc."
+ },
+ {
+  "id": 11,
+  "level": 1,
+  "stem": "PLC thực hiện chức năng:",
+  "opts": [
+   "Chỉ bảo vệ động cơ khi bị quá tải",
+   "Chỉ biến đổi tần số cấp cho động cơ",
+   "Nhận tín hiệu số/tương tự từ đầu vào, chạy chương trình logic – thời gian – đếm rồi xuất lệnh điều khiển ra contactor, biến tần, van…",
+   "Chỉ đóng – cắt mạch động lực bằng tay"
+  ],
+  "correct": 2,
+  "explain": "PLC nhận tín hiệu số/tương tự, chạy chương trình logic – thời gian – đếm và xuất lệnh điều khiển."
+ },
+ {
+  "id": 12,
+  "level": 1,
+  "stem": "Biến tần (VFD) điều chỉnh tốc độ động cơ bằng cách:",
+  "opts": [
+   "Thêm điện trở phụ vào mạch rotor",
+   "Thay đổi số đôi cực của động cơ",
+   "Đóng – cắt contactor liên tục để giảm tốc",
+   "Thay đổi tần số và điện áp cấp cho động cơ, cho phép điều khiển tốc độ vô cấp"
+  ],
+  "correct": 3,
+  "explain": "Biến tần chỉnh tần số – điện áp cấp cho động cơ: điều khiển tốc độ vô cấp, mô-men khởi động lớn, khởi động êm."
+ },
+ {
+  "id": 13,
+  "level": 1,
+  "stem": "Dải công suất và tần số điển hình của biến tần được nêu trong bài là:",
+  "opts": [
+   "0,4 – 40 kW và 0 – 50 Hz",
+   "0,04 – 400 kW và 0 – 1000 Hz",
+   "4 – 400 kW và 0 – 100 Hz",
+   "0,4 – 400 kW và 0 – 400 Hz"
+  ],
+  "correct": 3,
+  "explain": "Thông số điển hình: 0,4 – 400 kW; 0 – 400 Hz."
+ },
+ {
+  "id": 14,
+  "level": 1,
+  "stem": "Chức năng chính của rơ-le trung gian là:",
+  "opts": [
+   "Biến đổi tần số nguồn cấp cho tải",
+   "Dập tắt hồ quang khi cắt mạch động lực",
+   "Khuếch đại số lượng tiếp điểm và cách ly mạch điều khiển với mạch động lực",
+   "Bảo vệ động cơ khi bị quá tải"
+  ],
+  "correct": 2,
+  "explain": "Rơ-le trung gian khuếch đại số tiếp điểm và cách ly mạch điều khiển với mạch động lực."
+ },
+ {
+  "id": 15,
+  "level": 1,
+  "stem": "SSR (rơ-le bán dẫn) đóng – cắt mạch bằng:",
+  "opts": [
+   "Lực điện từ hút nắp di động",
+   "Hệ thống tiếp điểm cơ khí có lò xo",
+   "Triac/thyristor, không có tiếp điểm động; tác động nhanh, không tia lửa, tuổi thọ cao",
+   "Nam châm vĩnh cửu và tay gạt"
+  ],
+  "correct": 2,
+  "explain": "SSR đóng cắt bằng triac/thyristor: nhanh, không tia lửa, tuổi thọ cao, không tiếp điểm động."
+ },
+ {
+  "id": 16,
+  "level": 1,
+  "stem": "Van điện từ biến đổi tín hiệu điện thành:",
+  "opts": [
+   "Lực từ làm dịch chuyển van khí/nước/dầu",
+   "Ánh sáng báo trạng thái",
+   "Tín hiệu số đưa về PLC",
+   "Nhiệt năng để gia nhiệt cho van"
+  ],
+  "correct": 0,
+  "explain": "Van điện từ: tín hiệu điện → lực từ → dịch chuyển van khí/nước/dầu."
+ },
+ {
+  "id": 17,
+  "level": 1,
+  "stem": "Khởi động từ đơn là sự kết hợp của:",
+  "opts": [
+   "Áp-tô-mát và cầu chì",
+   "Contactor và rơ-le nhiệt",
+   "Contactor và rơ-le thời gian",
+   "PLC và biến tần"
+  ],
+  "correct": 1,
+  "explain": "Contactor + rơ-le nhiệt = khởi động từ; contactor đóng cắt động lực, rơ-le nhiệt bảo vệ quá tải."
+ },
+ {
+  "id": 18,
+  "level": 1,
+  "stem": "Trong chuỗi \"cảm biến → PLC → contactor → động cơ\", thiết bị bảo vệ động cơ khi bị quá tải là:",
+  "opts": [
+   "Rơ-le trung gian",
+   "Công tắc hành trình",
+   "Rơ-le nhiệt",
+   "Áp-tô-mát"
+  ],
+  "correct": 2,
+  "explain": "Rơ-le nhiệt là phần tử bảo vệ quá tải cho động cơ trong chuỗi điều khiển."
+ },
+ {
+  "id": 19,
+  "level": 1,
+  "stem": "Contactor là khí cụ điện dùng để:",
+  "opts": [
+   "Đo dòng điện và điện áp của mạch động lực",
+   "Bảo vệ mạch khi bị ngắn mạch",
+   "Đóng – cắt các tiếp điểm, cho phép điều khiển từ xa mạch điện có phụ tải đến 500 V và dòng đến 600 A",
+   "Biến đổi điện áp xoay chiều thành một chiều"
+  ],
+  "correct": 2,
+  "explain": "Contactor điều khiển từ xa, phụ tải đến 500 V, dòng đến 600 A, có buồng dập hồ quang."
+ },
+ {
+  "id": 20,
+  "level": 1,
+  "stem": "Phân loại contactor theo nguyên lý truyền động gồm:",
+  "opts": [
+   "Loại 1 cực, 2 cực, 3 cực",
+   "Xoay chiều một pha, xoay chiều ba pha, một chiều",
+   "Điện từ, hơi ép, thủy lực",
+   "Loại hở, loại kín, loại chống nổ"
+  ],
+  "correct": 2,
+  "explain": "Theo nguyên lý truyền động: điện từ (thông dụng), hơi ép, thủy lực."
+ },
+ {
+  "id": 21,
+  "level": 1,
+  "stem": "Ba bộ phận chính của contactor là:",
+  "opts": [
+   "Lõi thép – lò xo – đèn báo",
+   "Cuộn dây – vỏ nhựa – trục quay",
+   "Cơ cấu điện từ (nam châm điện) – hệ thống dập hồ quang – hệ thống tiếp điểm",
+   "Nút nhấn – cầu chì – rơ-le nhiệt"
+  ],
+  "correct": 2,
+  "explain": "Cấu tạo: cơ cấu điện từ – hệ thống dập hồ quang – hệ thống tiếp điểm (kèm liên động cơ)."
+ },
+ {
+  "id": 22,
+  "level": 1,
+  "stem": "Hệ thống dập hồ quang của contactor sử dụng:",
+  "opts": [
+   "Dầu cách điện",
+   "Nhiều vách ngăn kim loại đặt hai bên tiếp điểm chính để phân đoạn và dập tắt hồ quang",
+   "Khí SF6",
+   "Buồng chân không"
+  ],
+  "correct": 1,
+  "explain": "Vách ngăn kim loại phân đoạn và dập tắt hồ quang, giảm cháy mòn tiếp điểm."
+ },
+ {
+  "id": 23,
+  "level": 1,
+  "stem": "Tiếp điểm phụ của contactor có đặc điểm:",
+  "opts": [
+   "Dẫn dòng tải chính của động cơ",
+   "Dòng ≤ 5 A, gồm cả NO và NC, dùng để tự giữ, liên động, báo trạng thái",
+   "Chỉ tồn tại loại thường đóng (NC)",
+   "Không bao giờ đổi trạng thái khi contactor làm việc"
+  ],
+  "correct": 1,
+  "explain": "Tiếp điểm phụ ≤ 5 A, gồm NO và NC: tự giữ, liên động, báo trạng thái."
+ },
+ {
+  "id": 24,
+  "level": 1,
+  "stem": "Khi mất điện ở cuộn dây contactor, hiện tượng xảy ra là:",
+  "opts": [
+   "Các tiếp điểm giữ nguyên trạng thái đang làm việc",
+   "Lò xo phản lực đẩy nắp di động về vị trí ban đầu, các tiếp điểm trở về trạng thái nghỉ",
+   "Cuộn dây bị cháy ngay lập tức",
+   "Tiếp điểm chính vẫn đóng để duy trì tải"
+  ],
+  "correct": 1,
+  "explain": "Mất điện cuộn dây → lò xo phản lực đẩy nắp về vị trí ban đầu, tiếp điểm về trạng thái nghỉ."
+ },
+ {
+  "id": 25,
+  "level": 1,
+  "stem": "Trong mạch khởi động từ đơn, tiếp điểm phụ K₀ được mắc song song với nút ON nhằm:",
+  "opts": [
+   "Đảo chiều quay động cơ",
+   "Bảo vệ động cơ khi quá tải",
+   "Tự giữ mạch điều khiển khi nhả tay khỏi nút ON",
+   "Giảm dòng điện khởi động"
+  ],
+  "correct": 2,
+  "explain": "K₀ song song nút ON tạo mạch tự giữ, duy trì cuộn dây K khi nhả tay."
+ },
+ {
+  "id": 26,
+  "level": 1,
+  "stem": "Trong mạch đảo chiều quay dùng hai contactor K_T và K_N, yêu cầu bắt buộc là:",
+  "opts": [
+   "Giữ nguyên ba pha, chỉ đổi thứ tự cuộn dây",
+   "Đảo hai pha và khóa liên động để hai contactor không thể hút đồng thời",
+   "Dùng thêm biến tần để đảo chiều",
+   "Đảo cả ba pha và cho phép hai contactor hút đồng thời"
+  ],
+  "correct": 1,
+  "explain": "Đảo hai pha và khóa liên động (thường qua tiếp điểm NC của nhau) để không hút đồng thời."
+ },
+ {
+  "id": 27,
+  "level": 1,
+  "stem": "Mạch khởi động sao – tam giác (Y/Δ) gồm:",
+  "opts": [
+   "Hai contactor và một nút nhấn",
+   "Bốn contactor và hai rơ-le nhiệt",
+   "Một contactor và một rơ-le nhiệt",
+   "Ba contactor kết hợp rơ-le thời gian: khởi động dòng nhỏ ở Y, chuyển sang Δ khi đủ tốc độ"
+  ],
+  "correct": 3,
+  "explain": "Ba contactor (K, KY, KΔ) + rơ-le thời gian: dòng khởi động nhỏ ở Y, chuyển Δ khi đủ tốc độ."
+ },
+ {
+  "id": 28,
+  "level": 1,
+  "stem": "Contactor kêu ù, rung khi làm việc. Nguyên nhân chính thường gặp là:",
+  "opts": [
+   "Cuộn dây hoạt động ở nhiệt độ thấp",
+   "Mất pha, điện áp thấp, mặt cực bị bẩn – rỗ",
+   "Nút nhấn bị kẹt",
+   "Dòng tải quá nhỏ so với định mức"
+  ],
+  "correct": 1,
+  "explain": "Kêu ù/rung: mất pha, điện áp thấp, mặt cực bẩn – rỗ → kiểm tra nguồn, vệ sinh mặt cực, thay cuộn."
+ },
+ {
+  "id": 29,
+  "level": 1,
+  "stem": "Tiếp điểm contactor bị cháy rỗ, dính, đánh lửa mạnh chủ yếu do:",
+  "opts": [
+   "Vệ sinh mặt cực quá thường xuyên",
+   "Lắp đặt đúng tiêu chuẩn kỹ thuật",
+   "Điện áp cuộn dây quá thấp",
+   "Hồ quang, quá tải và đóng cắt với tần suất cao"
+  ],
+  "correct": 3,
+  "explain": "Cháy rỗ, dính, đánh lửa: hồ quang, quá tải, đóng cắt tần suất cao → thay tiếp điểm, kiểm tra tải."
+ },
+ {
+  "id": 30,
+  "level": 1,
+  "stem": "Rơ-le nhiệt tác động liên tục làm động cơ không khởi động được. Hướng xử lý đúng là:",
+  "opts": [
+   "Tháo bỏ rơ-le nhiệt khỏi mạch",
+   "Thay contactor mới",
+   "Tăng ngay dòng chỉnh của rơ-le nhiệt để động cơ chạy được",
+   "Đo dòng tải thực tế, chỉnh về đúng dòng định mức và kiểm tra hiện tượng mất pha"
+  ],
+  "correct": 3,
+  "explain": "Tác động liên tục: chỉnh dòng thấp, quá tải thật hoặc mất pha → đo dòng, chỉnh về định mức, kiểm tra pha."
+ },
+ {
+  "id": 31,
+  "level": 1,
+  "stem": "Thiết bị nào sau đây dùng để phát hiện vật kim loại mà không cần tiếp xúc?",
+  "opts": [
+   "Cảm biến tiệm cận điện cảm",
+   "Rơ-le nhiệt",
+   "Cảm biến quang",
+   "Công tắc hành trình"
+  ],
+  "correct": 0,
+  "explain": "Cảm biến tiệm cận điện cảm phát hiện vật kim loại không cần tiếp xúc."
+ },
+ {
+  "id": 32,
+  "level": 1,
+  "stem": "Thiết bị nào phát hiện vật bằng cách thu – phản xạ chùm hồng ngoại?",
+  "opts": [
+   "Contactor",
+   "Cảm biến điện cảm",
+   "Nút nhấn",
+   "Cảm biến quang"
+  ],
+  "correct": 3,
+  "explain": "Cảm biến quang thu – phản xạ chùm hồng ngoại để phát hiện vật."
+ },
+ {
+  "id": 33,
+  "level": 1,
+  "stem": "Trong contactor, bộ phận tạo lực hút để kéo nắp di động là:",
+  "opts": [
+   "Tiếp điểm phụ",
+   "Hệ thống dập hồ quang",
+   "Cơ cấu điện từ",
+   "Lò xo phản lực"
+  ],
+  "correct": 2,
+  "explain": "Cuộn dây và lõi từ tạo cơ cấu điện từ sinh lực hút nắp di động."
+ },
+ {
+  "id": 34,
+  "level": 1,
+  "stem": "Tiếp điểm chính của contactor có nhiệm vụ chủ yếu là:",
+  "opts": [
+   "Điều chỉnh nhiệt độ động cơ",
+   "Báo trạng thái về PLC",
+   "Tạo lực hút điện từ",
+   "Dẫn dòng điện cấp cho tải"
+  ],
+  "correct": 3,
+  "explain": "Tiếp điểm chính đóng để dẫn dòng điện tải."
+ },
+ {
+  "id": 35,
+  "level": 1,
+  "stem": "Khi cuộn dây contactor được cấp điện đúng định mức, bộ phận nào bị hút?",
+  "opts": [
+   "Rơ-le nhiệt",
+   "Nắp từ di động",
+   "Vỏ contactor",
+   "Vách ngăn dập hồ quang"
+  ],
+  "correct": 1,
+  "explain": "Lực từ thắng lực lò xo và hút nắp từ di động."
+ },
+ {
+  "id": 36,
+  "level": 1,
+  "stem": "Thiết bị nào sau đây thuộc nhóm điều khiển đầu ra?",
+  "opts": [
+   "Nút nhấn",
+   "Công tắc hành trình",
+   "Van điện từ",
+   "Cảm biến tiệm cận"
+  ],
+  "correct": 2,
+  "explain": "Van điện từ là thiết bị đầu ra, biến tín hiệu điện thành chuyển động van."
+ },
+ {
+  "id": 37,
+  "level": 1,
+  "stem": "Theo nội dung bài, tiếp điểm phụ contactor thường được dùng để:",
+  "opts": [
+   "Thay thế cuộn dây contactor",
+   "Tự giữ, liên động và báo trạng thái",
+   "Đo tốc độ động cơ",
+   "Dẫn toàn bộ dòng điện động cơ"
+  ],
+  "correct": 1,
+  "explain": "Tiếp điểm phụ NO/NC dùng tự giữ, liên động và báo trạng thái."
+ },
+ {
+  "id": 38,
+  "level": 1,
+  "stem": "Màu nút nhấn nào được quy ước cho chức năng khởi động trong bài trình bày?",
+  "opts": [
+   "Vàng",
+   "Đỏ",
+   "Đen",
+   "Xanh"
+  ],
+  "correct": 3,
+  "explain": "Theo quy ước trong bài: xanh – khởi động."
+ },
+ {
+  "id": 39,
+  "level": 1,
+  "stem": "Bộ phận nào trong khởi động từ đơn bảo vệ động cơ khi quá tải?",
+  "opts": [
+   "Nút ON",
+   "Tiếp điểm phụ K₀",
+   "Rơ-le nhiệt",
+   "Cuộn dây contactor"
+  ],
+  "correct": 2,
+  "explain": "Rơ-le nhiệt bảo vệ động cơ khi quá tải."
+ },
+ {
+  "id": 40,
+  "level": 1,
+  "stem": "Thiết bị nào có chức năng biến tín hiệu điện thành lực từ để dịch chuyển van khí, nước hoặc dầu?",
+  "opts": [
+   "Cảm biến quang",
+   "Biến tần",
+   "Công tắc chuyển mạch",
+   "Van điện từ"
+  ],
+  "correct": 3,
+  "explain": "Van điện từ dùng lực từ để dịch chuyển van khí, nước hoặc dầu."
+ },
+ {
+  "id": 41,
+  "level": 2,
+  "stem": "Một hệ thống cần chọn chế độ Auto/Manual và giữ nguyên chế độ sau khi người vận hành thôi tác động. Thiết bị phù hợp nhất là:",
+  "opts": [
+   "Công tắc chuyển mạch",
+   "Nút nhấn tự phục hồi",
+   "Công tắc hành trình",
+   "Cảm biến quang"
+  ],
+  "correct": 0,
+  "explain": "Công tắc chuyển mạch giữ trạng thái sau khi tác động, phù hợp chọn Auto/Manual."
+ },
+ {
+  "id": 42,
+  "level": 2,
+  "stem": "Trong chuỗi cảm biến → PLC → contactor → động cơ, PLC đảm nhiệm công việc nào?",
+  "opts": [
+   "Dập hồ quang khi ngắt động cơ",
+   "Nhận tín hiệu vào, thực hiện chương trình và xuất lệnh điều khiển",
+   "Chỉ dẫn dòng điện động lực đến động cơ",
+   "Bảo vệ quá tải bằng phần tử đốt nóng"
+  ],
+  "correct": 1,
+  "explain": "PLC nhận tín hiệu, chạy chương trình logic/thời gian/đếm và xuất lệnh."
+ },
+ {
+  "id": 43,
+  "level": 2,
+  "stem": "Một động cơ cần thay đổi tốc độ vô cấp. Thiết bị được nêu trong bài phù hợp nhất là:",
+  "opts": [
+   "Contactor",
+   "Biến tần",
+   "Rơ-le trung gian",
+   "Nút nhấn"
+  ],
+  "correct": 1,
+  "explain": "Biến tần thay đổi tần số và điện áp cấp cho động cơ để điều chỉnh tốc độ."
+ },
+ {
+  "id": 44,
+  "level": 2,
+  "stem": "Khi contactor làm việc, tiếp điểm phụ NO và NC thay đổi trạng thái như thế nào?",
+  "opts": [
+   "Cả NO và NC đều đóng",
+   "NO mở, NC đóng",
+   "Cả NO và NC đều mở",
+   "NO đóng, NC mở"
+  ],
+  "correct": 3,
+  "explain": "Khi contactor hút, NO đóng và NC mở."
+ },
+ {
+  "id": 45,
+  "level": 2,
+  "stem": "Vì sao contactor có hệ thống dập hồ quang?",
+  "opts": [
+   "Để tạo lực hút cho nắp di động",
+   "Để điều chỉnh tần số động cơ",
+   "Để phân đoạn và dập tắt hồ quang khi cắt mạch, giảm cháy mòn tiếp điểm",
+   "Để tăng số lượng tiếp điểm phụ"
+  ],
+  "correct": 2,
+  "explain": "Các vách ngăn kim loại phân đoạn và dập hồ quang, giảm cháy mòn tiếp điểm."
+ },
+ {
+  "id": 46,
+  "level": 2,
+  "stem": "Trong mạch khởi động từ đơn, tiếp điểm phụ K₀ mắc song song với nút ON. Sau khi nhấn ON và contactor hút, K₀ có tác dụng:",
+  "opts": [
+   "Duy trì mạch cuộn dây khi nhả nút ON",
+   "Đảo thứ tự pha cấp cho động cơ",
+   "Thay đổi điện áp cuộn dây",
+   "Ngắt mạch động lực khi động cơ quá tải"
+  ],
+  "correct": 0,
+  "explain": "K₀ mắc song song ON tạo đường duy trì cấp điện cuộn dây khi nhả nút."
+ },
+ {
+  "id": 47,
+  "level": 2,
+  "stem": "Trong mạch khởi động từ đơn, nhấn OFF (tiếp điểm NC) sẽ làm gì?",
+  "opts": [
+   "Làm tiếp điểm tự giữ đóng vĩnh viễn",
+   "Làm động cơ chuyển sang chế độ sao",
+   "Làm cuộn dây contactor mất điện và động cơ dừng",
+   "Làm rơ-le nhiệt tăng dòng chỉnh định"
+  ],
+  "correct": 2,
+  "explain": "OFF là tiếp điểm NC; khi nhấn, mạch cuộn dây bị ngắt và contactor nhả."
+ },
+ {
+  "id": 48,
+  "level": 2,
+  "stem": "Một contactor có cuộn dây 220 VAC và tiếp điểm chính định mức 3 pha. Khi lựa chọn, thông số 220 VAC chỉ điện áp của:",
+  "opts": [
+   "Động cơ",
+   "Tiếp điểm phụ",
+   "Cuộn dây contactor",
+   "Mạch động lực"
+  ],
+  "correct": 2,
+  "explain": "Điện áp cuộn dây là thông số nguồn điều khiển cấp cho cuộn hút."
+ },
+ {
+  "id": 49,
+  "level": 2,
+  "stem": "Phát biểu nào mô tả đúng sự khác nhau giữa công tắc hành trình và cảm biến tiệm cận?",
+  "opts": [
+   "Cảm biến tiệm cận chỉ dùng phát hiện vị trí bằng tiếp xúc cơ khí",
+   "Công tắc hành trình chỉ phát hiện vật kim loại",
+   "Công tắc hành trình đổi trạng thái do cơ cấu bị tác động; cảm biến tiệm cận phát hiện không tiếp xúc",
+   "Cả hai đều bắt buộc tiếp xúc trực tiếp với vật"
+  ],
+  "correct": 2,
+  "explain": "Công tắc hành trình tác động cơ khí; cảm biến tiệm cận phát hiện không tiếp xúc."
+ },
+ {
+  "id": 50,
+  "level": 2,
+  "stem": "Rơ-le trung gian thường được bố trí giữa bộ điều khiển và cơ cấu đầu ra nhằm:",
+  "opts": [
+   "Khuếch đại số lượng tiếp điểm và cách ly mạch điều khiển với mạch động lực",
+   "Thay thế hoàn toàn PLC",
+   "Đo nhiệt độ cuộn dây",
+   "Điều chỉnh tần số nguồn"
+  ],
+  "correct": 0,
+  "explain": "Rơ-le trung gian tăng số tiếp điểm và cách ly hai mạch."
+ },
+ {
+  "id": 51,
+  "level": 2,
+  "stem": "Trong mạch đảo chiều quay dùng hai contactor, việc đảo hai pha có tác dụng:",
+  "opts": [
+   "Làm tăng điện áp cuộn dây",
+   "Làm thay đổi thứ tự pha cấp cho động cơ để đổi chiều quay",
+   "Dập hồ quang ở tiếp điểm",
+   "Tạo mạch tự giữ cho nút ON"
+  ],
+  "correct": 1,
+  "explain": "Đảo hai pha làm đổi thứ tự pha cấp vào động cơ, từ đó đổi chiều quay."
+ },
+ {
+  "id": 52,
+  "level": 2,
+  "stem": "Vì sao mạch đảo chiều cần khóa liên động giữa hai contactor?",
+  "opts": [
+   "Để tăng tốc độ động cơ",
+   "Để ngăn hai contactor đóng đồng thời",
+   "Để thay thế rơ-le nhiệt",
+   "Để hai contactor luôn hút đồng thời"
+  ],
+  "correct": 1,
+  "explain": "Khóa liên động ngăn hai contactor thuận/nghịch hút đồng thời."
+ },
+ {
+  "id": 53,
+  "level": 2,
+  "stem": "Mạch khởi động sao – tam giác trong bài sử dụng rơ-le thời gian để:",
+  "opts": [
+   "Đo dòng điện của động cơ",
+   "Dập hồ quang ở contactor",
+   "Chuyển trạng thái khởi động từ Y sang Δ sau một khoảng thời gian",
+   "Thay đổi chế độ Auto/Manual"
+  ],
+  "correct": 2,
+  "explain": "Timer điều khiển thời điểm chuyển từ nối Y sang nối Δ."
+ },
+ {
+  "id": 54,
+  "level": 2,
+  "stem": "Khi rơ-le nhiệt tác động, điều gì xảy ra trong mạch khởi động từ đơn theo mô tả của bài?",
+  "opts": [
+   "Tiếp điểm bảo vệ mở, cuộn dây contactor mất điện và contactor nhả",
+   "Tiếp điểm chính tự chuyển sang nối sao",
+   "PLC tự tăng tần số động cơ",
+   "Contactor hút mạnh hơn"
+  ],
+  "correct": 0,
+  "explain": "Rơ-le nhiệt mở mạch điều khiển làm contactor mất điện và nhả."
+ },
+ {
+  "id": 55,
+  "level": 2,
+  "stem": "SSR có ưu điểm nào được nêu trong tài liệu?",
+  "opts": [
+   "Đóng cắt bằng triac/thyristor, tác động nhanh, không tia lửa và tuổi thọ cao",
+   "Chỉ dùng để đóng cắt tải bằng tay",
+   "Có tiếp điểm cơ khí và cần bảo dưỡng thường xuyên",
+   "Chỉ làm việc bằng lực hút điện từ"
+  ],
+  "correct": 0,
+  "explain": "SSR dùng triac/thyristor, đóng cắt nhanh, không tia lửa, tuổi thọ cao."
+ },
+ {
+  "id": 56,
+  "level": 3,
+  "stem": "Một contactor đã được cấp điện cuộn dây nhưng không hút, đồng thời phát tiếng ù/rung. Theo bảng hư hỏng trong bài, nhóm nguyên nhân cần ưu tiên kiểm tra là:",
+  "opts": [
+   "Tải đang chạy ở tốc độ thấp",
+   "Nút nhấn có màu xanh",
+   "Tiếp điểm phụ đang dùng để tự giữ",
+   "Mất pha/điện áp thấp hoặc mặt cực từ bẩn – rỗ"
+  ],
+  "correct": 3,
+  "explain": "Tài liệu nêu mất pha, điện áp thấp và mặt cực bẩn/rỗ là nguyên nhân contactor kêu ù/rung."
+ },
+ {
+  "id": 57,
+  "level": 3,
+  "stem": "Trong mạch khởi động từ đơn, động cơ đang chạy ổn định. Khi xảy ra quá tải, trình tự phù hợp nhất với nguyên lý được trình bày là:",
+  "opts": [
+   "Contactor hút thêm tiếp điểm → động cơ tăng tốc",
+   "Tiếp điểm K₀ mở trước, nhưng cuộn dây vẫn được cấp điện qua nút ON",
+   "Biến tần tự chuyển động cơ sang chế độ sao – tam giác",
+   "Rơ-le nhiệt tác động → mạch cuộn dây bị ngắt → contactor nhả → động cơ dừng"
+  ],
+  "correct": 3,
+  "explain": "Quá tải làm rơ-le nhiệt tác động, ngắt mạch cuộn dây; contactor nhả và động cơ dừng."
+ },
+ {
+  "id": 58,
+  "level": 3,
+  "stem": "Một dây chuyền cần phát hiện sản phẩm đi qua mà không tiếp xúc, sau đó PLC xử lý và điều khiển cơ cấu chấp hành. Trình tự chức năng nào đúng nhất?",
+  "opts": [
+   "Cảm biến → PLC → thiết bị đầu ra (ví dụ contactor hoặc van điện từ)",
+   "Contactor → cảm biến → PLC",
+   "PLC → động cơ → nút nhấn",
+   "Rơ-le nhiệt → cảm biến → công tắc chuyển mạch"
+  ],
+  "correct": 0,
+  "explain": "Chuỗi đúng là thu thập tín hiệu → xử lý → điều khiển đầu ra."
+ },
+ {
+  "id": 59,
+  "level": 3,
+  "stem": "Một hệ thống khởi động tuần tự yêu cầu động cơ thứ hai chỉ chạy sau động cơ thứ nhất. Theo phần ứng dụng của bài, giải pháp phù hợp là:",
+  "opts": [
+   "Nối song song hai động cơ trực tiếp không cần điều khiển",
+   "Dùng cảm biến quang thay cho toàn bộ contactor",
+   "Dùng duy nhất nút dừng khẩn cấp",
+   "Dùng tiếp điểm phụ tự giữ kết hợp rơ-le thời gian"
+  ],
+  "correct": 3,
+  "explain": "Ứng dụng khởi động tuần tự trong bài dùng tiếp điểm phụ tự giữ và timer."
+ },
+ {
+  "id": 60,
+  "level": 3,
+  "stem": "Contactor đóng cắt tải với tần suất cao và tải bị quá tải kéo dài; sau một thời gian tiếp điểm cháy rỗ, dính và đánh lửa mạnh. Nhận định nào phù hợp nhất với tài liệu?",
+  "opts": [
+   "Đây là hiện tượng bình thường, không cần kiểm tra",
+   "Tháo bỏ buồng dập hồ quang để giảm nhiệt",
+   "Nguyên nhân liên quan hồ quang, quá tải và tần suất đóng cắt cao; cần kiểm tra tải và thay tiếp điểm hư hỏng",
+   "Chỉ cần tăng điện áp cuộn dây contactor"
+  ],
+  "correct": 2,
+  "explain": "Tài liệu nêu hồ quang, quá tải, đóng cắt tần suất cao; cần kiểm tra tải và thay tiếp điểm."
+ }
+]
