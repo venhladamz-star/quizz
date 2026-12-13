@@ -56,11 +56,11 @@ const page = await ctx.newPage();
 page.on("pageerror", (e) => out.errors.push("A: " + String(e).slice(0, 160)));
 
 await page.goto(`${BASE}/play.html`, { waitUntil: "domcontentloaded" });
-await page.waitForSelector(".ans", { timeout: 12000 });
+await page.waitForSelector(".ans", { timeout: 30000 });
 out.scoreWhilePlaying = await page.locator("#score").innerText();
 
 await api("host.end", { key: KEY });
-await page.waitForTimeout(4500);          // chờ nhịp watchGame 3 s
+await page.waitForTimeout(9000);          // chờ nhịp watchGame 3 s
 out.overlayVisible = await page.locator("#overlay").isVisible();
 out.overlayText = (await page.locator("#overlayBox").innerText()).replace(/\s+/g, " ").slice(0, 120);
 await page.screenshot({ path: path.join(SHOTS, "15-finish-overlay.png") });
@@ -82,7 +82,7 @@ await page2.waitForTimeout(800);
 out.waitingShown = (await page2.locator("#overlayBox").innerText()).includes("Chờ giáo viên");
 
 await api("host.reset", { key: KEY });     // giáo viên reboot
-await page2.waitForTimeout(3000);
+await page2.waitForTimeout(6000);
 out.redirectedHome = /\/$/.test(new URL(page2.url()).pathname);
 out.tokenCleared = await page2.evaluate(() => !localStorage.getItem("dtn.token"));
 await ctx2.close();

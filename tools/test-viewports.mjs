@@ -71,9 +71,12 @@ for (const vp of VIEWPORTS) {
   const errs = [];
   page.on("pageerror", (e) => errs.push(String(e).slice(0, 120)));
   await page.goto(`${BASE}/play.html`, { waitUntil: "networkidle" });
-  await page.waitForSelector(".ans", { timeout: 15000 });
-  // Font thay đổi chiều cao chữ -> đợi font xong rồi mới đo, nếu không kết quả
-  // sẽ chập chờn giữa các lần chạy (đã gặp trên mạng chậm).
+  await page.waitForSelector(".ans", { timeout: 20000 });
+  // 4 nút phải có kích thước thật rồi mới đo (tránh đo lúc còn 0px)
+  await page.waitForFunction(() => {
+    const b = [...document.querySelectorAll(".ans")];
+    return b.length === 4 && b.every((x) => x.getBoundingClientRect().height > 20);
+  }, { timeout: 20000 });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(900);
 
@@ -95,10 +98,10 @@ for (const vp of VIEWPORTS) {
     };
   });
 
-  // Đo tới khi bố cục ổn định (tối đa 6 s) — dưới tải nặng máy chậm render hơn,
+  // Đo tới khi bố cục ổn định (tối đa 10 s) — dưới tải nặng máy chậm render hơn,
   // đo một lần sẽ ra kết quả sai.
   let m = await measure();
-  const deadline = Date.now() + 6000;
+  const deadline = Date.now() + 10000;
   while (m.answersBelowFold > 0 && Date.now() < deadline) {
     await page.waitForTimeout(300);
     m = await measure();

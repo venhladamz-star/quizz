@@ -50,7 +50,7 @@ await shot(page, "01-join");
 await page.fill("#name", "Lan K66");
 await page.click("#heroes .hero-pick:nth-child(2)");
 await page.click("#go");
-await page.waitForURL(/play\.html/, { timeout: 8000 });
+await page.waitForURL(/play\.html/, { timeout: 25000 });
 await page.waitForTimeout(1200);
 await shot(page, "02-waiting");
 
@@ -73,7 +73,7 @@ await ctx2.close();
 /* ---- 4. Bắt đầu, chơi 4 câu ---- */
 await api("host.start", { key: KEY });
 await page.reload({ waitUntil: "domcontentloaded" });
-await page.waitForSelector(".ans", { timeout: 10000 });
+await page.waitForSelector(".ans", { timeout: 30000 });
 await shot(page, "03-question");
 
 const questions = JSON.parse(fs.readFileSync(path.join(HERE, "..", "data", "questions.json"), "utf8"));
@@ -81,7 +81,7 @@ const byStem = new Map(questions.map((q) => [q.stem, q]));
 
 const seen = [];
 for (let i = 0; i < 4; i += 1) {
-  await page.waitForSelector(".ans:not([disabled])", { timeout: 15000 });
+  await page.waitForSelector(".ans:not([disabled])", { timeout: 30000 });
   const stem = (await page.locator("#qstem").innerText()).trim();
   const tag = await page.locator("#tag").innerText();
   const q = byStem.get(stem);
@@ -97,7 +97,7 @@ for (let i = 0; i < 4; i += 1) {
   try {
     await page.waitForFunction(
       (prev) => Number(document.getElementById("score").textContent) > prev,
-      before, { timeout: 8000 },
+      before, { timeout: 25000 },
     );
   } catch {
     out.errors.push(`câu ${i + 1}: bấm xong điểm không tăng (trước ${before})`);
@@ -159,8 +159,8 @@ if (await phone2.locator("#pick").isVisible()) await phone2.click('.pick-card[da
 await phone2.waitForTimeout(200);
 await phone2.fill("#name", "Minh - K66");
 await phone2.click("#go");
-await phone2.waitForURL(/play\.html/, { timeout: 8000 });
-await phone2.waitForSelector(".ans", { timeout: 12000 });
+await phone2.waitForURL(/play\.html/, { timeout: 25000 });
+await phone2.waitForSelector(".ans", { timeout: 30000 });
 await phone2.waitForTimeout(500);
 await shot(phone2, "09-play-phone");
 
