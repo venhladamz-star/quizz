@@ -22,7 +22,12 @@ let pass = 0;
 let fail = 0;
 const check = (n, c, d = "") => {
   if (c) { pass += 1; console.log(`  ✓ ${n} ${d}`); }
-  else { fail += 1; console.log(`  ✗ ${n} ${d}`); }
+  else {
+    fail += 1;
+    console.log(`  ✗ ${n} ${d}`);
+    // Dòng ASCII để máy đọc được dù console làm hỏng dấu tiếng Việt
+    console.log(`FAILCHECK|${d || n}`);
+  }
 };
 
 async function api(action, payload = {}) {
