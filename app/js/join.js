@@ -1,4 +1,4 @@
-/* Trang vào trận: nhập tên, chọn nhân vật, kiểm tra trùng tên. */
+/* Trang vào trận: chọn thiết bị, nhập tên, chọn nhân vật, kiểm tra trùng tên. */
 (() => {
   const $ = (id) => document.getElementById(id);
   const nameEl = $("name");
@@ -7,6 +7,45 @@
   const resumeBtn = $("resume");
   const resumeName = $("resumeName");
   const heroesEl = $("heroes");
+  const pickEl = $("pick");
+  const joinCard = $("joinCard");
+  const joinHead = $("joinHead");
+  const rulesCard = $("rulesCard");
+  const deviceName = $("deviceName");
+  const changeBtn = $("changeDevice");
+
+  const LABEL = { laptop: "laptop", phone: "điện thoại" };
+
+  function showJoin() {
+    pickEl.hidden = true;
+    joinCard.hidden = false;
+    joinHead.hidden = false;
+    if (rulesCard) rulesCard.hidden = false;
+    deviceName.textContent = LABEL[Device.current] || Device.current;
+    nameEl.focus();
+  }
+
+  function showPick() {
+    pickEl.hidden = false;
+    joinCard.hidden = true;
+    joinHead.hidden = true;
+    if (rulesCard) rulesCard.hidden = true;
+  }
+
+  document.querySelectorAll(".pick-card").forEach((b) => {
+    b.addEventListener("click", () => {
+      Device.set(b.dataset.pick);
+      showJoin();
+    });
+  });
+
+  changeBtn.addEventListener("click", () => {
+    Device.clear();
+    showPick();
+  });
+
+  if (Device.get()) showJoin();
+  else showPick();
 
   const HEROES = [
     { key: "hero-1", label: "Hiệp sĩ" },
@@ -95,5 +134,4 @@
 
   nameEl.value = Store.name;
   checkSession();
-  nameEl.focus();
 })();

@@ -6,7 +6,7 @@
   const $ = (id) => document.getElementById(id);
 
   const el = {
-    who: $("who"), score: $("score"), c2: $("c2"), pips: $("pips"),
+    who: $("who"), score: $("score"), c2: $("c2"), pips: $("pips"), prog: $("prog"),
     shell: $("shell"), tag: $("tag"),
     qbar: $("qbar"), qfill: $("qfill"), qmeta: $("qmeta"), qtime: $("qtime"),
     qstem: $("qstem"), answers: $("answers"), qcard: $("qcard"),
@@ -44,8 +44,13 @@
     },
   };
 
-  const W = 960;
-  const H = 340;
+  // Kích thước sân đấu khác nhau theo thiết bị đã chọn ở màn hình đầu.
+  // Điện thoại: khung gần vuông (480×400) để nhân vật chiếm được bề ngang.
+  // Laptop: khung rộng (960×340) tận dụng màn hình ngang.
+  const IS_PHONE = (document.documentElement.dataset.device || "laptop") === "phone";
+  const SIZE = IS_PHONE ? { w: 480, h: 400 } : { w: 960, h: 340 };
+  // Tỉ lệ khung, dùng lại trong CSS (--arena-ratio) để không bị viền đen.
+  document.documentElement.style.setProperty("--arena-ratio", (SIZE.w / SIZE.h).toFixed(4));
 
   class ArenaScene extends Phaser.Scene {
     constructor() { super("arena"); }
@@ -76,37 +81,56 @@
     }
 
     create() {
+      const W = this.scale.width;
+      const H = this.scale.height;
+      const k = W / 960;                 // hệ số phóng theo bề ngang
+      this.W = W;
+      this.H = H;
+      this.k = k;
+
       this.cameras.main.setBackgroundColor("#1b1424");
 
-      const groundY = H - 46;
+      const groundY = H - Math.round(H * 0.135);
 
-      // Nền: cát có đốm + dải tối phía trên cho có chiều sâu
+      // Nền: cát có đốm, bầu trời tối dần phía trên, đường chân trời ấm
       this.add.tileSprite(0, 0, W, H, "floor-2").setOrigin(0, 0);
-      this.add.rectangle(W / 2, 0, W, 84, 0x120d19, 0.32).setOrigin(0.5, 0);
-      this.add.rectangle(W / 2, 84, W, 3, 0x0d0912, 0.45).setOrigin(0.5, 0);
-      this.add.tileSprite(0, 0, W, 34, "wall-top").setOrigin(0, 0).setAlpha(0.92);
-      this.add.tileSprite(0, H - 24, W, 24, "wall-bottom").setOrigin(0, 0).setAlpha(0.85);
+
+      const horizon = Math.round(H * 0.30);
+      // Dải tối phía trên do CSS (.arena-shell::after) vẽ để mượt, không dùng
+      // nhiều hình chữ nhật xếp lớp (sẽ thấy vạch ngang).
+      this.add.rectangle(W / 2, horizon, W, 2, 0xc98a4a, 0.22).setOrigin(0.5, 0);
+
+      this.add.tileSprite(0, 0, W, Math.max(24, 34 * k), "wall-top").setOrigin(0, 0).setAlpha(0.92);
+      this.add.tileSprite(0, H - Math.max(18, 24 * k), W, Math.max(18, 24 * k), "wall-bottom")
+        .setOrigin(0, 0).setAlpha(0.85);
+
+      const heroX = Math.round(W * (IS_PHONE ? 0.30 : 0.26));
+      const mobX = Math.round(W * (IS_PHONE ? 0.72 : 0.73));
 
       // Đạo cụ hai bên
-      this.add.image(80, groundY, "chest").setOrigin(0.5, 1).setScale(4).setAlpha(0.95);
-      this.add.image(W - 74, groundY, "crate").setOrigin(0.5, 1).setScale(4).setAlpha(0.95);
+      this.add.image(80 * k, groundY, "chest").setOrigin(0.5, 1).setScale(4 * k).setAlpha(0.95);
+      this.add.image(W - 74 * k, groundY, "crate").setOrigin(0.5, 1).setScale(4 * k).setAlpha(0.95);
 
-      this.add.ellipse(250, groundY + 4, 150, 26, 0x0d0912, 0.45);
-      this.mobShadow = this.add.ellipse(700, groundY + 4, 170, 30, 0x0d0912, 0.45);
-      this.bossGlow = this.add.circle(700, groundY - 80, 120, 0xe04a3a, 0);
+      this.add.ellipse(heroX, groundY + 4, 150 * k, 26 * k, 0x0d0912, 0.45);
+      this.mobShadow = this.add.ellipse(mobX, groundY + 4, 170 * k, 30 * k, 0x0d0912, 0.45);
+      this.bossGlow = this.add.circle(mobX, groundY - 80 * k, 120 * k, 0xe04a3a, 0);
 
-      this.hero = this.add.image(250, groundY, "hero-1").setOrigin(0.5, 1).setScale(8);
-      this.mob = this.add.image(700, groundY, "mob-slime").setOrigin(0.5, 1).setScale(8);
+      const base = IS_PHONE ? 6.5 : 9;
+      this.baseScale = base;
+
+      this.hero = this.add.image(heroX, groundY, "hero-1").setOrigin(0.5, 1).setScale(base);
+      this.mob = this.add.image(mobX, groundY, "mob-slime").setOrigin(0.5, 1).setScale(base);
 
       this.groundY = groundY;
-      this.heroBaseX = 250;
+      this.heroBaseX = heroX;
+      this.mobBaseX = mobX;
 
       this.tweens.add({
-        targets: this.hero, y: groundY - 8, duration: 950,
+        targets: this.hero, y: groundY - 8 * k, duration: 950,
         yoyo: true, repeat: -1, ease: "Sine.inOut",
       });
       this.tweens.add({
-        targets: this.mob, y: groundY - 10, duration: 1150,
+        targets: this.mob, y: groundY - 10 * k, duration: 1150,
         yoyo: true, repeat: -1, ease: "Sine.inOut",
       });
 
@@ -119,22 +143,23 @@
     }
 
     setMonster(level) {
-      const map = { 1: ["mob-slime", 8], 2: ["mob-imp", 9], 3: ["mob-spider", 12] };
+      const b = this.baseScale;
+      const map = { 1: ["mob-slime", b], 2: ["mob-imp", b * 1.12], 3: ["mob-spider", b * 1.5] };
       const [key, scale] = map[level] || map[1];
-      this.mob.setTexture(key).clearTint().setAngle(0).setAlpha(1);
-      this.mob.setScale(0.15);
+      this.mob.setTexture(key).clearTint().setAngle(0).setAlpha(1).setX(this.mobBaseX);
+      this.mob.setScale(scale * 0.15);
       this.tweens.killTweensOf(this.mob);
       this.tweens.add({ targets: this.mob, scale, duration: 340, ease: "Back.out" });
       this.tweens.add({
-        targets: this.mob, y: this.groundY - (level === 3 ? 16 : 10), duration: 900 + level * 160,
-        yoyo: true, repeat: -1, ease: "Sine.inOut",
+        targets: this.mob, y: this.groundY - (level === 3 ? 16 : 10) * this.k,
+        duration: 900 + level * 160, yoyo: true, repeat: -1, ease: "Sine.inOut",
       });
       if (level === 3) {
-        this.mobShadow.setDisplaySize(230, 38);
+        this.mobShadow.setDisplaySize(230 * this.k, 38 * this.k);
         this.tweens.add({ targets: this.bossGlow, alpha: 0.12, duration: 700, yoyo: true, repeat: -1 });
         SFX.boss();
       } else {
-        this.mobShadow.setDisplaySize(level === 2 ? 190 : 165, level === 2 ? 32 : 28);
+        this.mobShadow.setDisplaySize((level === 2 ? 190 : 165) * this.k, (level === 2 ? 32 : 28) * this.k);
         this.tweens.killTweensOf(this.bossGlow);
         this.bossGlow.setAlpha(0);
       }
@@ -142,29 +167,30 @@
 
     attack() {
       if (!this.hero) return;
+      const k = this.k;
       SFX.swing();
-      this.tweens.add({ targets: this.hero, x: this.heroBaseX + 96, duration: 110, yoyo: true, ease: "Quad.out" });
-      const slash = this.add.image(this.mob.x - 70, this.mob.y - 74, "sword")
-        .setScale(7).setAngle(-38).setAlpha(0.95).setDepth(40);
+      this.tweens.add({ targets: this.hero, x: this.heroBaseX + 96 * k, duration: 110, yoyo: true, ease: "Quad.out" });
+      const slash = this.add.image(this.mob.x - 70 * k, this.mob.y - 74 * k, "sword")
+        .setScale(7 * k).setAngle(-38).setAlpha(0.95).setDepth(40);
       this.tweens.add({
-        targets: slash, angle: 30, alpha: 0, x: slash.x + 46, duration: 280,
+        targets: slash, angle: 30, alpha: 0, x: slash.x + 46 * k, duration: 280,
         onComplete: () => slash.destroy(),
       });
       this.time.delayedCall(120, () => {
         SFX.hit();
         this.mob.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
         this.cameras.main.shake(110, 0.006);
-        this.tweens.add({ targets: this.mob, x: this.mob.x + 26, duration: 90, yoyo: true });
+        this.tweens.add({ targets: this.mob, x: this.mobBaseX + 26 * k, duration: 90, yoyo: true });
         this.time.delayedCall(95, () => this.mob.clearTint());
-        this.burst(this.mob.x, this.mob.y - 60, 0xffd76a, 9);
+        this.burst(this.mob.x, this.mob.y - 60 * k, 0xffd76a, 9);
       });
     }
 
     kill() {
       const mob = this.mob;
-      this.burst(mob.x, mob.y - 60, 0xfff2c0, 16);
+      this.burst(mob.x, mob.y - 60 * this.k, 0xfff2c0, 16);
       this.tweens.add({
-        targets: mob, alpha: 0, y: mob.y - 54, angle: 18,
+        targets: mob, alpha: 0, y: mob.y - 54 * this.k, angle: 18,
         scaleX: mob.scaleX * 1.3, scaleY: mob.scaleY * 1.3,
         duration: 430, ease: "Quad.in",
       });
@@ -173,23 +199,25 @@
     hurt() {
       SFX.hurt();
       this.cameras.main.shake(220, 0.013);
-      const flash = this.add.rectangle(W / 2, H / 2, W, H, 0xe04a3a).setAlpha(0.34).setDepth(60);
+      const flash = this.add.rectangle(this.W / 2, this.H / 2, this.W, this.H, 0xe04a3a)
+        .setAlpha(0.34).setDepth(60);
       this.tweens.add({ targets: flash, alpha: 0, duration: 420, onComplete: () => flash.destroy() });
       this.hero.setTint(0xff7a6a);
       this.tweens.add({
         targets: this.hero, angle: -15, duration: 120, yoyo: true,
         onComplete: () => { this.hero.clearTint(); this.hero.setAngle(0); },
       });
-      this.burst(this.hero.x, this.hero.y - 60, 0xff8a7a, 7);
+      this.burst(this.hero.x, this.hero.y - 60 * this.k, 0xff8a7a, 7);
     }
 
     burst(x, y, color, n) {
+      const k = this.k;
       for (let i = 0; i < n; i += 1) {
-        const r = this.add.rectangle(x, y, 7, 7, color).setDepth(50);
+        const r = this.add.rectangle(x, y, 7 * k, 7 * k, color).setDepth(50);
         const a = Math.random() * Math.PI * 2;
-        const d = 40 + Math.random() * 80;
+        const d = (40 + Math.random() * 80) * k;
         this.tweens.add({
-          targets: r, x: x + Math.cos(a) * d, y: y + Math.sin(a) * d - 24,
+          targets: r, x: x + Math.cos(a) * d, y: y + Math.sin(a) * d - 24 * k,
           alpha: 0, scale: 0.2, angle: Math.random() * 180,
           duration: 420 + Math.random() * 280, ease: "Quad.out",
           onComplete: () => r.destroy(),
@@ -208,8 +236,8 @@
     new Phaser.Game({
       type: Phaser.AUTO,
       parent: "shell",
-      width: W,
-      height: H,
+      width: SIZE.w,
+      height: SIZE.h,
       backgroundColor: "#1b1424",
       pixelArt: true,
       scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
@@ -235,6 +263,10 @@
       el.pips.appendChild(d);
     }
     el.pips.classList.toggle("boss", p.count2 >= 3);
+    if (el.prog) {
+      const target = (game && game.target) || 30;
+      el.prog.style.width = `${Math.min(100, (p.score / target) * 100)}%`;
+    }
     if (game && game.status === "over") el.tag.textContent = "KẾT THÚC";
   }
 

@@ -1,57 +1,105 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-device="laptop">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14101a">
 <title>Đấu trường trắc nghiệm · Chương 8</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%234cd6a0'/%3E%3Crect x='5' y='6' width='2' height='2' fill='%231b1424'/%3E%3Crect x='9' y='6' width='2' height='2' fill='%231b1424'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/app.css">
+<script src="js/config.js"></script>
+<script src="js/device.js"></script>
 </head>
 <body>
-<main class="wrap" style="max-width:560px;display:flex;flex-direction:column;gap:14px">
+<main class="wrap lobby">
 
-  <header style="text-align:center;margin-top:8px">
+  <!-- ─── Bước 1: chọn thiết bị ─────────────────────────────────── -->
+  <section id="pick" class="pick">
+    <header class="lobby-head">
+      <p class="eyebrow">Chương 8 · Thiết bị điện điều khiển</p>
+      <h1>Đấu trường<br>trắc nghiệm</h1>
+      <p class="sub">Bạn đang chơi trên thiết bị nào?</p>
+    </header>
+
+    <div class="pick-grid">
+      <button class="pick-card" type="button" data-pick="laptop">
+        <span class="pick-art" aria-hidden="true">
+          <svg viewBox="0 0 64 44" width="64" height="44">
+            <rect x="7" y="4" width="50" height="32" rx="3" fill="#2c2340" stroke="#7a63a8" stroke-width="2"/>
+            <rect x="11" y="8" width="42" height="24" rx="1.5" fill="#1a1426"/>
+            <rect x="14" y="11" width="16" height="3" rx="1.5" fill="#4cd6a0"/>
+            <rect x="14" y="17" width="26" height="2.5" rx="1.25" fill="#5d4a7d"/>
+            <rect x="14" y="22" width="20" height="2.5" rx="1.25" fill="#5d4a7d"/>
+            <rect x="2" y="36" width="60" height="5" rx="2.5" fill="#3a2d52" stroke="#7a63a8" stroke-width="1.5"/>
+          </svg>
+        </span>
+        <b>Laptop</b>
+        <span class="pick-note">Màn hình ngang · bàn phím &amp; chuột</span>
+      </button>
+
+      <button class="pick-card" type="button" data-pick="phone">
+        <span class="pick-art" aria-hidden="true">
+          <svg viewBox="0 0 64 44" width="64" height="44">
+            <rect x="21" y="2" width="22" height="40" rx="5" fill="#2c2340" stroke="#7a63a8" stroke-width="2"/>
+            <rect x="24" y="8" width="16" height="26" rx="1.5" fill="#1a1426"/>
+            <rect x="26" y="11" width="12" height="3" rx="1.5" fill="#4cd6a0"/>
+            <rect x="26" y="17" width="9" height="2.5" rx="1.25" fill="#5d4a7d"/>
+            <circle cx="32" cy="38" r="2" fill="#7a63a8"/>
+          </svg>
+        </span>
+        <b>Điện thoại</b>
+        <span class="pick-note">Màn hình dọc · chạm bằng ngón tay</span>
+      </button>
+    </div>
+
+    <p class="hint pick-hint">Chọn sai không sao — đổi lại được ở trang nhập tên.</p>
+  </section>
+
+  <!-- ─── Bước 2: nhập tên ──────────────────────────────────────── -->
+  <header id="joinHead" class="lobby-head" hidden>
     <p class="eyebrow">Chương 8 · Thiết bị điện điều khiển</p>
     <h1>Đấu trường trắc nghiệm</h1>
     <p class="sub">Đánh quái bằng câu trả lời đúng. Ai chạm <b>30 điểm</b> trước thì ván kết thúc.</p>
   </header>
 
-  <section class="card" id="joinCard">
-    <div style="display:flex;flex-direction:column;gap:10px">
-      <label class="hint" for="name" style="font-weight:600">Tên hiển thị (không trùng người khác)</label>
+  <section class="card" id="joinCard" hidden>
+    <div class="form">
+      <label class="field-label" for="name">Tên hiển thị (không trùng người khác)</label>
       <input class="input" id="name" maxlength="24" autocomplete="off" autocapitalize="words"
              placeholder="Ví dụ: Lan - K66" enterkeyhint="go">
       <p class="error" id="err" role="alert"></p>
 
       <div>
-        <p class="hint" style="margin:0 0 6px;font-weight:600">Chọn nhân vật</p>
+        <p class="field-label" style="margin-bottom:6px">Chọn nhân vật</p>
         <div class="heroes" id="heroes"></div>
       </div>
 
-      <button class="btn btn-primary" id="go" style="margin-top:4px">Vào trận ⚔</button>
+      <button class="btn btn-primary" id="go">Vào trận ⚔</button>
       <a class="btn" id="resume" hidden style="text-align:center;text-decoration:none">
         Tiếp tục với tên <b id="resumeName"></b>
       </a>
+      <button class="linklike" id="changeDevice" type="button">
+        Đang chơi trên <b id="deviceName">…</b> · đổi thiết bị
+      </button>
     </div>
   </section>
 
-  <section class="card" style="padding:14px 18px">
-    <p class="hint" style="margin:0 0 8px;font-weight:700;color:var(--cream)">Luật chơi</p>
-    <ul class="sub" style="margin:0;padding-left:18px;line-height:1.8">
-      <li>Mỗi câu <b>15 giây</b>. Đúng → hạ quái; sai hoặc hết giờ → bị trừ 1 điểm.</li>
-      <li>Thắng <b>Quái 1</b> 3 lần liên tiếp → gặp <b>Quái 2</b> (+2 điểm).</li>
-      <li>Gặp <b>Quái 2</b> đủ 3 lần → <b>Trùm</b> xuất hiện (+3 điểm).</li>
+  <section class="card" id="rulesCard" hidden>
+    <p class="card-title">Luật chơi</p>
+    <ul class="rules">
+      <li><span>15 giây</span> mỗi câu. Đúng → hạ quái; sai hoặc hết giờ → <b>−1 điểm</b>.</li>
+      <li>Thắng <b>Quái 1</b> 3 lần liên tiếp → gặp <b>Quái 2</b> (<b>+2</b> điểm).</li>
+      <li>Gặp <b>Quái 2</b> đủ 3 lần → <b>Trùm</b> xuất hiện (<b>+3</b> điểm).</li>
       <li>Điểm không xuống dưới 0.</li>
     </ul>
   </section>
 
-  <p style="text-align:center">
-    <a href="board.html" class="hint">Bảng xếp hạng →</a> ·
-    <a href="host.html" class="hint">Điều khiển</a>
-  </p>
+  <nav class="lobby-links">
+    <a href="board.html">Bảng xếp hạng →</a>
+    <a href="host.html">Điều khiển</a>
+  </nav>
 </main>
 
-<script src="js/config.js"></script>
 <script src="js/api.js"></script>
 <script src="js/join.js"></script>
 </body>

@@ -42,6 +42,8 @@ page.on("console", (m) => { if (m.type() === "error") out.console.push(m.text().
 await api("host.reset", { key: KEY });
 await page.goto(BASE, { waitUntil: "domcontentloaded" });
 await page.waitForTimeout(500);
+if (await page.locator("#pick").isVisible()) await page.click('.pick-card[data-pick="laptop"]');
+await page.waitForTimeout(200);
 await shot(page, "01-join");
 
 /* ---- 2. Vào phòng ---- */
@@ -57,6 +59,8 @@ const ctx2 = await browser.newContext({ viewport: { width: 1000, height: 800 } }
 const p2 = await ctx2.newPage();
 await p2.goto(BASE, { waitUntil: "domcontentloaded" });
 await p2.waitForTimeout(400);
+if (await p2.locator("#pick").isVisible()) await p2.click('.pick-card[data-pick="laptop"]');
+await p2.waitForTimeout(200);
 await p2.fill("#name", "  lan   k66 ");
 await p2.click("#go");
 await p2.waitForTimeout(800);
@@ -151,6 +155,8 @@ const phone2 = await phone2Ctx.newPage();
 phone2.on("pageerror", (e) => out.errors.push("phone2: " + String(e).slice(0, 160)));
 await phone2.goto(BASE, { waitUntil: "domcontentloaded" });
 await phone2.waitForTimeout(400);
+if (await phone2.locator("#pick").isVisible()) await phone2.click('.pick-card[data-pick="phone"]');
+await phone2.waitForTimeout(200);
 await phone2.fill("#name", "Minh - K66");
 await phone2.click("#go");
 await phone2.waitForURL(/play\.html/, { timeout: 8000 });
