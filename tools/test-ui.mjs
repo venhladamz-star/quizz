@@ -26,7 +26,11 @@ async function api(action, payload = {}) {
 
 const shot = (page, name) => page.screenshot({ path: path.join(SHOTS, `${name}.png`) });
 
-const out = { errors: [], console: [] };
+const out = { errors: [], console: [], pass: 0, fail: 0 };
+const check = (name, cond, detail = "") => {
+  if (cond) { out.pass += 1; console.log(`  ✓ ${name} ${detail}`); }
+  else { out.fail += 1; out.errors.push(`${name} ${detail}`); console.log(`  ✗ ${name} ${detail}`); }
+};
 const browser = await chromium.launch();
 
 /* ---- 1. Trang vào trận ---- */
@@ -73,7 +77,7 @@ const byStem = new Map(questions.map((q) => [q.stem, q]));
 
 const seen = [];
 for (let i = 0; i < 4; i += 1) {
-  await page.waitForSelector(".ans:not([disabled])", { timeout: 12000 });
+  await page.waitForSelector(".ans:not([disabled])", { timeout: 15000 });
   const stem = (await page.locator("#qstem").innerText()).trim();
   const tag = await page.locator("#tag").innerText();
   const q = byStem.get(stem);
@@ -81,14 +85,27 @@ for (let i = 0; i < 4; i += 1) {
   seen.push({ tag, stem: stem.slice(0, 46), correct: q.correct });
 
   if (i === 0) await shot(page, "04-arena");
+  const before = Number(await page.locator("#score").innerText());
   await page.locator(".ans").nth(q.correct).click();
-  await page.waitForTimeout(i === 0 ? 500 : 1400);
+
+  // Bắt buộc điểm phải tăng: nếu bấm vào nút của câu cũ (mạng chậm làm DOM đổi),
+  // test phải FAIL chứ không được lặng lẽ cho qua.
+  try {
+    await page.waitForFunction(
+      (prev) => Number(document.getElementById("score").textContent) > prev,
+      before, { timeout: 8000 },
+    );
+  } catch {
+    out.errors.push(`câu ${i + 1}: bấm xong điểm không tăng (trước ${before})`);
+  }
+  await page.waitForTimeout(i === 0 ? 700 : 1400);
   if (i === 0) await shot(page, "05-hit");
-  await page.waitForTimeout(1500);
+  await page.waitForTimeout(1200);
 }
 
 out.answered = seen;
 out.score = await page.locator("#score").innerText();
+check("4 câu đúng liên tiếp -> đúng 5 điểm", out.score === "5", `nhận ${out.score}`);
 await shot(page, "06-after");
 
 /* ---- 4b. Thêm vài người chơi để bảng xếp hạng có hạng 2, 3 ---- */
