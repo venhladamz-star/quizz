@@ -11,6 +11,14 @@ const BASE = process.env.BASE || "http://127.0.0.1:8178";
 const KEY = process.env.HOST_CODE || "0001";
 const LIMIT = Number(process.env.LIMIT_MS || 1500);
 
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const QUESTIONS_FILE = path.join(
+  path.dirname(fileURLToPath(import.meta.url)), "..", "data", "questions.json",
+);
+
 let pass = 0;
 let fail = 0;
 const fails = [];
@@ -32,7 +40,7 @@ async function api(action, payload = {}) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function main() {
-  const questions = await (await fetch(`${BASE}/data/questions.json`)).json();
+  const questions = JSON.parse(fs.readFileSync(QUESTIONS_FILE, "utf8"));
   const byStem = new Map(questions.map((q) => [q.stem, q]));
 
   await api("host.reset", { key: KEY });

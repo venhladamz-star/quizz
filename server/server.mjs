@@ -31,9 +31,9 @@ const LEVEL_NAMES = { 1: "Nhớt", 2: "Quỷ lửa", 3: "Trùm" };
 
 /* ------------------------------------------------------------------ câu hỏi */
 
-const QUESTIONS = JSON.parse(
-  fs.readFileSync(path.join(APP, "data", "questions.json"), "utf8"),
-);
+// Nằm NGOÀI app/ để không bị phục vụ như file tĩnh (file có đáp án đúng).
+const QUESTION_FILE = path.join(ROOT, "data", "questions.json");
+const QUESTIONS = JSON.parse(fs.readFileSync(QUESTION_FILE, "utf8"));
 const Q_BY_ID = new Map(QUESTIONS.map((q) => [q.id, q]));
 const POOLS = { 1: [], 2: [], 3: [] };
 for (const q of QUESTIONS) POOLS[q.level].push(q.id);
@@ -333,6 +333,9 @@ const actions = {
   "host.start"({ key }) {
     if (!hostOk(key)) return { ok: false, code: "BAD_KEY", error: "Sai mã." };
     if (S.game.status === "running") return { ok: false, error: "Ván đang chạy." };
+    if (S.game.status === "over") {
+      return { ok: false, error: "Ván trước đã kết thúc — bấm Reboot trước khi bắt đầu ván mới." };
+    }
     if (S.players.size === 0) return { ok: false, error: "Chưa có người chơi nào." };
     S.game.status = "running";
     S.game.startedAt = now();
@@ -393,6 +396,13 @@ function serveStatic(req, res) {
   const url = new URL(req.url, "http://x");
   let rel = decodeURIComponent(url.pathname);
   if (PAGES[rel]) rel = "/" + PAGES[rel];
+
+  // Chặn đọc thẳng những đường dẫn không bao giờ được phục vụ
+  // (file câu hỏi có đáp án đúng, docx gốc, tài liệu nội bộ).
+  if (/^\/(data|source|server|tools|research)(\/|$)/i.test(rel)) {
+    res.writeHead(404, { "content-type": "text/plain; charset=utf-8" }).end("404");
+    return;
+  }
 
   const file = path.normalize(path.join(APP, rel));
   if (!file.startsWith(APP)) {           // chặn ../..

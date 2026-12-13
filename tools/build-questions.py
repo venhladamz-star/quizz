@@ -16,7 +16,7 @@ import docx
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)  # .../dau-truong-trac-nghiem
 SRC = os.path.join(ROOT, "source", "60-cau-chuong8.docx")
-OUT = os.path.join(ROOT, "app", "data", "questions.json")
+OUT = os.path.join(ROOT, "data", "questions.json")
 
 SEED = 20261213
 LETTERS = "ABCD"

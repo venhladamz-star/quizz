@@ -20,7 +20,7 @@ async function api(action, payload = {}) {
   return res.json();
 }
 
-const questions = await (await fetch(`${BASE}/data/questions.json`)).json();
+const questions = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "questions.json"), "utf8"));
 const byStem = new Map(questions.map((q) => [q.stem, q]));
 
 async function correctAnswers(token, n) {

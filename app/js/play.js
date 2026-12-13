@@ -224,6 +224,7 @@
 
   function paintHud(p, game) {
     if (!p) return;
+    lastPlayer = p;
     el.who.textContent = p.name;
     el.score.textContent = p.score;
     el.c2.textContent = p.count2;
@@ -260,6 +261,22 @@
   let raf = 0;
   let ticked = false;
   let pollTimer = 0;
+  let lastPlayer = null;   // ảnh chụp người chơi mới nhất, để màn kết thúc hiện đúng điểm/hạng
+  let gameWatch = 0;       // nhịp hỏi server xem ván đã kết thúc chưa
+
+  /** Trong lúc đang chơi, hỏi server mỗi 3 s: ván có bị kết thúc từ máy khác không. */
+  function watchGame() {
+    clearTimeout(gameWatch);
+    gameWatch = setTimeout(async () => {
+      let r = null;
+      try { r = await API.call("state", { token: Store.token }); } catch { /* mất mạng, thử lại */ }
+      if (!r) { watchGame(); return; }
+      if (!r.ok) { Store.clear(); location.replace("./"); return; }
+      paintHud(r.player, r.game);
+      if (r.game.status === "over") { finish(); return; }
+      watchGame();
+    }, 3000);
+  }
 
   function clearTimer() {
     if (raf) cancelAnimationFrame(raf);
@@ -344,11 +361,20 @@
     }
     if (!r.ok) {
       if (r.code === "GAME_OVER") return finish();
+      if (r.code === "NO_SESSION") { Store.clear(); location.replace("./"); return; }
       return loadNext();
     }
 
-    const res = r.result || {};
     paintHud(r.player, r.game);
+
+    // Không có `result` = server từ chối (ván đã dừng, câu đã đóng…).
+    // Không diễn hoạt cảnh trúng/trượt để khỏi báo sai cho người chơi.
+    if (!r.result) {
+      if (r.over) return finish();
+      return loadNext();
+    }
+
+    const res = r.result;
     if (res.correct) {
       Arena.attack();
       setTimeout(() => Arena.kill(), 140);
@@ -387,7 +413,7 @@
     paintHud(r.player, r.game);
     if (r.over) return finish();
     if (r.waiting) return showWaiting();
-    if (r.encounter) { hideOverlay(); renderQuestion(r.encounter); }
+    if (r.encounter) { hideOverlay(); renderQuestion(r.encounter); watchGame(); }
   }
 
   function showWaiting() {
@@ -399,15 +425,22 @@
     clearTimeout(pollTimer);
     pollTimer = setTimeout(async () => {
       const r = await API.call("state", { token: Store.token });
-      if (r.ok && r.game.status === "running") loadNext();
-      else if (r.ok && r.game.status === "over") finish();
+      if (!r.ok) {
+        // Giáo viên đã Reboot -> phiên này không còn, về trang nhập tên.
+        Store.clear();
+        location.replace("./");
+        return;
+      }
+      if (r.game.status === "running") loadNext();
+      else if (r.game.status === "over") { paintHud(r.player, r.game); finish(); }
       else showWaiting();
     }, 1500);
   }
 
   function finish() {
     clearTimer();
-    const p = state?.player || {};
+    clearTimeout(gameWatch);
+    const p = lastPlayer || {};
     const place = p.place || 0;
     const medal = place === 1 ? "🥇" : place === 2 ? "🥈" : place === 3 ? "🥉" : "🏁";
     showOverlay(`

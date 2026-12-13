@@ -211,9 +211,20 @@ PORT=8180 LIMIT_MS=1500 node server/server.mjs
 PORT=8181 node server/server.mjs
 
 node tools/test-rules.mjs     # 27 assert về luật + chấm điểm
-node tools/test-ui.mjs        # trình duyệt thật, chụp ảnh vào shots/
+node tools/test-ui.mjs        # trình duyệt thật: vào phòng, chơi, chấm bài, chụp ảnh
 node tools/test-levels.mjs    # chụp 3 cấp quái
 node tools/test-host.mjs      # trang điều khiển
+node tools/test-reboot.mjs    # nút Reboot trên bảng xếp hạng
+node tools/test-finish.mjs    # kết thúc khi đang chơi + reboot khi đang chờ
+node tools/test-resume.mjs    # F5 giữ điểm, 2 tab, hết giờ tự nộp
+node tools/test-links.mjs     # không có request 404 / lỗi JS, font nạp đúng
+node tools/test-security.mjs  # XSS qua tên, đường dẫn nội bộ, API rác
+```
+
+Chạy tất cả:
+
+```bash
+node tools/run-all.mjs
 ```
 
 Ảnh chụp nằm trong `shots/`.
@@ -223,13 +234,13 @@ node tools/test-host.mjs      # trang điều khiển
 ## 8. Cấu trúc
 
 ```
-app/
+app/                      ← thư mục được phục vụ ra web
   index.html  play.html  board.html  host.html
   css/app.css            giao diện + font Be Vietnam Pro
   js/  config.js api.js sfx.js play.js join.js board.js host.js
   lib/phaser.min.js      Phaser 4.3.0 (MIT)
   assets/sprites/        24 sprite Kenney (CC0)
-  data/questions.json    60 câu đã xáo đáp án
+data/questions.json      60 câu đã xáo đáp án — NGOÀI app/, không tải được qua web
 server/server.mjs        chấm điểm + phục vụ file tĩnh
 source/                  docx gốc
 tools/                   build dữ liệu, kiểm thử

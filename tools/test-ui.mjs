@@ -68,7 +68,7 @@ await page.reload({ waitUntil: "domcontentloaded" });
 await page.waitForSelector(".ans", { timeout: 10000 });
 await shot(page, "03-question");
 
-const questions = await (await fetch(`${BASE}/data/questions.json`)).json();
+const questions = JSON.parse(fs.readFileSync(path.join(HERE, "..", "data", "questions.json"), "utf8"));
 const byStem = new Map(questions.map((q) => [q.stem, q]));
 
 const seen = [];
