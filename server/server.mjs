@@ -436,6 +436,12 @@ function serveStatic(req, res) {
       return;
     }
 
+    // HEAD: chỉ trả header (một số dịch vụ ping dùng HEAD)
+    if (req.method === "HEAD") {
+      res.writeHead(200, { ...headers, "content-length": st.size }).end();
+      return;
+    }
+
     const wantsGzip = /\bgzip\b/.test(req.headers["accept-encoding"] || "");
     if (!wantsGzip || !COMPRESSIBLE.has(ext)) {
       res.writeHead(200, { ...headers, "content-length": st.size });
