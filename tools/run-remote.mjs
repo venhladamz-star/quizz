@@ -60,7 +60,7 @@ async function main() {
   const suites = [
     "test-rules.mjs", "test-ui.mjs", "test-levels.mjs", "test-host.mjs",
     "test-reboot.mjs", "test-finish.mjs", "test-resume.mjs",
-    "test-links.mjs", "test-security.mjs", "test-4g.mjs", "test-load.mjs", "test-device.mjs",
+    "test-links.mjs", "test-security.mjs", "test-4g.mjs", "test-load.mjs", "test-device.mjs", "test-viewports.mjs",
   ];
 
   const results = [];
