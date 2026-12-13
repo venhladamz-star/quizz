@@ -369,6 +369,7 @@ h1 {
 
 .qstem {
   margin: 0;
+  overflow-wrap: anywhere;
   font-size: clamp(15px, 3.4vw, 19px);
   font-weight: 700;
   line-height: 1.45;
@@ -403,6 +404,7 @@ h1 {
   font-size: 15px;
   font-weight: 600;
   line-height: 1.4;
+  overflow-wrap: anywhere;
   color: #2a1f14;
   background: #fffaf0;
   border: 2px solid #c9a972;
@@ -758,8 +760,33 @@ html[data-device="phone"] body {
     max(10px, env(safe-area-inset-left));
 }
 
-/* Điện thoại: một cột, nút to, sân đấu gần vuông, vừa đủ 4 đáp án trong màn hình */
-html[data-device="phone"] .game { gap: 8px; align-content: start; }
+/* Điện thoại: một cột. Sân đấu giữ chiều cao cố định, thẻ câu hỏi chiếm phần còn
+   lại; phần ĐỀ tự cuộn bên trong nếu dài, 4 đáp án luôn ghim ở đáy — nhờ vậy
+   không bao giờ phải cuộn trang khi đang đếm giờ (có câu dài tới 460 ký tự). */
+html[data-device="phone"] .game {
+  gap: 8px;
+  height: calc(100svh - 20px);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  align-content: stretch;
+}
+html[data-device="phone"] .arena-shell {
+  height: auto;
+  width: min(100%, calc(var(--arena-max-h) * var(--arena-ratio)));
+  margin-inline: auto;
+}
+html[data-device="phone"] .qcard {
+  min-height: 0;
+  overflow: hidden;
+}
+html[data-device="phone"] .qstem {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+html[data-device="phone"] .answers {
+  flex: 0 0 auto;
+}
 html[data-device="phone"] .answers { grid-template-columns: 1fr; gap: 8px; }
 html[data-device="phone"] .ans {
   min-height: 52px;
@@ -771,16 +798,28 @@ html[data-device="phone"] .hud { padding: 8px 12px 10px; }
 html[data-device="phone"] .qcard { padding: 11px 12px 13px; gap: 8px; }
 html[data-device="phone"] .qstem { font-size: clamp(14.5px, 4vw, 17px); line-height: 1.38; }
 
-/* Laptop: rộng hơn, hai cột đáp án, chữ lớn hơn, canh giữa dọc */
+/* Laptop: rộng hơn, hai cột đáp án, chữ lớn hơn.
+   Cùng nguyên tắc với điện thoại: sân đấu co giãn, phần đề tự cuộn, đáp án ghim. */
 html[data-device="laptop"] .game {
   max-width: 1020px;
-  min-height: calc(100svh - 32px);
-  align-content: center;
+  height: calc(100svh - 32px);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  align-content: stretch;
   gap: 14px;
 }
-html[data-device="laptop"] .answers { grid-template-columns: 1fr 1fr; }
-html[data-device="laptop"] .ans { min-height: 62px; font-size: 16px; }
-html[data-device="laptop"] .qstem { font-size: clamp(17px, 1.9vw, 21px); }
+html[data-device="laptop"] .arena-shell {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+}
+html[data-device="laptop"] .qcard { min-height: 0; overflow: hidden; }
+html[data-device="laptop"] .qstem {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  font-size: clamp(17px, 1.9vw, 21px);
+}
 
 /* Màn hình thấp (điện thoại nhỏ, hoặc bàn phím ảo đang mở): thu gọn để
    4 đáp án luôn nằm trong tầm mắt, không phải cuộn khi đang đếm giờ. */
@@ -797,11 +836,15 @@ html[data-device="laptop"] .qstem { font-size: clamp(17px, 1.9vw, 21px); }
   html[data-device="phone"] .qtime { font-size: 13px; }
 }
 
+html[data-device="laptop"] .answers { grid-template-columns: 1fr 1fr; }
+html[data-device="laptop"] .ans { min-height: 62px; font-size: 16px; }
+
 /* Điện thoại nằm ngang: hai cột — sân đấu bên trái, câu hỏi bên phải. */
 @media (orientation: landscape) and (max-height: 560px) {
   html[data-device="phone"] .game {
     grid-template-columns: minmax(0, 37%) minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: calc(100svh - 20px);
     gap: 6px;
     align-content: stretch;
   }
@@ -811,12 +854,15 @@ html[data-device="laptop"] .qstem { font-size: clamp(17px, 1.9vw, 21px); }
     grid-column: 1;
     grid-row: 2;
     width: 100%;
+    height: auto;
+    max-width: 100%;
     align-self: center;
   }
   html[data-device="phone"] .qcard {
     grid-column: 2;
     grid-row: 2;
-    align-self: start;
+    align-self: stretch;
+    min-height: 0;
     padding: 7px 9px 8px;
     gap: 4px;
   }

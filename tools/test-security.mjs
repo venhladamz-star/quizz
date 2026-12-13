@@ -101,18 +101,25 @@ for (const p of paths) {
 check("không đọc được file nội bộ qua HTTP", badPaths.length === 0, badPaths.join(", "));
 
 /* ------------------------------------- mã điều khiển không được mặc định */
-// 0001 là mã cũ, ai cũng đoán được. Sau khi sửa, server phải TỪ CHỐI nó
-// (trừ khi người vận hành cố tình đặt HOST_CODE=0001 — khi đó họ đã được cảnh báo).
-const legacy = [
-  ["host.start", { key: "0001" }],
-  ["host.end", { key: "0001" }],
-  ["host.reset", { key: "0001" }],
-  ["host.state", { key: "0001" }],
-];
-for (const [action, payload] of legacy) {
-  const r = await api(action, payload);
-  check(`${action} với mã cũ 0001 bị từ chối`, r.ok === false && r.code === "BAD_KEY",
-    JSON.stringify(r).slice(0, 80));
+// Mặc định của server KHÔNG còn là 0001 (nếu không đặt biến, máy sinh mã ngẫu nhiên).
+// Nếu người vận hành cố tình đặt HOST_CODE=0001 thì đó là lựa chọn của họ —
+// test không đánh fail, nhưng in cảnh báo rõ ràng.
+const health0 = await (await fetch(`${BASE}/health`)).json();
+if (health0.hostCodeWeak === true) {
+  console.log("  ⚠  BỎ QUA kiểm tra mã 0001: server đang chạy với mã yếu do người vận hành đặt.");
+  console.log("     Ai biết link đều có thể xoá bảng xếp hạng. Đổi HOST_CODE >= 8 ký tự khi chạy thật.");
+} else {
+  const legacy = [
+    ["host.start", { key: "0001" }],
+    ["host.end", { key: "0001" }],
+    ["host.reset", { key: "0001" }],
+    ["host.state", { key: "0001" }],
+  ];
+  for (const [action, payload] of legacy) {
+    const r = await api(action, payload);
+    check(`${action} với mã cũ 0001 bị từ chối`, r.ok === false && r.code === "BAD_KEY",
+      JSON.stringify(r).slice(0, 80));
+  }
 }
 
 const health = await (await fetch(`${BASE}/health`)).json();

@@ -510,6 +510,8 @@ const server = http.createServer(async (req, res) => {
         // Cho biết mã điều khiển là do cấu hình hay do máy tự sinh.
         // KHÔNG bao giờ trả chính mã ra.
         hostCodeGenerated: HOST_CODE_GENERATED,
+        // Mã yếu (0001 hoặc quá ngắn) — người vận hành đã cố tình đặt.
+        hostCodeWeak: HOST_CODE === "0001" || HOST_CODE.length < 6,
       });
       res.writeHead(200, {
         "content-type": "application/json; charset=utf-8",

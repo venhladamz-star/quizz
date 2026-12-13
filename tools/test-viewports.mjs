@@ -18,6 +18,10 @@ const KEY = process.env.HOST_CODE || "test-code-4821";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SHOTS = path.join(HERE, "..", "shots");
 
+// Câu dài nhất trong ngân hàng — dùng làm ca xấu nhất khi đo bố cục
+const BANK = JSON.parse(fs.readFileSync(path.join(HERE, "..", "data", "questions.json"), "utf8"));
+const LONGEST_STEM = BANK.reduce((a, b) => (b.stem.length > a.stem.length ? b : a)).stem;
+
 let pass = 0;
 let fail = 0;
 const check = (n, c, d = "") => {
@@ -117,6 +121,23 @@ for (const vp of VIEWPORTS) {
   check(`canvas ${want[0]}×${want[1]}`, m.canvas && m.canvas.w === want[0] && m.canvas.h === want[1],
     m.canvas ? `${m.canvas.w}×${m.canvas.h}` : "không có canvas");
   check("không lỗi JS", errs.length === 0, errs.join(" | "));
+
+  // ---- Trường hợp xấu nhất: dùng đúng câu DÀI NHẤT trong ngân hàng (460 ký tự).
+  // Phần đề được phép cuộn bên trong, nhưng 4 đáp án phải luôn nằm trong màn hình.
+  await page.evaluate((longest) => {
+    const el = document.getElementById("qstem");
+    if (el) el.textContent = longest;
+  }, LONGEST_STEM);
+  await page.waitForTimeout(400);
+  let worst = await measure();
+  const dl = Date.now() + 6000;
+  while (worst.answersBelowFold > 0 && Date.now() < dl) {
+    await page.waitForTimeout(300);
+    worst = await measure();
+  }
+  check("câu dài nhất (460 ký tự) vẫn đủ 4 đáp án", worst.answersBelowFold === 0,
+    `${worst.answersBelowFold} nút dưới màn hình | tràn ${worst.overflowPx}px | card ${worst.cardH}px | arena ${worst.arenaH}px`);
+  check("câu dài không tràn ngang", worst.overflowX <= 1, `tràn ${worst.overflowX}px`);
 
   await page.screenshot({ path: path.join(SHOTS, `vp-${vp.w}x${vp.h}.png`) });
   await ctx.close();
