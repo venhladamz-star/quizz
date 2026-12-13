@@ -75,7 +75,7 @@
    "Giữ nguyên trạng thái tiếp điểm sau khi nhả tay"
   ],
   "correct": 0,
-  "explain": "Tự phục hồi: chỉ đổi trạng thái khi có ngoại lực, trở về khi nhả (thời gian nhả chậm t₂–t₃)."
+  "explain": "Tự phục hồi: chỉ đổi trạng thái khi có ngoại lực, trở về khi nhả."
  },
  {
   "id": 7,
@@ -93,7 +93,7 @@
  {
   "id": 8,
   "level": 1,
-  "stem": "Theo quy ước màu trong bài, nút màu đỏ và nút màu xanh lần lượt dùng để:",
+  "stem": "Theo quy ước màu tiêu chuẩn của nút nhấn điều khiển, nút màu đỏ và nút màu xanh lần lượt dùng để:",
   "opts": [
    "Dừng/khẩn cấp – khởi động",
    "Khởi động – dừng",
@@ -101,7 +101,7 @@
    "Chọn chế độ – báo lỗi"
   ],
   "correct": 0,
-  "explain": "Quy ước: đỏ – dừng/khẩn cấp; xanh – khởi động; đen – chức năng khác."
+  "explain": "Quy ước màu nút nhấn: đỏ – dừng/khẩn cấp; xanh – khởi động; đen – chức năng khác."
  },
  {
   "id": 9,
@@ -158,7 +158,7 @@
  {
   "id": 13,
   "level": 1,
-  "stem": "Dải công suất và tần số điển hình của biến tần được nêu trong bài là:",
+  "stem": "Dải công suất và tần số điển hình của biến tần công nghiệp là:",
   "opts": [
    "0,4 – 40 kW và 0 – 50 Hz",
    "0,04 – 400 kW và 0 – 1000 Hz",
@@ -166,7 +166,7 @@
    "0,4 – 400 kW và 0 – 400 Hz"
   ],
   "correct": 3,
-  "explain": "Thông số điển hình: 0,4 – 400 kW; 0 – 400 Hz."
+  "explain": "Thông số điển hình của biến tần: 0,4 – 400 kW; 0 – 400 Hz."
  },
  {
   "id": 14,
@@ -470,7 +470,7 @@
  {
   "id": 37,
   "level": 1,
-  "stem": "Theo nội dung bài, tiếp điểm phụ contactor thường được dùng để:",
+  "stem": "Tiếp điểm phụ của contactor thường được dùng để:",
   "opts": [
    "Thay thế cuộn dây contactor",
    "Tự giữ, liên động và báo trạng thái",
@@ -483,7 +483,7 @@
  {
   "id": 38,
   "level": 1,
-  "stem": "Màu nút nhấn nào được quy ước cho chức năng khởi động trong bài trình bày?",
+  "stem": "Màu nút nhấn nào được quy ước tiêu chuẩn cho chức năng khởi động?",
   "opts": [
    "Vàng",
    "Đỏ",
@@ -491,7 +491,7 @@
    "Xanh"
   ],
   "correct": 3,
-  "explain": "Theo quy ước trong bài: xanh – khởi động."
+  "explain": "Theo quy ước màu nút nhấn điều khiển: xanh – khởi động."
  },
  {
   "id": 39,
@@ -548,7 +548,7 @@
  {
   "id": 43,
   "level": 2,
-  "stem": "Một động cơ cần thay đổi tốc độ vô cấp. Thiết bị được nêu trong bài phù hợp nhất là:",
+  "stem": "Một động cơ cần thay đổi tốc độ vô cấp. Thiết bị điều khiển nào phù hợp nhất?",
   "opts": [
    "Contactor",
    "Biến tần",
@@ -678,7 +678,7 @@
  {
   "id": 53,
   "level": 2,
-  "stem": "Mạch khởi động sao – tam giác trong bài sử dụng rơ-le thời gian để:",
+  "stem": "Mạch khởi động sao – tam giác sử dụng rơ-le thời gian để:",
   "opts": [
    "Đo dòng điện của động cơ",
    "Dập hồ quang ở contactor",
@@ -691,7 +691,7 @@
  {
   "id": 54,
   "level": 2,
-  "stem": "Khi rơ-le nhiệt tác động, điều gì xảy ra trong mạch khởi động từ đơn theo mô tả của bài?",
+  "stem": "Khi rơ-le nhiệt tác động, điều gì xảy ra trong mạch khởi động từ đơn?",
   "opts": [
    "Tiếp điểm bảo vệ mở, cuộn dây contactor mất điện và contactor nhả",
    "Tiếp điểm chính tự chuyển sang nối sao",
@@ -704,7 +704,7 @@
  {
   "id": 55,
   "level": 2,
-  "stem": "SSR có ưu điểm nào được nêu trong tài liệu?",
+  "stem": "SSR có ưu điểm nổi bật nào sau đây?",
   "opts": [
    "Đóng cắt bằng triac/thyristor, tác động nhanh, không tia lửa và tuổi thọ cao",
    "Chỉ dùng để đóng cắt tải bằng tay",
@@ -717,7 +717,7 @@
  {
   "id": 56,
   "level": 3,
-  "stem": "Một contactor đã được cấp điện cuộn dây nhưng không hút, đồng thời phát tiếng ù/rung. Theo bảng hư hỏng trong bài, nhóm nguyên nhân cần ưu tiên kiểm tra là:",
+  "stem": "Một contactor đã được cấp điện cuộn dây nhưng không hút, đồng thời phát tiếng ù/rung. Nhóm nguyên nhân nào cần ưu tiên kiểm tra?",
   "opts": [
    "Tải đang chạy ở tốc độ thấp",
    "Nút nhấn có màu xanh",
@@ -725,12 +725,12 @@
    "Mất pha/điện áp thấp hoặc mặt cực từ bẩn – rỗ"
   ],
   "correct": 3,
-  "explain": "Tài liệu nêu mất pha, điện áp thấp và mặt cực bẩn/rỗ là nguyên nhân contactor kêu ù/rung."
+  "explain": "Mất pha, điện áp thấp và mặt cực bẩn/rỗ là nguyên nhân phổ biến khiến contactor kêu ù/rung."
  },
  {
   "id": 57,
   "level": 3,
-  "stem": "Trong mạch khởi động từ đơn, động cơ đang chạy ổn định. Khi xảy ra quá tải, trình tự phù hợp nhất với nguyên lý được trình bày là:",
+  "stem": "Trong mạch khởi động từ đơn, động cơ đang chạy ổn định. Khi xảy ra quá tải, trình tự diễn biến nào đúng nhất?",
   "opts": [
    "Contactor hút thêm tiếp điểm → động cơ tăng tốc",
    "Tiếp điểm K₀ mở trước, nhưng cuộn dây vẫn được cấp điện qua nút ON",
@@ -756,7 +756,7 @@
  {
   "id": 59,
   "level": 3,
-  "stem": "Một hệ thống khởi động tuần tự yêu cầu động cơ thứ hai chỉ chạy sau động cơ thứ nhất. Theo phần ứng dụng của bài, giải pháp phù hợp là:",
+  "stem": "Một hệ thống khởi động tuần tự yêu cầu động cơ thứ hai chỉ chạy sau động cơ thứ nhất. Giải pháp mạch trang bị điện phù hợp là:",
   "opts": [
    "Nối song song hai động cơ trực tiếp không cần điều khiển",
    "Dùng cảm biến quang thay cho toàn bộ contactor",
@@ -764,12 +764,12 @@
    "Dùng tiếp điểm phụ tự giữ kết hợp rơ-le thời gian"
   ],
   "correct": 3,
-  "explain": "Ứng dụng khởi động tuần tự trong bài dùng tiếp điểm phụ tự giữ và timer."
+  "explain": "Khởi động tuần tự dùng tiếp điểm phụ tự giữ và timer để định thời đóng động cơ sau."
  },
  {
   "id": 60,
   "level": 3,
-  "stem": "Contactor đóng cắt tải với tần suất cao và tải bị quá tải kéo dài; sau một thời gian tiếp điểm cháy rỗ, dính và đánh lửa mạnh. Nhận định nào phù hợp nhất với tài liệu?",
+  "stem": "Contactor đóng cắt tải với tần suất cao và tải bị quá tải kéo dài; sau một thời gian tiếp điểm cháy rỗ, dính và đánh lửa mạnh. Nhận định và hướng xử lý nào đúng nhất?",
   "opts": [
    "Đây là hiện tượng bình thường, không cần kiểm tra",
    "Tháo bỏ buồng dập hồ quang để giảm nhiệt",
@@ -777,6 +777,1813 @@
    "Chỉ cần tăng điện áp cuộn dây contactor"
   ],
   "correct": 2,
-  "explain": "Tài liệu nêu hồ quang, quá tải, đóng cắt tần suất cao; cần kiểm tra tải và thay tiếp điểm."
+  "explain": "Hồ quang, quá tải, đóng cắt tần suất cao gây cháy rỗ tiếp điểm; cần kiểm tra tải và thay tiếp điểm."
+ },
+ {
+  "id": 61,
+  "level": 1,
+  "stem": "Rơ-le nhiệt là loại khí cụ điện dùng để:",
+  "opts": [
+   "Bảo vệ mạch điện khi có sự cố ngắn mạch tức thời",
+   "Bảo vệ động cơ và mạch điện khi có sự cố quá tải",
+   "Biến đổi điện áp xoay chiều thành điện áp một chiều",
+   "Đóng cắt mạch điện động lực từ xa với tần suất cao"
+  ],
+  "correct": 1,
+  "explain": "Rơ-le nhiệt là khí cụ điện dùng để bảo vệ động cơ và mạch điện khi bị quá tải."
+ },
+ {
+  "id": 62,
+  "level": 1,
+  "stem": "Phần tử cảm nhận nhiệt độ trực tiếp trong rơ-le nhiệt thông dụng hoạt động dựa trên nguyên lý nào?",
+  "opts": [
+   "Lực hút điện từ của nam châm vĩnh cửu",
+   "Sự thay đổi điện dung của tụ điện theo nhiệt độ",
+   "Hiệu ứng quang điện trong chất bán dẫn",
+   "Sự giãn nở nhiệt không đều của hai kim loại có hệ số giãn nở khác nhau (phiến lưỡng kim)"
+  ],
+  "correct": 3,
+  "explain": "Phiến lưỡng kim gồm hai lá kim loại có hệ số giãn nở khác nhau ép chặt vào nhau, uốn cong khi bị đốt nóng."
+ },
+ {
+  "id": 63,
+  "level": 1,
+  "stem": "Khi dòng điện qua động cơ vượt quá giá trị định mức trong một khoảng thời gian, phiến lưỡng kim trong rơ-le nhiệt sẽ:",
+  "opts": [
+   "Co ngắn lại theo phương thẳng đứng và đóng thêm tiếp điểm chính",
+   "Uốn cong về phía kim loại có hệ số giãn nở nhiệt nhỏ hơn để tác động mở tiếp điểm phụ",
+   "Nóng chảy hoàn toàn như dây chảy cầu chì",
+   "Uốn cong về phía kim loại có hệ số giãn nở nhiệt lớn hơn"
+  ],
+  "correct": 1,
+  "explain": "Kim loại có hệ số giãn nở lớn giãn dài hơn nên đẩy phiến lưỡng kim cong về phía kim loại có hệ số giãn nở nhỏ hơn."
+ },
+ {
+  "id": 64,
+  "level": 1,
+  "stem": "Rơ-le nhiệt có đặc tính thời gian – dòng điện (đặc tính bảo vệ) dạng nào?",
+  "opts": [
+   "Tác động tức thời không có thời gian trễ (t = 0 s)",
+   "Đặc tính thời gian độc lập (tác động sau một khoảng thời gian cố định bất kể dòng lớn hay nhỏ)",
+   "Đặc tính thời gian phụ thuộc (dòng quá tải càng lớn thì thời gian tác động càng ngắn)",
+   "Dòng quá tải càng lớn thì thời gian tác động càng dài"
+  ],
+  "correct": 2,
+  "explain": "Đặc tính bảo vệ của rơ-le nhiệt là đường cong dốc ngược: dòng quá tải càng lớn thì thời gian tác động càng nhanh."
+ },
+ {
+  "id": 65,
+  "level": 1,
+  "stem": "Tại sao rơ-le nhiệt KHÔNG tác động ngay lập tức khi khởi động động cơ không đồng bộ 3 pha (dù dòng khởi động gấp 5–7 lần dòng định mức)?",
+  "opts": [
+   "Do rơ-le nhiệt tự động ngắt mạch đo trong 10 giây đầu",
+   "Do tiếp điểm rơ-le nhiệt bị khóa cơ khi khởi động",
+   "Do rơ-le nhiệt có quán tính nhiệt lớn, thời gian khởi động ngắn chưa đủ làm phiến lưỡng kim uốn cong tới ngưỡng tác động",
+   "Do dòng điện khởi động chỉ đi qua dây trung tính"
+  ],
+  "correct": 2,
+  "explain": "Quán tính nhiệt giúp rơ-le nhiệt không tác động nhầm với dòng quá độ ngắn hạn lúc mở máy động cơ."
+ },
+ {
+  "id": 66,
+  "level": 1,
+  "stem": "Sau khi rơ-le nhiệt tác động ngắt mạch do quá tải, muốn khởi động lại hệ thống ta phải thực hiện thao tác gì?",
+  "opts": [
+   "Tháo bỏ cầu chì bảo vệ của mạch điều khiển",
+   "Chờ phiến lưỡng kim nguội trở lại và nhấn nút phục hồi (Reset) trên rơ-le nhiệt",
+   "Đảo hai pha nguồn động lực vào rơ-le nhiệt",
+   "Thay mới toàn bộ rơ-le nhiệt khác"
+  ],
+  "correct": 1,
+  "explain": "Sau khi sự cố quá tải được khắc phục và phiến lưỡng kim nguội, cần nhấn nút Reset để đóng lại tiếp điểm 95–96."
+ },
+ {
+  "id": 67,
+  "level": 1,
+  "stem": "Tính ổn định nhiệt của contactor được hiểu là khả năng:",
+  "opts": [
+   "Tự động làm mát cuộn dây khi nhiệt độ môi trường vượt quá 100 °C",
+   "Cho phép dòng điện ngắn mạch chạy qua trong một khoảng thời gian quy định mà các tiếp điểm không bị nóng chảy hay hàn dính",
+   "Duy trì điện áp cuộn dây không đổi khi dòng tải thay đổi",
+   "Ngắt mạch tự động khi nhiệt độ vỏ tủ điện tăng cao"
+  ],
+  "correct": 1,
+  "explain": "Tính ổn định nhiệt là khả năng chịu đựng dòng ngắn mạch trong thời gian cho phép mà tiếp điểm không bị hàn dính, nóng chảy."
+ },
+ {
+  "id": 68,
+  "level": 1,
+  "stem": "Tính ổn định lực điện động của contactor được hiểu là khả năng:",
+  "opts": [
+   "Lực hút nam châm điện tăng tỷ lệ thuận với nhiệt độ cuộn dây",
+   "Lò xo phản lực không bị gãy khi chịu rung động cơ học",
+   "Contactor tự động đóng lại khi mất lực điện từ",
+   "Tiếp điểm chính cho phép dòng điện lớn (khoảng 10 lần dòng định mức) đi qua mà lực điện động không làm tách rời tiếp điểm"
+  ],
+  "correct": 3,
+  "explain": "Tính ổn định lực điện động đảm bảo lực điện động sinh ra khi có dòng lớn không đẩy bật làm hở tiếp điểm chính."
+ },
+ {
+  "id": 69,
+  "level": 1,
+  "stem": "Tần số thao tác (số lần đóng cắt trong 1 giờ) của contactor được định nghĩa là:",
+  "opts": [
+   "Tốc độ quay của trục động cơ tính bằng vòng/phút",
+   "Tần số của dòng điện xoay chiều cấp cho cuộn dây (50 Hz hoặc 60 Hz)",
+   "Số lần rơ-le nhiệt tác động bảo vệ trong một ca làm việc",
+   "Số lần đóng và cắt cho phép của contactor trong một giờ làm việc mà không gây quá nhiệt hoặc hư hỏng cơ – điện"
+  ],
+  "correct": 3,
+  "explain": "Tần số thao tác là số chu kỳ đóng – cắt tối đa cho phép trong 1 giờ (ví dụ 30, 120, 600, 1200 lần/giờ)."
+ },
+ {
+  "id": 70,
+  "level": 1,
+  "stem": "Khả năng đóng và khả năng cắt của contactor là thông số biểu thị:",
+  "opts": [
+   "Số lượng tiếp điểm phụ tối đa có thể lắp thêm lên mặt contactor",
+   "Trị số dòng điện lớn nhất mà contactor có thể đóng vào hoặc cắt ra an toàn mà không gây hư hỏng tiếp điểm hay hồ quang kéo dài",
+   "Điện trở cách điện giữa các pha của mạch động lực",
+   "Công suất tiêu thụ của cuộn dây hút ở chế độ xác lập"
+  ],
+  "correct": 1,
+  "explain": "Khả năng đóng/cắt quy định giá trị dòng điện cực đại mà tiếp điểm chính đóng mở an toàn trong điều kiện quy định."
+ },
+ {
+  "id": 71,
+  "level": 1,
+  "stem": "Khi cắt mạch điện có tải, nguyên nhân trực tiếp phát sinh hồ quang điện giữa hai đầu tiếp điểm contactor là gì?",
+  "opts": [
+   "Lò xo phản lực cọ xát với vỏ nhựa tạo ra tĩnh điện",
+   "Mật độ dòng điện và cường độ điện trường tại khe hở tiếp xúc rất lớn làm ion hóa chất khí giữa hai tiếp điểm thành plasma dẫn điện",
+   "Điện áp nguồn giảm về 0 V trước khi tiếp điểm mở",
+   "Cuộn dây nam châm điện bị hở mạch từ"
+  ],
+  "correct": 1,
+  "explain": "Khi tiếp điểm bắt đầu tách rời, diện tích tiếp xúc giảm về 0, nhiệt độ và điện trường cao gây ion hóa không khí tạo hồ quang."
+ },
+ {
+  "id": 72,
+  "level": 1,
+  "stem": "Tác hại lớn nhất của hồ quang điện nếu không được dập tắt kịp thời trong khí cụ đóng cắt là gì?",
+  "opts": [
+   "Làm giảm điện áp định mức của nguồn cung cấp",
+   "Làm tăng tuổi thọ cơ học của lò xo phản lực",
+   "Làm nguội nhanh buồng tiếp điểm động lực",
+   "Kéo dài thời gian cắt mạch, làm cháy rỗ mặt tiếp điểm và có thể gây phóng điện ngắn mạch giữa các pha"
+  ],
+  "correct": 3,
+  "explain": "Nhiệt độ hồ quang rất cao (4000–5000 °C) gây cháy mòn tiếp điểm, kéo dài thời gian ngắt dòng và dễ gây chập pha."
+ },
+ {
+  "id": 73,
+  "level": 1,
+  "stem": "Dập hồ quang trong mạch điện một chiều (DC) khó hơn trong mạch điện xoay chiều (AC) vì lý do chính nào?",
+  "opts": [
+   "Điện áp một chiều luôn cao hơn điện áp xoay chiều",
+   "Tiếp điểm một chiều không thể làm bằng hợp kim bạc",
+   "Dòng điện một chiều có giá trị không đổi và không có điểm đi qua trị số 0 tự nhiên như dòng điện xoay chiều",
+   "Hồ quang một chiều không tỏa nhiệt như hồ quang xoay chiều"
+  ],
+  "correct": 2,
+  "explain": "Dòng AC tự nhiên đi qua điểm 0 hai lần mỗi chu kỳ giúp hồ quang dễ tắt hơn, còn dòng DC duy trì liên tục."
+ },
+ {
+  "id": 74,
+  "level": 1,
+  "stem": "Các biện pháp thường dùng để dập tắt hồ quang điện trong contactor hạ áp là:",
+  "opts": [
+   "Ngâm toàn bộ contactor trong nước tinh khiết",
+   "Kéo dài hồ quang, chia nhỏ hồ quang bằng các vách ngăn kim loại (lưới dập hồ quang) và làm nguội nhanh hồ quang",
+   "Giảm tốc độ mở của tiếp điểm động càng chậm càng tốt",
+   "Đấu nối tiếp thêm điện trở nhiệt vào tiếp điểm chính"
+  ],
+  "correct": 1,
+  "explain": "Contactor dùng vách ngăn kim loại chia nhỏ, kéo dài và làm nguội hồ quang để dập tắt nhanh."
+ },
+ {
+  "id": 75,
+  "level": 1,
+  "stem": "Cơ cấu nam châm điện của contactor bao gồm các thành phần chính nào?",
+  "opts": [
+   "Triac, opto cách ly và bộ tản nhiệt nhôm",
+   "Thanh lưỡng kim, nút reset và vít chỉnh dòng",
+   "Cuộn dây (cuộn hút), lõi thép tĩnh, nắp từ di động và lò xo phản lực",
+   "Đĩa quay nhôm, nam châm vĩnh cửu và bộ đếm cơ khí"
+  ],
+  "correct": 2,
+  "explain": "Cơ cấu điện từ gồm cuộn hút tạo từ trường, lõi thép dẫn từ (phần tĩnh và nắp động) và lò xo phản lực."
+ },
+ {
+  "id": 76,
+  "level": 1,
+  "stem": "Lõi thép của nam châm điện xoay chiều trong contactor được ghép từ nhiều lá thép kỹ thuật điện mỏng sơn cách điện nhằm mục đích gì?",
+  "opts": [
+   "Tăng điện trở cách điện cho tiếp điểm chính",
+   "Dễ dàng uốn cong lõi thép khi lắp đặt",
+   "Giảm tổn hao do dòng điện xoáy (dòng Foucault) và tổn hao từ trễ gây nóng lõi thép",
+   "Tăng trọng lượng cơ học để contactor đứng vững hơn"
+  ],
+  "correct": 2,
+  "explain": "Ghép các lá thép silic mỏng cách điện giúp hạn chế dòng điện xoáy Foucault sinh nhiệt trong lõi từ xoay chiều."
+ },
+ {
+  "id": 77,
+  "level": 1,
+  "stem": "Vì sao lõi thép của nam châm điện một chiều (DC) có thể chế tạo bằng thép đúc nguyên khối mà không cần ghép lá mỏng như loại xoay chiều?",
+  "opts": [
+   "Vì thép nguyên khối có điện trở suất lớn hơn đồng",
+   "Vì nam châm điện một chiều không sinh ra từ trường",
+   "Vì điện áp một chiều không gây phát nóng cuộn dây",
+   "Vì từ thông một chiều không biến thiên theo thời gian nên không sinh ra dòng điện xoáy (Foucault) trong lõi thép ở chế độ xác lập"
+  ],
+  "correct": 3,
+  "explain": "Từ thông DC không đổi nên không cảm ứng dòng Foucault trong lõi thép, cho phép dùng thép đúc nguyên khối."
+ },
+ {
+  "id": 78,
+  "level": 1,
+  "stem": "Trong hệ thống điều khiển tự động, rơ-le thời gian (Timer) có chức năng chính là gì?",
+  "opts": [
+   "Đo công suất phản kháng của lưới điện 3 pha",
+   "Biến đổi điện áp 220 VAC xuống 24 VDC",
+   "Bảo vệ động cơ khi dòng điện vượt quá 10 lần định mức",
+   "Tạo ra sự trì hoãn (thời gian trễ) có chủ định khi đóng hoặc mở các tiếp điểm trong mạch điều khiển"
+  ],
+  "correct": 3,
+  "explain": "Rơ-le thời gian tạo khâu trễ tín hiệu trong các mạch tự động (như chuyển đổi sao – tam giác, khởi động tuần tự)."
+ },
+ {
+  "id": 79,
+  "level": 1,
+  "stem": "Rơ-le thời gian trễ đóng (ON-Delay Timer) hoạt động theo nguyên lý nào?",
+  "opts": [
+   "Khi cấp nguồn tiếp điểm đổi trạng thái ngay lập tức; khi ngắt nguồn sau thời gian (t) tiếp điểm mới trở về",
+   "Chỉ tác động khi nhiệt độ môi trường đạt giá trị đặt trước",
+   "Tiếp điểm đóng mở liên tục theo chu kỳ 1 giây ngay khi cấp nguồn",
+   "Khi cấp nguồn cho cuộn dây Timer, sau một khoảng thời gian đặt trước (t) các tiếp điểm trễ mới chuyển đổi trạng thái; khi mất nguồn tiếp điểm trở về ngay lập tức"
+  ],
+  "correct": 3,
+  "explain": "ON-Delay trễ khi đóng (tính thời gian từ lúc cấp điện cuộn dây) và phục hồi tức thời khi ngắt điện."
+ },
+ {
+  "id": 80,
+  "level": 1,
+  "stem": "Rơ-le thời gian trễ ngắt (OFF-Delay Timer) hoạt động theo nguyên lý nào?",
+  "opts": [
+   "Chỉ hoạt động với nguồn điện xoay chiều 3 pha 380 V",
+   "Sau khi cấp nguồn 10 giây mới bắt đầu đóng tiếp điểm",
+   "Không bao giờ trở về trạng thái ban đầu sau khi ngắt nguồn",
+   "Khi cấp nguồn tiếp điểm tác động ngay lập tức; khi ngắt nguồn cấp, tiếp điểm vẫn duy trì trạng thái thêm một khoảng thời gian đặt trước (t) rồi mới trở về"
+  ],
+  "correct": 3,
+  "explain": "OFF-Delay tác động tức thời khi cấp điện và trì hoãn thời gian nhả khi ngắt tín hiệu điều khiển."
+ },
+ {
+  "id": 81,
+  "level": 1,
+  "stem": "Rơ-le trung gian khác với contactor ở điểm cơ bản nào sau đây?",
+  "opts": [
+   "Rơ-le trung gian không sử dụng cuộn dây điện từ",
+   "Rơ-le trung gian có kích thước nhỏ gọn, dòng định mức tiếp điểm nhỏ (thường ≤ 5–10 A), không có buồng dập hồ quang và dùng cho mạch điều khiển",
+   "Rơ-le trung gian chỉ có 1 tiếp điểm duy nhất",
+   "Rơ-le trung gian dùng để đóng cắt trực tiếp động cơ 100 kW"
+  ],
+  "correct": 1,
+  "explain": "Rơ-le trung gian chỉ đóng cắt dòng nhỏ ở mạch điều khiển, số lượng tiếp điểm nhiều (2–4 cặp) và không có buồng dập hồ quang."
+ },
+ {
+  "id": 82,
+  "level": 1,
+  "stem": "Cảm biến tiệm cận điện cảm phát hiện vật thể kim loại dựa trên hiện tượng vật lý nào?",
+  "opts": [
+   "Sự phản xạ sóng siêu âm tần số 40 kHz",
+   "Sự bức xạ tia hồng ngoại từ vật thể nóng",
+   "Sự suy giảm biên độ dao động của trường điện từ cao tần do dòng điện xoáy (Foucault) sinh ra trong vật kim loại khi tiến vào vùng cảm ứng",
+   "Sự thay đổi điện dung giữa hai bản cực tụ điện"
+  ],
+  "correct": 2,
+  "explain": "Đầu cảm biến điện cảm tạo trường điện từ cao tần; vật kim loại đi vào sẽ sinh dòng xoáy làm suy hao dao động và kích hoạt ngõ ra."
+ },
+ {
+  "id": 83,
+  "level": 1,
+  "stem": "Cảm biến tiệm cận điện dung phát hiện được cả vật phi kim (nhựa, thủy tinh, chất lỏng, bột) dựa trên nguyên lý nào?",
+  "opts": [
+   "Lực ép cơ học lên màng áp điện",
+   "Sự cảm ứng từ trường trong lõi sắt từ",
+   "Sự phát quang của vật thể dưới ánh sáng tử ngoại",
+   "Sự thay đổi hằng số điện môi và điện dung của tụ điện tại đầu cảm biến khi có vật thể tiến lại gần"
+  ],
+  "correct": 3,
+  "explain": "Vật thể đi vào vùng điện trường của cảm biến điện dung làm thay đổi điện dung mạch dao động RC, kích hoạt tín hiệu ra."
+ },
+ {
+  "id": 84,
+  "level": 1,
+  "stem": "Cảm biến quang loại thu – phát độc lập (Through-beam) gồm hai bộ phận tách rời đặt đối diện nhau hoạt động như thế nào?",
+  "opts": [
+   "Bắt buộc phải có gương phản xạ đặt phía đối diện",
+   "Khi có vật thể đi qua cắt ngang chùm tia sáng từ bộ phát sang bộ thu, cảm biến sẽ thay đổi trạng thái tín hiệu ngõ ra",
+   "Bộ phát và bộ thu gắn chung một vỏ, chờ vật thể tự phát sáng",
+   "Chỉ phát hiện được các vật thể làm bằng sắt từ"
+  ],
+  "correct": 1,
+  "explain": "Loại thu – phát độc lập có tầm phát hiện xa nhất và độ tin cậy cao nhất, tác động khi vật chắn chùm tia truyền thẳng."
+ },
+ {
+  "id": 85,
+  "level": 1,
+  "stem": "Cảm biến quang loại phản xạ khuếch tán (Diffuse reflective) phát hiện vật thể bằng cách:",
+  "opts": [
+   "Sử dụng một tấm gương phản xạ chuyên dụng đặt đối diện",
+   "Tiếp xúc trực tiếp vào bề mặt sản phẩm",
+   "Bộ phát chiếu tia sáng trực tiếp tới bề mặt vật thể và bộ thu đặt cùng vỏ nhận ánh sáng khuếch tán phản hồi từ chính vật thể đó",
+   "Đo từ trường biến thiên của vật thể"
+  ],
+  "correct": 2,
+  "explain": "Loại khuếch tán không cần gương phản xạ riêng, sử dụng chính bề mặt vật thể để phản xạ ánh sáng về đầu thu."
+ },
+ {
+  "id": 86,
+  "level": 1,
+  "stem": "Khi đấu nối cảm biến tiệm cận hoặc cảm biến quang công nghiệp loại 3 dây (chuẩn màu dây quốc tế), ba màu dây Nâu (Brown), Xanh dương (Blue) và Đen (Black) tương ứng với chức năng nào?",
+  "opts": [
+   "Nâu: nguồn dương (+VDC); Xanh dương: nguồn âm (0 VDC); Đen: dây tín hiệu ngõ ra (Output)",
+   "Nâu: 0 VDC; Xanh dương: tín hiệu ra; Đen: +24 VDC",
+   "Nâu: nối đất bảo vệ; Xanh dương: pha L1; Đen: pha L2",
+   "Nâu: dây tín hiệu ra; Xanh dương: nguồn dương (+VDC); Đen: nguồn âm (0 VDC)"
+  ],
+  "correct": 0,
+  "explain": "Theo chuẩn IEC 60947-5-2: Brown = +V, Blue = 0V (GND), Black = Output (tín hiệu)."
+ },
+ {
+  "id": 87,
+  "level": 1,
+  "stem": "Sự khác nhau cơ bản giữa ngõ ra cảm biến loại NPN và loại PNP là gì?",
+  "opts": [
+   "Cảm biến NPN xuất tín hiệu mức thấp (kéo về 0 VDC) khi tác động; cảm biến PNP xuất tín hiệu mức cao (cấp +VDC) khi tác động",
+   "Cảm biến NPN có 2 dây; cảm biến PNP có 5 dây",
+   "Cảm biến NPN phát hiện kim loại; cảm biến PNP phát hiện nhựa",
+   "Cảm biến NPN chỉ dùng nguồn xoay chiều 220 V; cảm biến PNP dùng nguồn 24 VDC"
+  ],
+  "correct": 0,
+  "explain": "NPN đóng mạch tải về cực âm (0 V - Sinking); PNP đóng mạch tải về cực dương (+V - Sourcing)."
+ },
+ {
+  "id": 88,
+  "level": 1,
+  "stem": "Trong các phương pháp khởi động động cơ không đồng bộ 3 pha rotor lồng sóc, phương pháp khởi động trực tiếp (DOL) có đặc điểm nào?",
+  "opts": [
+   "Mạch đơn giản, rẻ tiền nhưng dòng điện khởi động rất lớn (gấp 5–7 lần dòng định mức), gây sụt áp lưới",
+   "Giảm dòng điện khởi động xuống còn 1/3 nhưng mạch điều khiển phức tạp",
+   "Chỉ áp dụng được cho động cơ có công suất trên 500 kW",
+   "Điều chỉnh được tốc độ động cơ vô cấp từ 0 đến 100%"
+  ],
+  "correct": 0,
+  "explain": "Khởi động trực tiếp đóng toàn bộ điện áp định mức vào stator nên dòng mở máy lớn (5–7 Iđm), thường dùng cho động cơ công suất nhỏ."
+ },
+ {
+  "id": 89,
+  "level": 1,
+  "stem": "Khi khởi động động cơ không đồng bộ 3 pha bằng phương pháp đổi nối Sao – Tam giác (Y/Δ), dòng điện khởi động và mô-men khởi động thay đổi như thế nào so với khởi động trực tiếp ở chế độ Tam giác?",
+  "opts": [
+   "Dòng điện khởi động giảm đi √3 lần, mô-men khởi động tăng lên 3 lần",
+   "Cả dòng điện khởi động và mô-men khởi động đều giảm đi 3 lần (bằng 1/3)",
+   "Dòng điện khởi động tăng lên 3 lần, mô-men khởi động giảm đi 3 lần",
+   "Cả dòng điện khởi động và mô-men khởi động đều giữ nguyên không đổi"
+  ],
+  "correct": 1,
+  "explain": "Khi đấu Y, điện áp pha giảm √3 lần nên dòng khởi động giảm 3 lần và mô-men khởi động (tỷ lệ bình phương điện áp) cũng giảm 3 lần."
+ },
+ {
+  "id": 90,
+  "level": 1,
+  "stem": "Điều kiện bắt buộc về thông số điện áp của động cơ 3 pha để có thể áp dụng mạch khởi động Sao – Tam giác (Y/Δ) trên lưới điện 3 pha 380 V là gì?",
+  "opts": [
+   "Động cơ một chiều kích từ độc lập 220 VDC",
+   "Động cơ phải có điện áp định mức khi đấu Tam giác là 380 V (nhãn ghi Δ/Y: 380 V / 660 V)",
+   "Động cơ 1 pha tụ ngậm 220 VAC",
+   "Động cơ phải có điện áp định mức khi đấu Sao là 380 V (nhãn ghi Δ/Y: 220 V / 380 V)"
+  ],
+  "correct": 1,
+  "explain": "Vì ở giai đoạn làm việc ổn định động cơ đấu Tam giác trực tiếp vào lưới 380 V, nên điện áp định mức mỗi pha cuộn dây phải là 380 V."
+ },
+ {
+  "id": 91,
+  "level": 1,
+  "stem": "Để đảo chiều quay của động cơ điện không đồng bộ 3 pha, nguyên tắc cơ bản cần thực hiện là gì?",
+  "opts": [
+   "Ngắt bớt một pha nguồn cấp cho động cơ",
+   "Tăng tần số nguồn điện từ 50 Hz lên 60 Hz",
+   "Đảo đồng thời cả ba pha theo vòng tròn (A→B, B→C, C→A)",
+   "Giữ nguyên một pha và đảo thứ tự hai pha còn lại cấp vào dây quấn stator"
+  ],
+  "correct": 3,
+  "explain": "Đảo 2 trong 3 pha làm đảo chiều quay của từ trường quay stator, từ đó đảo chiều quay rotor."
+ },
+ {
+  "id": 92,
+  "level": 1,
+  "stem": "Biến tần (VFD) cấu tạo gồm các khối chức năng cơ bản nào theo trình tự biến đổi năng lượng?",
+  "opts": [
+   "Cầu chì → Rơ-le nhiệt → Contactor 3 pha",
+   "Bộ nghịch lưu (DC → AC) → Máy biến áp tăng áp → Bộ chỉnh lưu (AC → DC)",
+   "Bộ chỉnh lưu (AC → DC) → Mạch trung gian một chiều (DC bus lọc) → Bộ nghịch lưu (DC → AC có tần số và điện áp thay đổi)",
+   "Cảm biến quang → Bộ đếm xung → Van điện từ"
+  ],
+  "correct": 2,
+  "explain": "Biến tần chuyển đổi nguồn AC cố định thành DC qua chỉnh lưu, san phẳng trên DC bus rồi nghịch lưu PWM tạo AC biến thiên f và U."
+ },
+ {
+  "id": 93,
+  "level": 1,
+  "stem": "Khởi động mềm (Soft Starter) điều chỉnh điện áp đặt vào động cơ trong quá trình khởi động và dừng bằng linh kiện bán dẫn nào?",
+  "opts": [
+   "Các tiếp điểm cơ khí đóng cắt tuần tự bằng lò xo",
+   "Các đi-ốt chỉnh lưu không điều khiển",
+   "Các điện trở công suất mắc nối tiếp",
+   "Các cặp Thyristor (SCR) mắc song song ngược trên các pha"
+  ],
+  "correct": 3,
+  "explain": "Khởi động mềm dùng các cặp Thyristor mắc song song ngược điều khiển góc kích để tăng dần điện áp khi khởi động, giúp giảm dòng xung kích."
+ },
+ {
+  "id": 94,
+  "level": 1,
+  "stem": "Sự khác biệt cơ bản giữa khởi động mềm (Soft Starter) và biến tần (VFD) là gì?",
+  "opts": [
+   "Khởi động mềm có thể đảo chiều quay bằng cách đổi cực tính DC",
+   "Khởi động mềm điều chỉnh được tần số lên 400 Hz, còn biến tần thì không",
+   "Khởi động mềm chỉ điều chỉnh điện áp trong giai đoạn khởi động/dừng (không thay đổi tần số làm việc), còn biến tần thay đổi cả tần số và điện áp trong suốt quá trình chạy",
+   "Biến tần chỉ dùng cho động cơ 1 pha, còn khởi động mềm dùng cho động cơ 3 pha"
+  ],
+  "correct": 2,
+  "explain": "Khởi động mềm chỉ khống chế điện áp lúc mở máy/dừng máy và chạy ở tần số lưới 50 Hz; biến tần điều chỉnh vô cấp tốc độ bằng cách đổi f và U."
+ },
+ {
+  "id": 95,
+  "level": 1,
+  "stem": "Trong chu kỳ quét (Scan cycle) cơ bản của một bộ điều khiển PLC, các bước được thực hiện tuần tự như thế nào?",
+  "opts": [
+   "Đọc trạng thái ngõ vào (Input) → Thực thi chương trình người dùng → Cập nhật trạng thái ngõ ra (Output) → Kiểm tra hệ thống/truyền thông",
+   "Thực thi chương trình → Ngắt nguồn cấp → Đọc cảm biến",
+   "Đọc ngõ ra → Xuất tín hiệu ra ngõ vào → Dừng CPU",
+   "Cập nhật ngõ ra → Xóa bộ nhớ chương trình → Đọc ngõ vào"
+  ],
+  "correct": 0,
+  "explain": "PLC hoạt động theo vòng quét tuần hoàn: Đọc Input → Xử lý logic chương trình → Xuất Output."
+ },
+ {
+  "id": 96,
+  "level": 1,
+  "stem": "Ngôn ngữ lập trình PLC phổ biến nhất trong công nghiệp có giao diện đồ họa giống sơ đồ mạch điện rơ-le – contactor truyền thống là ngôn ngữ nào?",
+  "opts": [
+   "Ladder Diagram (LD – Ngôn ngữ hình thang)",
+   "C++ thuần túy",
+   "Structured Text (ST – Văn bản có cấu trúc)",
+   "HTML / CSS"
+  ],
+  "correct": 0,
+  "explain": "Ladder (LD) mô phỏng các thanh dẫn, tiếp điểm thường mở/thường đóng và cuộn hút rất trực quan với kỹ sư điện."
+ },
+ {
+  "id": 97,
+  "level": 1,
+  "stem": "Trong tủ điện công nghiệp, thiết bị nào dùng để bảo vệ quá tải và ngắn mạch cho toàn bộ nhánh mạch điều khiển?",
+  "opts": [
+   "Công tắc chuyển mạch 3 vị trí",
+   "Cảm biến tiệm cận điện dung",
+   "Rơ-le thời gian ON-delay",
+   "Áp-tô-mát tép (MCB) 1 cực hoặc 2 cực dòng định mức nhỏ (ví dụ 2 A – 6 A) hoặc cầu chì điều khiển"
+  ],
+  "correct": 3,
+  "explain": "Mạch điều khiển luôn được bảo vệ riêng bằng MCB dòng nhỏ (2–6 A) hoặc cầu chì để cô lập nhanh khi chạm chập dây điều khiển."
+ },
+ {
+  "id": 98,
+  "level": 1,
+  "stem": "Đèn báo pha và đèn báo trạng thái (Chạy – Dừng – Lỗi) gắn trên mặt tủ điện có chức năng chính là gì?",
+  "opts": [
+   "Khuếch đại tín hiệu điều khiển từ PLC",
+   "Hiển thị trực quan trạng thái nguồn điện và tình trạng vận hành của thiết bị giúp người vận hành giám sát dễ dàng",
+   "Dập tắt hồ quang khi ngắt mạch động lực",
+   "Bảo vệ quá tải thay thế cho rơ-le nhiệt"
+  ],
+  "correct": 1,
+  "explain": "Đèn báo cung cấp thông tin trực quan về nguồn cấp (L1, L2, L3) và trạng thái RUN/STOP/TRIP của hệ thống."
+ },
+ {
+  "id": 99,
+  "level": 1,
+  "stem": "Theo tiêu chuẩn quốc tế về màu sắc đèn báo trạng thái trên tủ điện công nghiệp, đèn màu Đỏ, màu Xanh lá và màu Vàng thường biểu thị tương ứng cho trạng thái nào?",
+  "opts": [
+   "Đỏ: Chế độ tự động; Xanh lá: Chế độ bằng tay; Vàng: Đảo chiều quay",
+   "Đỏ: Mất điện hoàn toàn; Xanh lá: Hỏng cuộn dây; Vàng: Chưa lắp cầu chì",
+   "Đỏ: Đang chạy có điện / hoặc Báo sự cố khẩn cấp; Xanh lá: Sẵn sàng / An toàn / Đang chạy (tùy quy chuẩn nhà máy); Vàng: Cảnh báo bất thường / Quá tải",
+   "Cả ba màu đều chỉ báo trạng thái bảo trì định kỳ"
+  ],
+  "correct": 2,
+  "explain": "Theo IEC 60204-1, màu vàng luôn chỉ cảnh báo/bất thường (như rơ-le nhiệt tác động), đỏ chỉ tình trạng nguy hiểm/dừng khẩn hoặc trạng thái mang điện cần chú ý."
+ },
+ {
+  "id": 100,
+  "level": 1,
+  "stem": "Mạch điện điều khiển và mạch điện động lực trong tủ điện công nghiệp được tách riêng nhằm mục đích chính nào?",
+  "opts": [
+   "Để loại bỏ hoàn toàn việc sử dụng contactor và rơ-le",
+   "Để tăng gấp đôi công suất tiêu thụ của động cơ",
+   "Để động cơ có thể chạy mà không cần nguồn điện lưới",
+   "Đảm bảo an toàn cho người vận hành (sử dụng điện áp điều khiển thấp/nhỏ), dễ dàng tự động hóa, liên động và sửa chữa bảo trì"
+  ],
+  "correct": 3,
+  "explain": "Tách mạch điều khiển (dòng nhỏ, điện áp an toàn) khỏi mạch động lực (dòng lớn, điện áp cao) giúp vận hành an toàn và linh hoạt."
+ },
+ {
+  "id": 101,
+  "level": 1,
+  "stem": "Bảo vệ 'điện áp không' (bảo vệ mất điện áp) trong mạch khởi động từ đơn có ý nghĩa an toàn như thế nào?",
+  "opts": [
+   "Tự động chuyển nguồn sang máy phát điện dự phòng",
+   "Khi mất điện lưới contactor tự nhả ra; khi có điện lưới trở lại động cơ không tự động quay nếu người vận hành chưa nhấn nút ON, tránh tai nạn bất ngờ",
+   "Giữ contactor luôn đóng ngay cả khi mất điện lưới 24 giờ",
+   "Giúp động cơ tự động chạy lại ngay lập tức khi vừa có điện"
+  ],
+  "correct": 1,
+  "explain": "Nhờ tiếp điểm tự giữ K₀ mở ra khi mất điện, hệ thống tránh được nguy cơ máy tự chạy lại đột ngột gây tai nạn khi có điện trở lại."
+ },
+ {
+  "id": 102,
+  "level": 1,
+  "stem": "Trong ký hiệu sơ đồ điện công nghiệp, tiếp điểm thường mở đóng chậm (On-delay NO) và tiếp điểm thường đóng mở chậm (On-delay NC) được sử dụng để làm gì?",
+  "opts": [
+   "Chỉnh lưu điện áp xoay chiều",
+   "Bảo vệ ngắn mạch thay cho cầu chì ống",
+   "Đo dòng điện rò xuống đất",
+   "Thực hiện đóng hoặc ngắt các nhánh mạch điều khiển theo trình tự thời gian định trước"
+  ],
+  "correct": 3,
+  "explain": "Các tiếp điểm tác động có thời gian của Timer giúp tự động hóa các quá trình tuần tự như khởi động Y/Δ, băng tải nối tiếp."
+ },
+ {
+  "id": 103,
+  "level": 1,
+  "stem": "Van điện từ thường đóng (Normally Closed - NC) trong hệ thống cấp nước hoặc khí nén hoạt động như thế nào?",
+  "opts": [
+   "Van chỉ mở được bằng tay vặn cơ khí",
+   "Van luôn mở một nửa bất kể có cấp điện hay không",
+   "Khi chưa cấp điện cho cuộn hút, van đóng kín ngăn lưu chất đi qua; khi cấp điện định mức, lực từ kéo lõi van mở cho lưu chất chảy qua",
+   "Khi chưa cấp điện van luôn mở hoàn toàn; khi cấp điện van mới đóng lại"
+  ],
+  "correct": 2,
+  "explain": "Van điện từ thường đóng (NC) ở trạng thái nghỉ sẽ chặn dòng lưu chất nhờ lực lò xo và mở ra khi cuộn coil được cấp điện."
+ },
+ {
+  "id": 104,
+  "level": 1,
+  "stem": "Bộ điều khiển nhiệt độ (Temperature Controller) nhận tín hiệu đầu vào từ loại thiết bị nào để giám sát nhiệt độ lò gia nhiệt?",
+  "opts": [
+   "Cảm biến nhiệt độ như can nhiệt (Thermocouple loại K, J...) hoặc nhiệt điện trở (Pt100)",
+   "Công tắc hành trình đòn bẩy",
+   "Rơ-le áp suất khí nén",
+   "Cảm biến tiệm cận điện cảm"
+  ],
+  "correct": 0,
+  "explain": "Bộ điều khiển nhiệt độ đọc tín hiệu mV từ cặp nhiệt điện (can nhiệt) hoặc điện trở từ RTD (Pt100) để so sánh với giá trị đặt (SV)."
+ },
+ {
+  "id": 105,
+  "level": 1,
+  "stem": "Thiết bị điện điều khiển được ứng dụng chủ yếu trong lĩnh vực nào?",
+  "opts": [
+   "Chỉ trong mạch khuếch đại âm thanh",
+   "Hệ thống điện công nghiệp và dây chuyền tự động hóa",
+   "Chỉ trong pin năng lượng mặt trời",
+   "Chỉ trong mạng điện tử viễn thông"
+  ],
+  "correct": 1,
+  "explain": "Thiết bị điện điều khiển dùng trong hệ thống điện công nghiệp để thu thập, xử lý, điều khiển và bảo vệ."
+ },
+ {
+  "id": 106,
+  "level": 1,
+  "stem": "Trong hệ thống điều khiển tự động, khối đầu vào (INPUT) thực hiện nhiệm vụ gì?",
+  "opts": [
+   "Đóng cắt trực tiếp động cơ công suất lớn",
+   "Chạy chương trình điều khiển PID",
+   "Thu thập tín hiệu từ hiện trường (nút nhấn, công tắc, cảm biến)",
+   "Dập tắt hồ quang điện"
+  ],
+  "correct": 2,
+  "explain": "Khối đầu vào có nhiệm vụ thu thập thông tin trạng thái và chuyển thành tín hiệu điện đưa về khối xử lý."
+ },
+ {
+  "id": 107,
+  "level": 1,
+  "stem": "Trong hệ thống điều khiển tự động, khối xử lý (PROCESSING) có nhiệm vụ gì?",
+  "opts": [
+   "Làm mát tủ điện công nghiệp",
+   "Xử lý tín hiệu và ra quyết định điều khiển",
+   "Đo áp suất đường ống trực tiếp",
+   "Đóng cắt mạch động lực 500 V"
+  ],
+  "correct": 1,
+  "explain": "Khối xử lý (PLC, biến tần, bộ điều khiển nhiệt độ...) phân tích tín hiệu và ra quyết định điều khiển."
+ },
+ {
+  "id": 108,
+  "level": 1,
+  "stem": "Trong hệ thống điều khiển tự động, khối đầu ra (OUTPUT) thực hiện chức năng nào?",
+  "opts": [
+   "Thu nhận tín hiệu quang học từ vật thể",
+   "Cài đặt tham số tần số cho biến tần",
+   "Đóng cắt và truyền động cơ cấu chấp hành",
+   "Lập trình logic thang (Ladder)"
+  ],
+  "correct": 2,
+  "explain": "Khối đầu ra (contactor, động cơ, van điện từ...) thực hiện đóng cắt – truyền động."
+ },
+ {
+  "id": 109,
+  "level": 1,
+  "stem": "Rơ-le áp suất và rơ-le nhiệt độ dùng để giám sát trạng thái hệ thống được xếp vào nhóm chức năng nào?",
+  "opts": [
+   "Dập hồ quang điện từ",
+   "Điều khiển đầu ra",
+   "Thu thập tín hiệu vào",
+   "Khuếch đại công suất động lực"
+  ],
+  "correct": 2,
+  "explain": "Rơ-le áp suất – nhiệt độ giám sát thông số vật lý và đưa tín hiệu tiếp điểm về mạch điều khiển nên thuộc nhóm thu thập tín hiệu vào."
+ },
+ {
+  "id": 110,
+  "level": 1,
+  "stem": "Bộ điều khiển nhiệt độ PID và bộ điều khiển servo thuộc nhóm chức năng nào?",
+  "opts": [
+   "Nhóm xử lý tín hiệu",
+   "Nhóm cơ cấu chấp hành thủy lực",
+   "Nhóm khí cụ bảo vệ ngắn mạch",
+   "Nhóm thu thập tín hiệu bằng tay"
+  ],
+  "correct": 0,
+  "explain": "Bộ điều khiển nhiệt độ PID và bộ điều khiển servo thuộc nhóm xử lý tín hiệu."
+ },
+ {
+  "id": 111,
+  "level": 1,
+  "stem": "Các bộ điều khiển như Siemens S7-1200, Mitsubishi FX3U, Omron CP1E thuộc dòng thiết bị nào?",
+  "opts": [
+   "Bộ điều khiển logic khả trình (PLC)",
+   "Cảm biến phát hiện vật kim loại",
+   "Khí cụ bảo vệ quá tải nhiệt",
+   "Van đảo chiều khí nén 5/2"
+  ],
+  "correct": 0,
+  "explain": "S7-1200, FX3U, CP1E là các dòng PLC thông dụng trong công nghiệp."
+ },
+ {
+  "id": 112,
+  "level": 1,
+  "stem": "Theo tiêu chuẩn đánh số chân trên khối tiếp điểm nút nhấn và rơ-le điều khiển (IEC), cặp số 11 – 12 biểu thị loại tiếp điểm nào?",
+  "opts": [
+   "Tiếp điểm thường mở (NO)",
+   "Tiếp điểm thường đóng (NC)",
+   "Nguồn cấp cuộn dây",
+   "Tiếp điểm động lực 3 pha"
+  ],
+  "correct": 1,
+  "explain": "Theo chuẩn IEC, cặp số tận cùng là 1-2 (như 11-12, 21-22, 31-32) là tiếp điểm thường đóng (NC)."
+ },
+ {
+  "id": 113,
+  "level": 1,
+  "stem": "Theo tiêu chuẩn đánh số chân trên khối tiếp điểm nút nhấn và rơ-le điều khiển (IEC), cặp số 13 – 14 hoặc 23 – 24 biểu thị loại tiếp điểm nào?",
+  "opts": [
+   "Chân nối đất bảo vệ",
+   "Tiếp điểm thường mở (NO)",
+   "Đầu ra tín hiệu tương tự",
+   "Tiếp điểm thường đóng (NC)"
+  ],
+  "correct": 1,
+  "explain": "Theo chuẩn IEC, cặp số tận cùng là 3-4 (như 13-14, 23-24, 43-44) là tiếp điểm thường mở (NO)."
+ },
+ {
+  "id": 114,
+  "level": 1,
+  "stem": "Vật liệu chế tạo mặt tiếp điểm bên trong nút nhấn và rơ-le điều khiển chất lượng cao thường là gì để đảm bảo dẫn điện tốt và chống oxy hóa?",
+  "opts": [
+   "Nhôm lá mỏng",
+   "Kẽm đúc",
+   "Bạc (tiếp điểm bạc / hợp kim bạc)",
+   "Chì nguyên chất"
+  ],
+  "correct": 2,
+  "explain": "Tiếp điểm sử dụng hợp kim bạc giúp giảm điện trở tiếp xúc và chống oxy hóa bề mặt."
+ },
+ {
+  "id": 115,
+  "level": 1,
+  "stem": "Khi nhấn nút nhấn thông thường, trạng thái các tiếp điểm thay đổi như thế nào?",
+  "opts": [
+   "Cả hai tiếp điểm NO và NC đều mở ra",
+   "Cả hai tiếp điểm NO và NC đều giữ nguyên trạng thái cũ",
+   "Tiếp điểm thường mở (NO) mở ra, tiếp điểm thường đóng (NC) đóng lại",
+   "Tiếp điểm thường mở (NO) đóng lại, tiếp điểm thường đóng (NC) mở ra"
+  ],
+  "correct": 3,
+  "explain": "Khi tác động vào nút nhấn, tiếp điểm NO đóng mạch và tiếp điểm NC ngắt mạch."
+ },
+ {
+  "id": 116,
+  "level": 1,
+  "stem": "Theo quy ước màu sắc nút nhấn điều khiển, nút màu đen thường được dùng cho mục đích gì?",
+  "opts": [
+   "Chỉ dùng làm nút khởi động chính",
+   "Chỉ dùng báo hiệu quá tải nhiệt",
+   "Chỉ dùng cho nút dừng khẩn cấp",
+   "Các chức năng phụ trợ khác (ngoài dừng/khẩn cấp và khởi động)"
+  ],
+  "correct": 3,
+  "explain": "Quy ước màu nút nhấn: đỏ – dừng/khẩn cấp; xanh – khởi động; đen – chức năng khác."
+ },
+ {
+  "id": 117,
+  "level": 1,
+  "stem": "Công tắc chuyển mạch có các vị trí (0, RS, RN, SN, TN) gắn nhãn VOLTMETER trên mặt tủ điện được dùng để làm gì?",
+  "opts": [
+   "Đóng cắt dòng điện tải 600 A",
+   "Điều chỉnh tốc độ vô cấp cho động cơ",
+   "Chuyển mạch chọn chế độ đo/hiển thị điện áp dây hoặc điện áp pha của lưới điện 3 pha",
+   "Đếm số lượng sản phẩm trên băng tải"
+  ],
+  "correct": 2,
+  "explain": "Công tắc chuyển mạch vôn-mét dùng để chuyển đổi các cặp pha cần đo trên cùng một đồng hồ hiển thị."
+ },
+ {
+  "id": 118,
+  "level": 1,
+  "stem": "Ứng dụng điển hình của công tắc hành trình trong công nghiệp là gì?",
+  "opts": [
+   "Khởi động êm động cơ công suất lớn",
+   "Giới hạn hành trình chuyển động, báo vị trí cửa hoặc cần máy",
+   "Đo nhiệt độ lò nung công nghiệp",
+   "Cách ly mạch điều khiển với mạch động lực"
+  ],
+  "correct": 1,
+  "explain": "Công tắc hành trình dùng để giới hạn hành trình cơ khí và xác nhận vị trí đóng/mở của cửa, cần máy."
+ },
+ {
+  "id": 119,
+  "level": 1,
+  "stem": "Ngoài chức năng phát hiện vật và đếm sản phẩm, cảm biến quang còn được ứng dụng rộng rãi để làm gì trong an toàn máy?",
+  "opts": [
+   "Dập tắt hồ quang trong tủ điện",
+   "Làm rào chắn quang bảo vệ an toàn (light curtain)",
+   "Khởi động sao – tam giác cho động cơ",
+   "Thay đổi số vòng dây của nam châm điện"
+  ],
+  "correct": 1,
+  "explain": "Cảm biến quang dạng màn chắn (light curtain) dùng để bảo vệ vùng nguy hiểm của máy."
+ },
+ {
+  "id": 120,
+  "level": 1,
+  "stem": "Trên nhãn kỹ thuật của rơ-le bán dẫn SSR công nghiệp có ghi thông số đầu vào '4–32 VDC' và đầu ra '30 A / 600 VAC'. Thông số '4–32 VDC' biểu thị điều gì?",
+  "opts": [
+   "Dải điện áp tín hiệu điều khiển một chiều cấp vào chân kích của SSR",
+   "Ngưỡng điện áp đánh thủng cách điện vỏ",
+   "Sụt áp trên linh kiện bán dẫn khi dẫn dòng",
+   "Điện áp cực đại của tải động lực xoay chiều"
+  ],
+  "correct": 0,
+  "explain": "4–32 VDC là dải điện áp điều khiển đầu vào của SSR (tương thích tốt với ngõ ra PLC 24 VDC)."
+ },
+ {
+  "id": 121,
+  "level": 1,
+  "stem": "Ký hiệu sơ đồ '5/2' và '3/2' in trên thân van điện từ khí nén (Solenoid Valve) có ý nghĩa gì?",
+  "opts": [
+   "Áp suất làm việc tối thiểu 5 bar và tối đa 2 bar",
+   "Số cửa khí và số vị trí chuyển mạch của van (5 cửa 2 vị trí và 3 cửa 2 vị trí)",
+   "Công suất cuộn hút là 5 W và 3 W",
+   "Điện áp hoạt động là 5 V hoặc 3 V xoay chiều"
+  ],
+  "correct": 1,
+  "explain": "Trong khí nén, ký hiệu 5/2 chỉ van có 5 cửa và 2 vị trí làm việc; 3/2 chỉ 3 cửa và 2 vị trí."
+ },
+ {
+  "id": 122,
+  "level": 1,
+  "stem": "Phân loại contactor theo kết cấu số cực và môi trường dập hồ quang thông dụng gồm:",
+  "opts": [
+   "4 cực, buồng dập hồ quang chân không",
+   "1–3 cực, buồng dập hồ quang không khí",
+   "6–12 cực, buồng dập hồ quang dầu",
+   "1 cực, không có buồng dập hồ quang"
+  ],
+  "correct": 1,
+  "explain": "Contactor hạ áp thông dụng có kết cấu 1–3 cực và dùng buồng dập hồ quang không khí."
+ },
+ {
+  "id": 123,
+  "level": 1,
+  "stem": "Các cấp điện áp cuộn dây (coil) phổ biến khi lựa chọn contactor là:",
+  "opts": [
+   "5 VDC, 12 VDC, 15 VDC",
+   "660 VAC, 1000 VAC, 3300 VAC",
+   "24 VDC, 220 VAC, 380 VAC…",
+   "1,5 VDC, 3 VDC, 9 VDC"
+  ],
+  "correct": 2,
+  "explain": "Các mức điện áp cuộn hút contactor tiêu chuẩn là 24 VDC, 220 VAC, 380 VAC."
+ },
+ {
+  "id": 124,
+  "level": 1,
+  "stem": "Dải dòng điện định mức (Iđm) của tiếp điểm chính contactor thông dụng thường nằm trong khoảng:",
+  "opts": [
+   "0,1 – 5 A",
+   "1000 – 5000 A",
+   "9 – 600 A",
+   "1 – 5 A"
+  ],
+  "correct": 2,
+  "explain": "Dải dòng định mức tiếp điểm chính của contactor thường từ 9 A đến 600 A."
+ },
+ {
+  "id": 125,
+  "level": 1,
+  "stem": "Tuổi thọ cơ học (số lần đóng cắt không tải) điển hình của contactor đạt khoảng:",
+  "opts": [
+   "10⁹ lần đóng cắt",
+   "10² lần đóng cắt",
+   "10⁷ lần đóng cắt",
+   "10³ lần đóng cắt"
+  ],
+  "correct": 2,
+  "explain": "Tuổi thọ cơ học của contactor đạt khoảng 10 triệu (10⁷) lần đóng cắt."
+ },
+ {
+  "id": 126,
+  "level": 1,
+  "stem": "Tuổi thọ điện (số lần đóng cắt có tải định mức) điển hình của contactor đạt khoảng:",
+  "opts": [
+   "10² lần đóng cắt",
+   "10⁴ lần đóng cắt",
+   "10⁸ lần đóng cắt",
+   "10⁶ lần đóng cắt"
+  ],
+  "correct": 3,
+  "explain": "Tuổi thọ điện của contactor đạt khoảng 1 triệu (10⁶) lần đóng cắt."
+ },
+ {
+  "id": 127,
+  "level": 1,
+  "stem": "Trên vỏ contactor 3 pha tiêu chuẩn, các đầu đấu dây nguồn vào mạch động lực phía trên được ký hiệu là:",
+  "opts": [
+   "R/1/L1, S/3/L2, T/5/L3",
+   "43 NO, 31 NC",
+   "U/2/T1, V/4/T2, W/6/T3",
+   "A1, A2"
+  ],
+  "correct": 0,
+  "explain": "Phía trên contactor là đầu vào nguồn động lực ký hiệu 1/L1, 3/L2, 5/L3 (R, S, T); phía dưới là đầu ra tải 2/T1, 4/T2, 6/T3."
+ },
+ {
+  "id": 128,
+  "level": 1,
+  "stem": "Lõi thép kỹ thuật điện của cơ cấu điện từ trong contactor thường có các dạng hình học nào?",
+  "opts": [
+   "Dạng EE, EI hoặc CI",
+   "Dạng thanh thẳng chữ I đơn",
+   "Dạng lò xo xoắn ốc",
+   "Dạng hình cầu rỗng"
+  ],
+  "correct": 0,
+  "explain": "Lõi thép contactor gồm phần tĩnh và nắp động có dạng chữ EE, EI hoặc CI."
+ },
+ {
+  "id": 129,
+  "level": 1,
+  "stem": "Cơ cấu điện từ và hệ tiếp điểm động lực cơ bản của một contactor gồm 4 phần tử cốt lõi nào?",
+  "opts": [
+   "Bánh răng hành tinh, trục vít, ổ bi và vỏ gang",
+   "Thanh lưỡng kim, nút reset, đèn báo và biến dòng",
+   "Biến trở, tụ điện, đi-ốt chỉnh lưu và cầu chì",
+   "Cuộn hút (coil), lò xo đẩy, lõi thép kỹ thuật điện và tiếp điểm động lực"
+  ],
+  "correct": 3,
+  "explain": "Bốn thành phần cơ bản tạo nên cơ cấu đóng cắt của contactor là cuộn hút, lõi thép, lò xo phản lực và hệ tiếp điểm."
+ },
+ {
+  "id": 130,
+  "level": 1,
+  "stem": "Ở trạng thái nghỉ (chưa cấp điện cuộn dây), các tiếp điểm chính của contactor ở trạng thái nào?",
+  "opts": [
+   "Chuyển mạch luân phiên",
+   "Thường đóng (NC)",
+   "Thường mở (NO)",
+   "Đóng một nửa"
+  ],
+  "correct": 2,
+  "explain": "Các tiếp điểm chính của contactor luôn là tiếp điểm thường mở (NO)."
+ },
+ {
+  "id": 131,
+  "level": 1,
+  "stem": "Bộ phận nào truyền chuyển động cơ học từ nắp từ di động tới hệ thống tiếp điểm trong contactor?",
+  "opts": [
+   "Cầu chì bảo vệ",
+   "Buồng dập hồ quang",
+   "Rơ-le nhiệt",
+   "Bộ liên động cơ"
+  ],
+  "correct": 3,
+  "explain": "Nắp từ di động nối cơ học với giá mang tiếp điểm thông qua bộ liên động cơ."
+ },
+ {
+  "id": 132,
+  "level": 1,
+  "stem": "Trong sơ đồ nguyên lý mạch khởi động từ đơn tiêu chuẩn, khí cụ ký hiệu CC ở đầu nguồn động lực 3 pha A, B, C là:",
+  "opts": [
+   "Công tắc chuyển mạch",
+   "Cầu chì bảo vệ",
+   "Cảm biến dòng điện",
+   "Cuộn dây contactor"
+  ],
+  "correct": 1,
+  "explain": "CC là ký hiệu viết tắt của cầu chì bảo vệ ngắn mạch."
+ },
+ {
+  "id": 133,
+  "level": 1,
+  "stem": "Trong sơ đồ mạch khởi động từ đơn, các tiếp điểm K₁, K₂, K₃ trên mạch động lực là bộ phận gì?",
+  "opts": [
+   "Ba tiếp điểm chính của contactor K",
+   "Ba phần tử đốt nóng của rơ-le nhiệt",
+   "Ba nút nhấn điều khiển",
+   "Ba tiếp điểm phụ báo đèn"
+  ],
+  "correct": 0,
+  "explain": "K₁, K₂, K₃ là ba tiếp điểm chính đóng cắt nguồn điện 3 pha cấp cho động cơ."
+ },
+ {
+  "id": 134,
+  "level": 1,
+  "stem": "Trong sơ đồ mạch khởi động từ đơn, tiếp điểm bảo vệ của rơ-le nhiệt (RN) được mắc như thế nào trong mạch điều khiển?",
+  "opts": [
+   "Mắc song song với cuộn dây CD",
+   "Mắc song song với nút nhấn OFF",
+   "Mắc nối tiếp với nút nhấn ON nhưng song song với K₀",
+   "Mắc nối tiếp với cuộn dây CD"
+  ],
+  "correct": 3,
+  "explain": "Tiếp điểm thường đóng của RN mắc nối tiếp với cuộn dây CD để cắt điện cuộn dây khi quá tải."
+ },
+ {
+  "id": 135,
+  "level": 1,
+  "stem": "Nếu nút nhấn bị kẹt cơ khí, tiếp xúc kém hoặc chập thường trực thì nguyên nhân hư hỏng phổ biến là gì?",
+  "opts": [
+   "Tần số biến tần đặt quá cao",
+   "Mất pha nguồn động lực 380 V",
+   "Bụi – ẩm xâm nhập, lò xo yếu hoặc hỏng cách điện",
+   "Dòng điện tải vượt quá định mức"
+  ],
+  "correct": 2,
+  "explain": "Nút nhấn kẹt, không tiếp xúc hoặc chập thường do bụi ẩm, lò xo yếu hoặc hỏng lớp cách điện."
+ },
+ {
+  "id": 136,
+  "level": 1,
+  "stem": "Hướng xử lý kỹ thuật đúng khi nút nhấn bị kẹt hoặc hỏng cách điện là:",
+  "opts": [
+   "Chỉnh lại dòng định mức của rơ-le nhiệt",
+   "Đảo hai pha nguồn động lực",
+   "Tăng điện áp cuộn dây contactor",
+   "Vệ sinh, thay nút nhấn mới và kiểm tra độ kín của vỏ tủ điện"
+  ],
+  "correct": 3,
+  "explain": "Cần vệ sinh, thay nút nhấn hỏng và kiểm tra lại vỏ tủ điện để ngăn bụi ẩm."
+ },
+ {
+  "id": 137,
+  "level": 1,
+  "stem": "Khi tháo buồng dập hồ quang của contactor để kiểm tra, dấu hiệu hư hỏng nào cho thấy bắt buộc phải thay bộ tiếp điểm mới?",
+  "opts": [
+   "Vỏ nhựa bên ngoài bám bụi nhẹ",
+   "Nhãn thông số hơi mờ chữ",
+   "Lò xo phản lực còn sáng bóng",
+   "Bề mặt tiếp điểm bị cháy rỗ sâu, biến dạng, mòn hết lớp tiếp xúc bạc do hồ quang và quá tải kéo dài"
+  ],
+  "correct": 3,
+  "explain": "Tiếp điểm cháy rỗ nặng do hồ quang và quá tải kéo dài sẽ tăng điện trở tiếp xúc, gây nóng và dính tiếp điểm nên phải thay thế."
+ },
+ {
+  "id": 138,
+  "level": 1,
+  "stem": "Mạch khởi động trực tiếp (DOL) gồm các thành phần cơ bản nào theo trình tự từ nguồn đến tải?",
+  "opts": [
+   "Cảm biến quang → rơ-le trung gian → SSR",
+   "Ba contactor → rơ-le thời gian → động cơ nối sao",
+   "Biến tần → PLC → van điện từ khí nén",
+   "Áp-tô-mát → khởi động từ đơn → động cơ 3 pha (kèm nút nhấn ON/OFF, đèn báo)"
+  ],
+  "correct": 3,
+  "explain": "Sơ đồ khởi động trực tiếp DOL gồm áp-tô-mát bảo vệ, khởi động từ đơn cấp nguồn cho động cơ 3 pha và cụm nút nhấn điều khiển."
+ },
+ {
+  "id": 139,
+  "level": 1,
+  "stem": "Trong các sơ đồ mạch trang bị điện theo chuẩn quốc tế (IEC/CADe_SIMU), ký hiệu OLR trong mạch động lực và điều khiển đại diện cho thiết bị nào?",
+  "opts": [
+   "Rơ-le nhiệt bảo vệ quá tải (Overload Relay)",
+   "Đèn báo trạng thái hoạt động",
+   "Cuộn dây hút của contactor",
+   "Công tắc hành trình giới hạn"
+  ],
+  "correct": 0,
+  "explain": "OLR là viết tắt của Overload Relay (rơ-le nhiệt bảo vệ quá tải)."
+ },
+ {
+  "id": 140,
+  "level": 1,
+  "stem": "Trong sơ đồ mạch trang bị điện theo chuẩn quốc tế (IEC/CADe_SIMU), ký hiệu CB và FUSE trên nhánh động lực L₁, L₂, L₃ lần lượt là:",
+  "opts": [
+   "Rơ-le thời gian và rơ-le trung gian",
+   "Contactor và biến tần",
+   "Áp-tô-mát (Circuit Breaker) và cầu chì (Fuse)",
+   "Nút nhấn và công tắc chuyển mạch"
+  ],
+  "correct": 2,
+  "explain": "CB là Circuit Breaker (áp-tô-mát) và FUSE là cầu chì."
+ },
+ {
+  "id": 141,
+  "level": 1,
+  "stem": "Cặp đầu đấu dây cấp nguồn cho cuộn hút của contactor và rơ-le trung gian theo chuẩn quốc tế thường được ký hiệu là gì?",
+  "opts": [
+   "A1 và A2",
+   "T1 và T2",
+   "L1 và L2",
+   "95 và 96"
+  ],
+  "correct": 0,
+  "explain": "Theo chuẩn IEC, hai đầu cuộn dây hút của contactor và rơ-le được ký hiệu là A1 – A2."
+ },
+ {
+  "id": 142,
+  "level": 1,
+  "stem": "Cặp tiếp điểm thường đóng (NC) bảo vệ của rơ-le nhiệt dùng để ngắt mạch điều khiển khi quá tải theo chuẩn quốc tế thường được đánh số chân là gì?",
+  "opts": [
+   "95 – 96",
+   "A1 – A2",
+   "13 – 14",
+   "1 – 2"
+  ],
+  "correct": 0,
+  "explain": "Trên rơ-le nhiệt tiêu chuẩn, cặp chân 95–96 là tiếp điểm thường đóng (NC) bảo vệ, còn 97–98 là tiếp điểm thường mở (NO) báo lỗi."
+ },
+ {
+  "id": 143,
+  "level": 1,
+  "stem": "Khi lựa chọn contactor cho tải động cơ không đồng bộ 3 pha lồng sóc, cấp sử dụng tiêu chuẩn cần tra cứu trên nhãn thiết bị là:",
+  "opts": [
+   "Cấp AC-3",
+   "Cấp DC-13",
+   "Cấp DC-1",
+   "Cấp AC-1 (chỉ dùng cho tải thuần trở)"
+  ],
+  "correct": 0,
+  "explain": "Cấp AC-3 là cấp sử dụng tiêu chuẩn cho việc khởi động và cắt động cơ không đồng bộ rotor lồng sóc."
+ },
+ {
+  "id": 144,
+  "level": 1,
+  "stem": "Trên vỏ công tắc hành trình cơ khí thông dụng thường tích hợp sẵn hai cặp tiếp điểm nào để thuận tiện đấu nối mạch điều khiển?",
+  "opts": [
+   "Chỉ có một cặp chân nguồn A1 – A2",
+   "Một cặp tiếp điểm thường mở (NO) và một cặp tiếp điểm thường đóng (NC)",
+   "Hai tiếp điểm bán dẫn Triac công suất lớn",
+   "Hai cặp tiếp điểm động lực chịu dòng 400 A"
+  ],
+  "correct": 1,
+  "explain": "Công tắc hành trình chuẩn (như dòng WL, XCK) có 1 cặp NO và 1 cặp NC độc lập để đồng thời báo trạng thái và ngắt giới hạn hành trình."
+ },
+ {
+  "id": 145,
+  "level": 2,
+  "stem": "So sánh giữa nút dừng khẩn cấp (Emergency Stop) và nút nhấn dừng (OFF) thông thường, điểm khác biệt quan trọng nhất về mặt cơ khí và an toàn là gì?",
+  "opts": [
+   "Nút dừng khẩn cấp có khóa cơ giữ trạng thái ngắt mạch sau khi nhấn, phải xoay/kéo mở khóa mới phục hồi; nút OFF thông thường tự phục hồi ngay khi nhả tay",
+   "Nút dừng khẩn cấp chỉ ngắt mạch động lực còn nút OFF chỉ ngắt mạch điều khiển",
+   "Nút dừng khẩn cấp dùng tiếp điểm NO còn nút OFF dùng tiếp điểm NC",
+   "Nút dừng khẩn cấp tự động đóng lại sau 5 giây còn nút OFF thì không"
+  ],
+  "correct": 0,
+  "explain": "Nút dừng khẩn cấp dùng tiếp điểm NC kèm khóa cơ, ngăn việc vô tình khởi động lại khi chưa xử lý xong sự cố."
+ },
+ {
+  "id": 146,
+  "level": 2,
+  "stem": "Trong một dây chuyền phân loại sản phẩm gồm các chai nhựa rỗng và lon nhôm trên băng tải, nếu cần đếm TẤT CẢ các sản phẩm đi qua mà không tiếp xúc, loại cảm biến tiệm cận nào phù hợp?",
+  "opts": [
+   "Rơ-le nhiệt lưỡng kim",
+   "Cảm biến tiệm cận điện dung (Capacitive)",
+   "Cảm biến tiệm cận điện cảm (Inductive)",
+   "Công tắc hành trình đòn bẩy"
+  ],
+  "correct": 1,
+  "explain": "Cảm biến tiệm cận điện cảm chỉ phát hiện kim loại (lon nhôm), không phát hiện chai nhựa; cảm biến điện dung phát hiện được cả vật phi kim (nhựa) và kim loại."
+ },
+ {
+  "id": 147,
+  "level": 2,
+  "stem": "Nếu chỉ muốn đếm các chi tiết bằng thép đi qua băng tải trong môi trường nhiều bụi bẩn và hơi nước mà không cần tiếp xúc, nên ưu tiên chọn cảm biến nào?",
+  "opts": [
+   "Cảm biến tiệm cận điện cảm",
+   "Nút nhấn tự phục hồi",
+   "Công tắc chuyển mạch xoay",
+   "Cảm biến quang phản xạ gương"
+  ],
+  "correct": 0,
+  "explain": "Cảm biến tiệm cận điện cảm chuyên phát hiện kim loại không tiếp xúc và ít bị ảnh hưởng bởi bụi/hơi nước hơn cảm biến quang."
+ },
+ {
+  "id": 148,
+  "level": 2,
+  "stem": "Tại sao trong nhiều tủ điều khiển dùng PLC, người ta không đấu trực tiếp đầu ra transistor của PLC vào cuộn dây contactor công suất lớn mà thường qua rơ-le trung gian?",
+  "opts": [
+   "Để cách ly mạch điều khiển điện áp thấp của PLC với mạch lực/cuộn hút lớn và khuếch đại khả năng đóng cắt tiếp điểm",
+   "Vì PLC không có khả năng xuất tín hiệu điều khiển logic",
+   "Vì rơ-le trung gian có chức năng bảo vệ quá tải nhiệt cho động cơ",
+   "Vì rơ-le trung gian giúp biến đổi tần số từ 50 Hz lên 400 Hz"
+  ],
+  "correct": 0,
+  "explain": "Rơ-le trung gian giúp cách ly an toàn cho ngõ ra PLC và tăng số lượng/công suất tiếp điểm điều khiển."
+ },
+ {
+  "id": 149,
+  "level": 2,
+  "stem": "Trong hệ thống gia nhiệt bằng điện trở yêu cầu đóng cắt liên tục hàng chục lần mỗi phút để giữ nhiệt độ ổn định theo thuật toán PID, vì sao nên dùng SSR thay vì contactor cơ khí?",
+  "opts": [
+   "Vì SSR có giá thành rẻ hơn cầu chì và không tỏa nhiệt",
+   "Vì SSR đóng cắt bằng bán dẫn không tiếp điểm, chịu được tần suất đóng cắt cao, không gây tia lửa và không bị mòn tiếp điểm như contactor",
+   "Vì SSR tích hợp sẵn bảo vệ ngắn mạch và quá tải",
+   "Vì contactor không thể đóng cắt tải điện trở xoay chiều"
+  ],
+  "correct": 1,
+  "explain": "Contactor đóng cắt tần suất cao sẽ nhanh cháy rỗ, dính tiếp điểm; SSR dùng triac/thyristor nên đóng cắt nhanh, không tia lửa, tuổi thọ cao."
+ },
+ {
+  "id": 150,
+  "level": 2,
+  "stem": "Khi thiết kế mạch điều khiển dùng khởi động từ đơn cho động cơ 3 pha 380 V, cuộn dây contactor có điện áp định mức 220 VAC. Cách lấy nguồn cho mạch điều khiển nào sau đây là đúng?",
+  "opts": [
+   "Đấu nối tiếp cuộn dây vào một pha của động cơ",
+   "Lấy từ một dây pha và dây trung tính (220 VAC)",
+   "Lấy từ hai dây pha bất kỳ của lưới 3 pha (380 VAC)",
+   "Lấy từ nguồn một chiều 24 VDC"
+  ],
+  "correct": 1,
+  "explain": "Cuộn dây 220 VAC phải cấp đúng điện áp định mức (1 pha + 1 trung tính); nếu đấu vào 2 pha (380 V) sẽ cháy cuộn dây."
+ },
+ {
+  "id": 151,
+  "level": 2,
+  "stem": "Trong sơ đồ mạch khởi động từ đơn, các phần tử đốt nóng của rơ-le nhiệt (RN) được mắc trên mạch động lực. Khi động cơ bị quá tải kéo dài, cơ chế bảo vệ diễn ra như thế nào?",
+  "opts": [
+   "Rơ-le nhiệt làm nổ cầu chì CC ngay lập tức",
+   "Rơ-le nhiệt tự động ngắt trực tiếp mạch động lực 3 pha bằng tiếp điểm chính của nó",
+   "Phần tử đốt nóng làm thanh lưỡng kim uốn cong, mở tiếp điểm thường đóng RN ở mạch điều khiển, cắt điện cuộn CD làm contactor K nhả",
+   "Tiếp điểm K₀ tự động mở ra trước khi rơ-le nhiệt tác động"
+  ],
+  "correct": 2,
+  "explain": "Rơ-le nhiệt không cắt trực tiếp mạch động lực mà mở tiếp điểm phụ NC (RN) nối tiếp với cuộn dây CD, làm contactor nhả ra."
+ },
+ {
+  "id": 152,
+  "level": 2,
+  "stem": "Trong mạch khởi động từ đơn, giả sử tiếp điểm phụ tự giữ K₀ bị hỏng (luôn hở, không đóng lại được khi contactor hút). Khi người vận hành nhấn và giữ nút ON, sau đó nhả tay ra thì hiện tượng gì xảy ra?",
+  "opts": [
+   "Cầu chì CC bị đứt do ngắn mạch",
+   "Động cơ không chạy ngay cả khi đang nhấn giữ nút ON",
+   "Động cơ chạy liên tục và không thể dừng bằng nút OFF",
+   "Động cơ chạy khi đang giữ nút ON, nhưng dừng ngay lập tức khi nhả tay khỏi nút ON"
+  ],
+  "correct": 3,
+  "explain": "Khi giữ ON, dòng vẫn qua ON cấp cho cuộn CD nên động cơ chạy; khi nhả ON, do K₀ không đóng nên mạch tự giữ hở, cuộn CD mất điện và động cơ dừng."
+ },
+ {
+  "id": 153,
+  "level": 2,
+  "stem": "Giả sử trong mạch khởi động từ đơn, tiếp điểm thường đóng của nút OFF bị kẹt ở trạng thái luôn đóng (chập). Khi động cơ đang chạy, người vận hành nhấn nút OFF thì hiện tượng gì xảy ra?",
+  "opts": [
+   "Động cơ tự động đảo chiều quay",
+   "Contactor kêu ù và cháy cuộn dây",
+   "Động cơ vẫn tiếp tục chạy bình thường, không dừng lại được bằng nút OFF",
+   "Động cơ dừng ngay lập tức và rơ-le nhiệt tác động"
+  ],
+  "correct": 2,
+  "explain": "Nếu tiếp điểm OFF bị chập (luôn dẫn), nhấn OFF không làm hở mạch điều khiển nên cuộn CD vẫn có điện qua nhánh tự giữ K₀."
+ },
+ {
+  "id": 154,
+  "level": 2,
+  "stem": "Trong mạch khởi động từ đơn, nếu đấu nhầm tiếp điểm thường đóng (NC) của contactor làm tiếp điểm tự giữ K₀ thay vì tiếp điểm thường mở (NO), hiện tượng gì sẽ xảy ra ngay khi vừa cấp nguồn điều khiển (chưa nhấn ON)?",
+  "opts": [
+   "Mạch hoàn toàn không hoạt động kể cả khi nhấn nút ON",
+   "Rơ-le nhiệt tác động ngay lập tức",
+   "Động cơ chạy ổn định ngay mà không cần nhấn nút ON",
+   "Cuộn dây CD có điện ngay lập tức làm contactor hút, đồng thời tiếp điểm NC mở ra làm contactor nhả, tạo hiện tượng đóng-nhả liên tục (rung/lạch cạch)"
+  ],
+  "correct": 3,
+  "explain": "Đấu nhầm NC song song ON tạo mạch dao động tự kích (chuông điện): có điện → hút → mở NC → mất điện → nhả → đóng NC lặp lại liên tục."
+ },
+ {
+  "id": 155,
+  "level": 2,
+  "stem": "Trong mạch đảo chiều quay động cơ không đồng bộ 3 pha dùng hai contactor K_T (thuận) và K_N (nghịch), điều gì sẽ xảy ra nếu cả hai contactor hút đồng thời do không có khóa liên động?",
+  "opts": [
+   "Gây ngắn mạch trực tiếp giữa hai pha nguồn động lực thông qua các tiếp điểm chính",
+   "Hai contactor tự động chuyển sang chế độ khởi động sao – tam giác",
+   "Động cơ quay với tốc độ gấp đôi định mức",
+   "Động cơ đứng yên êm ái và tiết kiệm điện năng"
+  ],
+  "correct": 0,
+  "explain": "Vì hai pha đã được đảo chéo ở đầu ra/vào giữa K_T và K_N, nếu cả hai cùng đóng sẽ nối tắt hai pha nguồn gây ngắn mạch nghiêm trọng."
+ },
+ {
+  "id": 156,
+  "level": 2,
+  "stem": "Khóa liên động điện trong mạch đảo chiều quay dùng hai contactor K_T và K_N được thực hiện như thế nào?",
+  "opts": [
+   "Mắc song song hai tiếp điểm chính của K_T và K_N",
+   "Mắc song song tiếp điểm phụ thường mở (NO) của K_N với nút nhấn chạy thuận",
+   "Mắc nối tiếp hai cuộn dây K_T và K_N với nhau",
+   "Mắc nối tiếp tiếp điểm phụ thường đóng (NC) của K_N vào nhánh cuộn dây K_T và ngược lại"
+  ],
+  "correct": 3,
+  "explain": "Khi K_T hút, tiếp điểm NC của K_T mở ra ngắt đường cấp điện cho cuộn K_N, ngăn không cho K_N hút đồng thời."
+ },
+ {
+  "id": 157,
+  "level": 2,
+  "stem": "Trong mạch khởi động sao – tam giác (Y/Δ) gồm 3 contactor (K chính, KY sao, KΔ tam giác) và 1 rơ-le thời gian, cặp contactor nào bắt buộc phải khóa liên động với nhau?",
+  "opts": [
+   "Contactor chính (K) và contactor tam giác (KΔ)",
+   "Contactor chính (K) và contactor sao (KY)",
+   "Không cần khóa liên động giữa bất kỳ contactor nào",
+   "Contactor sao (KY) và contactor tam giác (KΔ)"
+  ],
+  "correct": 3,
+  "explain": "Nếu KY và KΔ cùng đóng đồng thời sẽ gây ngắn mạch 3 pha ở đầu cuối cuộn dây stator động cơ."
+ },
+ {
+  "id": 158,
+  "level": 2,
+  "stem": "Trong ứng dụng khởi động tuần tự hai động cơ (Động cơ 2 chỉ chạy được sau khi Động cơ 1 đã chạy), tiếp điểm phụ thường mở (NO) của contactor K₁ được mắc như thế nào trong mạch điều khiển của contactor K₂?",
+  "opts": [
+   "Mắc nối tiếp với tiếp điểm nhiệt của Động cơ 1 nhưng song song với K₂",
+   "Mắc song song với nút dừng OFF của Động cơ 1",
+   "Mắc nối tiếp trước nhánh điều khiển của cuộn dây K₂",
+   "Mắc song song với cuộn dây K₂"
+  ],
+  "correct": 2,
+  "explain": "Khi K₁ chưa hút, tiếp điểm NO của K₁ mở nên không thể cấp điện cho K₂; chỉ khi K₁ đã hút (Động cơ 1 chạy) thì mạch K₂ mới sẵn sàng hoạt động."
+ },
+ {
+  "id": 159,
+  "level": 2,
+  "stem": "Biến tần (VFD) điều khiển tốc độ động cơ không đồng bộ 3 pha bằng cách thay đổi đồng thời cả tần số (f) và điện áp (U) nhằm mục đích gì?",
+  "opts": [
+   "Duy trì từ thông khe hở không khí ổn định, đảm bảo mô-men khởi động lớn và tránh bão hòa mạch từ",
+   "Làm giảm tuổi thọ cách điện của cuộn dây stator",
+   "Tăng tổn hao sắt từ trong lõi thép động cơ",
+   "Giữ nguyên tốc độ quay của trục động cơ ở mọi tần số"
+  ],
+  "correct": 0,
+  "explain": "Giữ tỷ số U/f phù hợp giúp động cơ tạo mô-men khởi động lớn và vận hành êm ái ở dải tốc độ rộng."
+ },
+ {
+  "id": 160,
+  "level": 2,
+  "stem": "Khi lựa chọn rơ-le nhiệt bảo vệ cho một động cơ 3 pha có dòng điện định mức Iđm = 10 A, giá trị dòng điện chỉnh định trên rơ-le nhiệt nên đặt như thế nào?",
+  "opts": [
+   "Đặt gấp đôi dòng định mức (20 A) để động cơ không bao giờ bị ngắt",
+   "Đặt bằng 0 A để rơ-le tự động dò dòng",
+   "Đặt xấp xỉ bằng dòng định mức của động cơ (khoảng 10 A, thường từ 1,0 đến 1,05 lần Iđm)",
+   "Đặt bằng một nửa dòng định mức (5 A) để bảo vệ nhạy nhất"
+  ],
+  "correct": 2,
+  "explain": "Cần chỉnh rơ-le nhiệt về đúng dòng định mức của động cơ; chỉnh quá thấp gây nhảy liên tục, chỉnh quá cao mất tác dụng bảo vệ."
+ },
+ {
+  "id": 161,
+  "level": 2,
+  "stem": "Vì sao không dùng rơ-le nhiệt để bảo vệ ngắn mạch cho động cơ mà phải kết hợp thêm cầu chì (CC) hoặc áp-tô-mát (CB)?",
+  "opts": [
+   "Vì rơ-le nhiệt không có tiếp điểm phụ thường đóng",
+   "Vì rơ-le nhiệt làm tăng điện áp lưới khi ngắn mạch",
+   "Vì rơ-le nhiệt hoạt động dựa trên quán tính nhiệt của thanh lưỡng kim nên tác động chậm, không kịp cắt dòng ngắn mạch tức thời",
+   "Vì rơ-le nhiệt chỉ hoạt động ở mạch một chiều"
+  ],
+  "correct": 2,
+  "explain": "Rơ-le nhiệt bảo vệ quá tải (tác động có thời gian trễ theo nhiệt độ), còn cầu chì/áp-tô-mát cắt nhanh dòng ngắn mạch lớn."
+ },
+ {
+  "id": 162,
+  "level": 2,
+  "stem": "Một contactor có thông số ghi trên nhãn: AC-1: 32 A, AC-3: 18 A. Nếu dùng contactor này để đóng cắt một động cơ không đồng bộ 3 pha lồng sóc, dòng điện định mức tối đa của động cơ không được vượt quá bao nhiêu?",
+  "opts": [
+   "50 A",
+   "18 A",
+   "32 A",
+   "14 A"
+  ],
+  "correct": 1,
+  "explain": "Động cơ không đồng bộ 3 pha thuộc chế độ tải cảm kháng có dòng khởi động lớn (cấp AC-3), do đó phải chọn theo thông số AC-3 = 18 A."
+ },
+ {
+  "id": 163,
+  "level": 2,
+  "stem": "Trên nhãn một contactor có bảng thông số công suất tải AC-3 ở các cấp điện áp 230 V, 400 V, 660 V lần lượt là 4 kW, 7,5 kW, 10 kW. Điều này cho thấy quy luật gì khi chọn contactor?",
+  "opts": [
+   "Contactor này chỉ dùng được ở điện áp 230 V",
+   "Cùng một dòng định mức tiếp điểm, khi điện áp lưới tăng lên thì công suất động cơ mà contactor điều khiển được cũng tăng lên",
+   "Điện áp lưới càng cao thì công suất động cơ cho phép càng giảm",
+   "Công suất động cơ không phụ thuộc vào cấp điện áp sử dụng"
+  ],
+  "correct": 1,
+  "explain": "Vì P = √3·U·I·cosφ, với cùng giới hạn dòng I = 18 A (AC-3), điện áp U càng lớn thì công suất P điều khiển được càng lớn."
+ },
+ {
+  "id": 164,
+  "level": 2,
+  "stem": "Tại sao trên mặt cực của lõi thép contactor xoay chiều (AC) thường có gắn thêm một vòng đồng ngắn mạch (vòng chống rung)?",
+  "opts": [
+   "Để thay thế lò xo phản lực khi mất điện",
+   "Để tăng điện trở của cuộn dây hút",
+   "Để làm mát cho buồng dập hồ quang",
+   "Để tạo từ thông lệch pha, triệt tiêu lực hút bằng 0 khi dòng điện xoay chiều đi qua điểm 0, giúp contactor không bị rung và kêu ù"
+  ],
+  "correct": 3,
+  "explain": "Lực hút điện từ xoay chiều biến thiên theo bình phương dòng điện nên về 0 hai lần mỗi chu kỳ; vòng ngắn mạch giữ lực hút luôn lớn hơn lực lò xo, chống rung/kêu ù."
+ },
+ {
+  "id": 165,
+  "level": 2,
+  "stem": "Nếu điện áp cấp cho cuộn dây contactor xoay chiều thấp hơn nhiều so với điện áp định mức (ví dụ cuộn 220 VAC nhưng chỉ cấp 130 VAC), hiện tượng gì dễ xảy ra nhất?",
+  "opts": [
+   "Tiếp điểm chính đóng nhanh hơn bình thường 10 lần",
+   "Contactor hút cực kỳ chặt và tiết kiệm điện năng hơn",
+   "Lực hút điện từ không thắng nổi lực lò xo hoặc hút không khít làm khe hở từ lớn, dòng qua cuộn dây tăng cao gây nóng và cháy cuộn dây",
+   "Rơ-le nhiệt tự động ngắt mạch điều khiển ngay lập tức"
+  ],
+  "correct": 2,
+  "explain": "Khi nắp từ không hút khít, điện cảm cuộn dây xoay chiều nhỏ nên tổng trở Z nhỏ, dòng điện chạy qua cuộn dây rất lớn dễ làm cháy cuộn dây."
+ },
+ {
+  "id": 166,
+  "level": 2,
+  "stem": "Van điện từ khí nén loại 5/2 thường được dùng để điều khiển cơ cấu chấp hành nào?",
+  "opts": [
+   "Đèn báo trạng thái trên mặt tủ điện",
+   "Xi-lanh khí nén tác động kép (hai chiều tiến – lùi)",
+   "Động cơ điện xoay chiều 3 pha công suất lớn",
+   "Cảm biến tiệm cận điện cảm"
+  ],
+  "correct": 1,
+  "explain": "Van 5/2 có 5 cửa, 2 vị trí chuyển đổi luồng khí nén cấp vào hai buồng của xi-lanh tác động kép."
+ },
+ {
+  "id": 167,
+  "level": 2,
+  "stem": "Trong sơ đồ mạch khởi động từ đơn, tại sao tiếp điểm tự giữ K₁₂ (hoặc K₀) lại được mắc song song với nút nhấn ON mà không mắc song song với cả cụm (OFF + ON)?",
+  "opts": [
+   "Để bảo vệ quá tải cho cuộn dây contactor",
+   "Để nút OFF có thể khởi động được động cơ",
+   "Để tiết kiệm dây dẫn trong tủ điện",
+   "Để khi nhấn nút OFF (nằm nối tiếp phía trước), cả nhánh nút ON và nhánh tự giữ đều bị ngắt nguồn, đảm bảo dừng được động cơ"
+  ],
+  "correct": 3,
+  "explain": "Nếu tiếp điểm tự giữ mắc song song cả OFF và ON thì sau khi khởi động, nhấn OFF sẽ không thể cắt được đường duy trì nguồn."
+ },
+ {
+  "id": 168,
+  "level": 2,
+  "stem": "Khi thiết kế mạch điều khiển có nhiều nút nhấn dừng (OFF₁, OFF₂) đặt ở các vị trí khác nhau trên máy để người vận hành có thể dừng máy từ nhiều chỗ, các nút OFF này phải được mắc như thế nào?",
+  "opts": [
+   "Mắc nối tiếp với nhau (dùng tiếp điểm NC)",
+   "Mắc song song với nhau (dùng tiếp điểm NC)",
+   "Mắc nối tiếp với nút nhấn ON nhưng nằm trong nhánh song song với K₀",
+   "Mắc song song với tiếp điểm tự giữ K₀"
+  ],
+  "correct": 0,
+  "explain": "Mắc nối tiếp các nút OFF (NC) giúp việc nhấn bất kỳ nút OFF nào cũng làm hở mạch và dừng hệ thống ngay lập tức."
+ },
+ {
+  "id": 169,
+  "level": 2,
+  "stem": "Khi cần khởi động một động cơ từ hai vị trí khác nhau (dùng hai nút ON₁ và ON₂), hai nút nhấn ON này phải được đấu nối như thế nào trong mạch khởi động từ đơn?",
+  "opts": [
+   "Mắc song song với nhau và song song với tiếp điểm tự giữ K₀",
+   "Mắc nối tiếp với nhau (bắt buộc nhấn cả hai cùng lúc mới chạy)",
+   "Mắc nối tiếp với tiếp điểm tự giữ K₀",
+   "Mắc song song với nút nhấn dừng OFF"
+  ],
+  "correct": 0,
+  "explain": "Mắc song song ON₁, ON₂ và K₀ giúp nhấn bất kỳ nút ON nào cũng cấp điện cho cuộn dây contactor và duy trì trạng thái chạy."
+ },
+ {
+  "id": 170,
+  "level": 2,
+  "stem": "Nếu một nút nhấn tự phục hồi bị yếu hoặc gãy lò xo phản lực bên trong, hậu quả nào có thể xảy ra trong mạch khởi động từ đơn?",
+  "opts": [
+   "Động cơ quay ngược chiều so với thiết kế",
+   "Nút ON bị kẹt ở trạng thái đóng sau khi nhấn, khiến việc nhấn nút OFF không thể dừng động cơ (hoặc động cơ chạy lại ngay khi nhả OFF)",
+   "Rơ-le nhiệt tăng gấp đôi dòng điện định mức",
+   "Contactor không bao giờ đóng được tiếp điểm chính"
+  ],
+  "correct": 1,
+  "explain": "Nếu nút ON bị kẹt đóng liên tục, đường cấp điện qua ON luôn thông nên dù nhấn OFF ngắt tự giữ thì khi nhả OFF mạch vẫn tự chạy lại."
+ },
+ {
+  "id": 171,
+  "level": 2,
+  "stem": "Một cảm biến quang được dùng làm rào chắn bảo vệ an toàn (light curtain) cho máy dập công nghiệp. Khi tay người vận hành vô tình đưa vào vùng nguy hiểm làm chắn chùm tia hồng ngoại, hệ thống điều khiển phải xử lý như thế nào?",
+  "opts": [
+   "Cảm biến chuyển mạch sang chế độ tự giữ để máy tiếp tục chạy",
+   "Cảm biến cấp điện trực tiếp cho rơ-le nhiệt để làm nóng thanh lưỡng kim",
+   "Cảm biến tự động tăng tốc độ máy dập để hoàn thành chu trình nhanh hơn",
+   "Cảm biến gửi tín hiệu về PLC/rơ-le an toàn để ngắt ngay cuộn dây contactor/van điều khiển, dừng máy tức thì"
+  ],
+  "correct": 3,
+  "explain": "Khi chùm tia bị che khuất, cảm biến tác động ngắt mạch điều khiển qua PLC/rơ-le để dừng cơ cấu chấp hành đảm bảo an toàn."
+ },
+ {
+  "id": 172,
+  "level": 2,
+  "stem": "Trong hệ thống tự động hóa dùng PLC (như Siemens S7-1200), nếu muốn đưa tín hiệu nhiệt độ liên tục (4–20 mA hoặc 0–10 V) từ cảm biến vào PLC để xử lý PID, tín hiệu đó được nối tới loại ngõ vào nào?",
+  "opts": [
+   "Ngõ vào tương tự (Analog Input - AI)",
+   "Ngõ ra rơ-le (Relay Output - DO)",
+   "Ngõ vào số (Digital Input - DI)",
+   "Nguồn cấp động lực 3 pha"
+  ],
+  "correct": 0,
+  "explain": "PLC nhận tín hiệu số (Digital) và tín hiệu tương tự (Analog); tín hiệu liên tục như nhiệt độ đưa vào Analog Input."
+ },
+ {
+  "id": 173,
+  "level": 2,
+  "stem": "Khi thay thế một cuộn dây (coil) bị cháy của contactor, thông số kỹ thuật nào bắt buộc phải kiểm tra để khớp với thiết kế mạch điều khiển hiện có?",
+  "opts": [
+   "Điện áp định mức và loại dòng điện của cuộn dây (ví dụ 220 VAC 50 Hz hoặc 24 VDC)",
+   "Màu sắc của vỏ nút nhấn khởi động",
+   "Đường kính trục của động cơ 3 pha",
+   "Khoảng cách phát hiện của cảm biến tiệm cận"
+  ],
+  "correct": 0,
+  "explain": "Nếu lắp nhầm cuộn dây 24 VDC vào nguồn 220 VAC sẽ làm cháy cuộn ngay lập tức, hoặc lắp cuộn 220 VAC vào nguồn 24 VDC thì contactor không hút được."
+ },
+ {
+  "id": 174,
+  "level": 2,
+  "stem": "Bộ điều khiển nhiệt độ PID thường kết hợp với thiết bị chấp hành nào ở đầu ra để điều khiển công suất thanh điện trở gia nhiệt một cách chính xác và bền bỉ?",
+  "opts": [
+   "Rơ-le bán dẫn SSR",
+   "Công tắc chuyển mạch xoay tay",
+   "Van điện từ khí nén 5/2",
+   "Công tắc hành trình cơ khí"
+  ],
+  "correct": 0,
+  "explain": "Bộ điều khiển nhiệt độ PID xuất xung điều khiển tần số cao tới SSR để đóng cắt điện trở gia nhiệt chính xác, không gây tia lửa."
+ },
+ {
+  "id": 175,
+  "level": 2,
+  "stem": "Trong sơ đồ mạch điều khiển công nghiệp, việc đánh số thứ tự đầu dây (ví dụ 7, 8, 9, 10) tại các điểm nối giữa nút nhấn, tiếp điểm phụ K₀, cuộn dây CD và rơ-le nhiệt RN có ý nghĩa gì trong thực tế?",
+  "opts": [
+   "Là thời gian trễ tính bằng giây của rơ-le thời gian",
+   "Là số thứ tự đầu dây (nhãn đầu cốt) giúp thợ điện đấu nối đúng sơ đồ và dễ dàng kiểm tra, sửa chữa khi có sự cố",
+   "Là dòng điện định mức tính bằng Ampe của cầu chì",
+   "Là giá trị điện áp tính bằng Vôn tại các điểm đó"
+  ],
+  "correct": 1,
+  "explain": "Đánh số đầu dây (nhãn đầu cốt) là tiêu chuẩn kỹ thuật giúp đấu nối chính xác và thuận tiện dò mạch khi bảo trì."
+ },
+ {
+  "id": 176,
+  "level": 2,
+  "stem": "Tại sao trong mạch khởi động sao – tam giác (Y/Δ), người ta không chuyển trực tiếp từ trạng thái sao (Y) sang tam giác (Δ) ngay tức thì khi vừa nhấn nút khởi động?",
+  "opts": [
+   "Vì nút nhấn ON cần giữ liên tục trong suốt quá trình chạy sao",
+   "Vì động cơ cần một khoảng thời gian (do rơ-le thời gian định sẵn) để tăng tốc đến gần tốc độ định mức, tránh dòng điện xung kích lớn khi chuyển sang Δ",
+   "Vì rơ-le nhiệt chỉ cho phép đóng mạch tam giác sau 1 giờ vận hành",
+   "Vì cuộn dây contactor tam giác cần thời gian để làm nóng trước khi hút"
+  ],
+  "correct": 1,
+  "explain": "Khởi động ở chế độ Y giúp giảm điện áp đặt lên mỗi pha cuộn dây còn U_d/√3 nên giảm dòng khởi động còn 1/3; chờ động cơ đạt tốc độ ổn định mới chuyển sang Δ."
+ },
+ {
+  "id": 177,
+  "level": 2,
+  "stem": "Trong hệ thống điều khiển động cơ bằng biến tần, thông số 'Thời gian tăng tốc' (Acceleration time) được cài đặt quá ngắn (ví dụ 0,2 giây cho quạt công nghiệp quán tính lớn) sẽ dễ dẫn đến lỗi gì trên biến tần?",
+  "opts": [
+   "Lỗi quá dòng (Overcurrent - OC) do biến tần phải cấp dòng điện lớn để kéo tốc độ động cơ tăng quá nhanh",
+   "Lỗi mất nguồn đầu vào (Input Phase Loss)",
+   "Động cơ tự động quay ngược chiều kim đồng hồ",
+   "Lỗi quá nhiệt buồng dập hồ quang"
+  ],
+  "correct": 0,
+  "explain": "Thời gian tăng tốc quá ngắn với tải có mô-men quán tính lớn làm độ trượt tăng cao, dòng điện vượt ngưỡng bảo vệ quá dòng của biến tần."
+ },
+ {
+  "id": 178,
+  "level": 2,
+  "stem": "Ngược lại, nếu cài đặt 'Thời gian giảm tốc' (Deceleration time) trên biến tần quá ngắn đối với tải có quán tính lớn mà không lắp điện trở xả (braking resistor), biến tần thường báo lỗi gì?",
+  "opts": [
+   "Lỗi đứt dây cảm biến nhiệt độ Pt100",
+   "Lỗi quá áp trên thanh cái một chiều (Overvoltage - OV) do động cơ chuyển sang chế độ phát điện trả năng lượng về tụ DC bus",
+   "Lỗi kẹt nút nhấn dừng khẩn cấp",
+   "Lỗi thấp áp nguồn lưới (Undervoltage - UV)"
+  ],
+  "correct": 1,
+  "explain": "Khi giảm tốc gấp, động cơ trở thành máy phát tái sinh năng lượng nạp vào tụ DC bus làm điện áp DC tăng vọt gây lỗi OV."
+ },
+ {
+  "id": 179,
+  "level": 2,
+  "stem": "Khi sử dụng rơ-le nhiệt có chức năng bù nhiệt độ môi trường, bộ phận bù nhiệt giúp rơ-le nhiệt:",
+  "opts": [
+   "Tăng gấp đôi dòng điện định mức của contactor",
+   "Chuyển đổi tín hiệu nhiệt độ thành xung PWM",
+   "Duy trì đặc tính tác động chính xác theo dòng điện tải mà không bị tác động sai khi nhiệt độ xung quanh tủ điện thay đổi",
+   "Tự động làm mát động cơ khi nhiệt độ xưởng tăng cao"
+  ],
+  "correct": 2,
+  "explain": "Thanh lưỡng kim phụ bù nhiệt giúp loại bỏ ảnh hưởng của nhiệt độ môi trường tủ điện, chỉ phản ứng với nhiệt do dòng điện tải gây ra."
+ },
+ {
+  "id": 180,
+  "level": 2,
+  "stem": "Trong các phương pháp hãm dừng động cơ không đồng bộ 3 pha trong trang bị điện công nghiệp, 'hãm ngược' (Plugging) được thực hiện bằng cách nào?",
+  "opts": [
+   "Ngắt nguồn xoay chiều và cấp nguồn một chiều 24 VDC vào hai pha stator",
+   "Đảo thứ tự hai trong ba pha nguồn cấp cho stator khi động cơ đang quay để tạo mô-men hãm ngược chiều, sau đó cắt nguồn kịp thời khi tốc độ gần bằng 0",
+   "Nhấn giữ đồng thời cả nút ON và nút OFF",
+   "Nối tắt ba đầu dây stator vào điện trở phụ"
+  ],
+  "correct": 1,
+  "explain": "Hãm ngược đảo 2 pha để từ trường quay ngược chiều quay của rotor, tạo mô-men hãm rất lớn; cần rơ-le kiểm tra tốc độ để ngắt nguồn khi tốc độ về 0 tránh quay ngược."
+ },
+ {
+  "id": 181,
+  "level": 2,
+  "stem": "Trong phương pháp 'hãm động năng' (Dynamic Braking) cho động cơ không đồng bộ 3 pha, sau khi cắt cuộn dây stator khỏi lưới điện xoay chiều, người ta cấp nguồn gì vào cuộn dây stator?",
+  "opts": [
+   "Cấp nguồn điện một chiều (DC) điện áp thấp vào hai pha của dây quấn stator để tạo từ trường đứng yên sinh mô-men hãm",
+   "Nối trực tiếp ba pha stator xuống đất",
+   "Cấp nguồn xoay chiều 380 V ngược thứ tự pha",
+   "Cấp nguồn xoay chiều tần số 400 Hz vào stator"
+  ],
+  "correct": 0,
+  "explain": "Từ trường đứng yên do dòng DC tạo ra cảm ứng dòng điện trong rotor đang quay, sinh mô-men hãm êm và không làm động cơ quay ngược lại."
+ },
+ {
+  "id": 182,
+  "level": 2,
+  "stem": "Tại sao trên các tiếp điểm của khí cụ điện đóng cắt dòng lớn (như contactor công suất lớn) người ta thường dùng hợp kim Bạc – Cadmi Oxit (AgCdO) hoặc Bạc – Thiếc Oxit (AgSnO₂) thay vì đồng nguyên chất?",
+  "opts": [
+   "Vì đồng nguyên chất không dẫn điện ở tần số 50 Hz",
+   "Vì hợp kim bạc có điện trở tiếp xúc nhỏ, chịu được nhiệt độ hồ quang cao, chống hàn dính và ít bị oxy hóa tạo màng cách điện",
+   "Vì hợp kim bạc có tính từ mạnh giúp tăng lực hút nam châm",
+   "Vì hợp kim bạc rẻ tiền hơn đồng và dễ nóng chảy hơn"
+  ],
+  "correct": 1,
+  "explain": "Đồng nguyên chất dễ bị oxy hóa tạo lớp CuO cách điện làm nóng tiếp điểm; hợp kim bạc khắc phục được nhược điểm này và chống hàn dính tiếp điểm."
+ },
+ {
+  "id": 183,
+  "level": 2,
+  "stem": "Trong một mạch điều khiển dùng rơ-le thời gian ON-delay để điều khiển đèn báo và còi cảnh báo: yêu cầu nhấn nút START thì còi kêu ngay trong 5 giây đầu để cảnh báo khởi động máy, sau 5 giây còi tự tắt và động cơ mới bắt đầu chạy. Để làm được điều này, cuộn dây contactor động cơ và còi cảnh báo được đấu qua loại tiếp điểm nào của Timer?",
+  "opts": [
+   "Cả còi và động cơ đều đấu qua tiếp điểm thường mở tác động tức thời",
+   "Còi đấu qua tiếp điểm thường đóng mở chậm (NC ON-delay); cuộn dây contactor động cơ đấu qua tiếp điểm thường mở đóng chậm (NO ON-delay)",
+   "Còi đấu qua tiếp điểm thường mở đóng chậm; động cơ đấu qua tiếp điểm thường đóng mở chậm",
+   "Cả còi và động cơ đều đấu trực tiếp vào nút nhấn STOP"
+  ],
+  "correct": 1,
+  "explain": "Khi cấp điện Timer: tiếp điểm NC mở chậm vẫn đóng trong 5 giây đầu (còi kêu) rồi mở ra (còi tắt), đồng thời tiếp điểm NO đóng chậm đóng lại để chạy động cơ."
+ },
+ {
+  "id": 184,
+  "level": 2,
+  "stem": "Khi kiểm tra mạch điều khiển sử dụng nguồn 24 VDC cấp cho cuộn dây rơ-le trung gian và van điện từ, tại sao người ta thường mắc song song một con đi-ốt (Freewheeling diode) ngược chiều phân cực với hai đầu cuộn dây (A1, A2)?",
+  "opts": [
+   "Để chỉnh lưu nguồn xoay chiều 220 V thành 24 VDC",
+   "Để tăng lực hút nam châm điện lên gấp đôi",
+   "Để ngăn dòng điện chạy qua cuộn dây khi cấp đúng cực tính",
+   "Để dập xung điện áp tự cảm ngược (e = -L·di/dt) sinh ra khi ngắt điện cuộn dây, bảo vệ tiếp điểm hoặc ngõ ra transistor của PLC không bị đánh thủng"
+  ],
+  "correct": 3,
+  "explain": "Cuộn dây có tính cảm kháng lớn; khi ngắt dòng đột ngột sẽ sinh suất điện động tự cảm rất cao. Đi-ốt xả tạo vòng khép kín tiêu tán năng lượng từ trường an toàn."
+ },
+ {
+  "id": 185,
+  "level": 2,
+  "stem": "Một cảm biến tiệm cận điện cảm có thông số khoảng cách phát hiện danh định Sn = 8 mm (đối với thép tiêu chuẩn Fe360). Nếu dùng cảm biến này để phát hiện tấm nhôm hoặc đồng cùng kích thước thì khoảng cách phát hiện thực tế sẽ thay đổi như thế nào?",
+  "opts": [
+   "Không thay đổi, vẫn giữ nguyên chính xác 8 mm",
+   "Bằng 0 mm vì cảm biến điện cảm không phát hiện được nhôm",
+   "Tăng lên gấp 3 lần (đạt 24 mm)",
+   "Giảm xuống (thường chỉ còn khoảng 30% – 50% của Sn, tức khoảng 2,5 – 4 mm) do hệ số suy giảm của kim loại màu"
+  ],
+  "correct": 3,
+  "explain": "Kim loại phi từ tính như nhôm, đồng có điện trở suất thấp và độ từ thẩm nhỏ nên hệ số suy giảm khoảng cách phát hiện của cảm biến điện cảm lớn hơn thép."
+ },
+ {
+  "id": 186,
+  "level": 2,
+  "stem": "Khi lắp đặt hai cảm biến tiệm cận điện cảm cùng loại cạnh nhau trên một giá đỡ kim loại, nếu đặt quá sát nhau sẽ dễ xảy ra hiện tượng gì?",
+  "opts": [
+   "Nguồn cấp 24 VDC bị ngắn mạch ngay lập tức",
+   "Hai cảm biến chuyển sang hoạt động như cảm biến quang",
+   "Hai cảm biến tự động tăng gấp đôi khoảng cách phát hiện",
+   "Nhiễu xuyên âm (nhiễu từ trường lẫn nhau giữa hai đầu cảm biến) làm cảm biến tác động sai dù không có vật đi qua"
+  ],
+  "correct": 3,
+  "explain": "Trường điện từ cao tần của hai cảm biến đặt quá gần sẽ giao thoa gây báo giả; cần tuân thủ khoảng cách lắp đặt tối thiểu của nhà sản xuất."
+ },
+ {
+  "id": 188,
+  "level": 3,
+  "stem": "Cũng với sơ đồ mạch khởi động từ đơn trên (nguồn 220 VAC giữa pha C và pha A), giả sử động cơ không thể khởi động được khi nhấn nút ON. Kỹ thuật viên giữ nguyên nguồn điện, nhấn giữ nút ON và dùng đồng hồ vôn-kế đo điện áp giữa điểm 9 (sau cuộn dây CD) với pha C (đầu vào nút OFF) thì thấy đồng hồ chỉ 220 VAC. Kết luận chẩn đoán nào sau đây là chính xác nhất?",
+  "opts": [
+   "Cuộn dây CD của contactor đã bị đứt hoàn toàn",
+   "Cầu chì CC trên pha C đã bị đứt",
+   "Tiếp điểm thường đóng của rơ-le nhiệt (RN) đang bị hở (do quá tải chưa reset hoặc hỏng tiếp điểm RN), trong khi cuộn dây CD không bị đứt",
+   "Nút nhấn OFF bị hỏng tiếp điểm thường đóng làm hở mạch đầu vào"
+  ],
+  "correct": 2,
+  "explain": "Điểm 9 có điện thế bằng pha C (đo giữa 9 và C được 220 V) chứng tỏ điện áp từ pha C đã đi qua OFF, đi qua nút ON đang nhấn và đi qua cuộn dây CD tới điểm 9 (cuộn CD không đứt). Dòng không khép mạch về pha A được chứng tỏ đoạn từ điểm 9 về pha A (chính là tiếp điểm NC của RN) đang bị hở."
+ },
+ {
+  "id": 189,
+  "level": 3,
+  "stem": "Một kỹ sư thiết kế mạch đảo chiều quay trực tiếp cho động cơ 3 pha dùng hai contactor K_T và K_N. Ngoài khóa liên động điện (dùng tiếp điểm NC của contactor này mắc nối tiếp với cuộn dây contactor kia), tại sao trong thực tế người ta thường dùng thêm nút nhấn kép (có cả cặp tiếp điểm NO và NC trên cùng một nút nhấn) để làm khóa liên động chéo?",
+  "opts": [
+   "Để thay thế hoàn toàn rơ-le nhiệt và cầu chì bảo vệ ngắn mạch",
+   "Để có thể đảo chiều trực tiếp mà không cần nhấn nút STOP trước, đồng thời cắt điện cuộn dây đang giữ trước khi cấp điện cho cuộn dây chiều ngược lại, tăng độ tin cậy chống ngắn mạch",
+   "Để tự động chuyển đổi động cơ từ đấu sao sang đấu tam giác khi đảo chiều",
+   "Để hai contactor K_T và K_N có thể hút đồng thời trong thời gian 0,5 giây giúp hãm động cơ"
+  ],
+  "correct": 1,
+  "explain": "Dùng nút nhấn kép (liên động nút nhấn) giúp ngắt mạch cuộn dây chiều cũ ngay khi nhấn nút chiều mới, kết hợp với khóa liên động tiếp điểm phụ của contactor tạo thành liên động kép cực kỳ an toàn."
+ },
+ {
+  "id": 190,
+  "level": 3,
+  "stem": "Một băng tải công nghiệp vận chuyển các chi tiết cơ khí (gồm cả chi tiết bằng nhôm và chi tiết bằng nhựa ABS) đi qua hai trạm cảm biến đặt cách nhau 20 cm: Trạm 1 lắp cảm biến tiệm cận điện cảm (S₁), Trạm 2 lắp cảm biến quang thu phát (S₂). Nếu lập trình PLC đếm số lượng chi tiết nhựa ABS riêng biệt bằng cách lấy (Tổng xung đếm ở S₂) trừ đi (Tổng xung đếm ở S₁), hệ thống sẽ đếm sai trong tình huống nào sau đây?",
+  "opts": [
+   "Khi chi tiết bằng nhôm đi qua cả S₁ và S₂ bình thường",
+   "Khi cảm biến S₁ phát hiện được chi tiết nhôm nhưng không phát hiện được chi tiết nhựa",
+   "Khi băng tải chạy với tốc độ không đổi và khoảng cách giữa các vật lớn hơn 20 cm",
+   "Khi có chi tiết nhựa màu đen hấp thụ tia hồng ngoại khiến S₂ không phát hiện được, hoặc khi chi tiết đi qua S₁ nhưng bị rơi khỏi băng tải trước khi tới S₂"
+  ],
+  "correct": 3,
+  "explain": "S₁ (điện cảm) chỉ đếm nhôm, S₂ (quang) đếm cả nhôm và nhựa. Phép trừ (S₂ - S₁) chỉ đúng khi mọi vật qua S₁ đều đi qua S₂ và S₂ nhận diện được 100% vật thể; nếu vật rơi giữa đường hoặc vật tối màu/trong suốt làm S₂ bỏ sót thì kết quả sẽ sai lệch."
+ },
+ {
+  "id": 191,
+  "level": 3,
+  "stem": "Trong một hệ thống điều khiển tự động dùng PLC S7-1200 (ngõ ra DC 24 V dạng Transistor) để điều khiển 1 van điện từ thủy lực 24 VDC (dòng tiêu thụ 1,5 A) và 1 contactor 220 VAC. Phương án đấu nối nào sau đây đảm bảo đúng nguyên lý kỹ thuật và an toàn cho PLC nhất?",
+  "opts": [
+   "Nối tiếp cuộn dây contactor 220 VAC với van điện từ 24 VDC rồi cấp nguồn 220 VAC từ ngõ ra PLC",
+   "Dùng cảm biến tiệm cận điện cảm cấp nguồn trực tiếp cho cả van điện từ và contactor mà không qua PLC",
+   "Dùng hai rơ-le trung gian có cuộn hút 24 VDC nối vào ngõ ra PLC; dùng tiếp điểm của rơ-le trung gian 1 đóng cắt nguồn 24 VDC công suất cho van điện từ và tiếp điểm rơ-le trung gian 2 đóng cắt nguồn 220 VAC cho cuộn dây contactor",
+   "Đấu trực tiếp ngõ ra transistor 24 VDC của PLC vào cuộn dây contactor 220 VAC và van điện từ 1,5 A để giảm độ trễ tác động"
+  ],
+  "correct": 2,
+  "explain": "Ngõ ra transistor PLC chỉ chịu dòng nhỏ (thường ≤ 0,5 A) và điện áp một chiều 24 VDC; do đó phải dùng rơ-le trung gian 24 VDC để khuếch đại dòng cho van điện từ (1,5 A) và cách ly điện áp 220 VAC của cuộn hút contactor."
+ },
+ {
+  "id": 192,
+  "level": 3,
+  "stem": "Xét mạch khởi động sao – tam giác (Y/Δ) dùng 3 contactor: K (contactor chính), KY (contactor đấu sao), KΔ (contactor đấu tam giác) và 1 rơ-le thời gian ON-delay (T). Trình tự đóng/mở đúng của các contactor từ lúc nhấn ON đến khi động cơ chạy ổn định ở chế độ tam giác là gì?",
+  "opts": [
+   "Nhấn ON → chỉ có KY đóng → hết thời gian T, K và KΔ cùng đóng và KY giữ nguyên trạng thái đóng",
+   "Nhấn ON → cả ba contactor K, KY, KΔ đóng cùng lúc → hết thời gian T, K mở ra",
+   "Nhấn ON → K và KY đóng đồng thời (động cơ chạy Y), timer T bắt đầu đếm → hết thời gian đặt của T, KY mở ra trước → KΔ đóng vào ngay sau đó (K vẫn giữ đóng, động cơ chạy Δ)",
+   "Nhấn ON → K và KΔ đóng đồng thời → hết thời gian đặt của T, KΔ mở ra và KY đóng vào"
+  ],
+  "correct": 2,
+  "explain": "Khi khởi động, K và KY đóng để cấp nguồn và chụm 3 đầu cuối cuộn dây thành điểm sao; sau thời gian trễ của timer, KY phải mở ra trước (tránh ngắn mạch) rồi KΔ mới đóng lại để động cơ vận hành ở chế độ tam giác."
+ },
+ {
+  "id": 193,
+  "level": 3,
+  "stem": "Một động cơ không đồng bộ 3 pha 380 V, công suất 15 kW, dòng định mức 30 A đang vận hành bình thường thì bất ngờ bị đứt 1 dây chì (CC) trên pha B khi đang mang tải 80% định mức. Diễn biến nào sau đây sẽ xảy ra tiếp theo?",
+  "opts": [
+   "Biến tần tự động bù pha B bị mất để động cơ chạy bình thường",
+   "Động cơ tự động giảm dòng điện trên hai pha còn lại xuống bằng 0 A",
+   "Contactor lập tức nhả ra ngay trong vòng 0,01 giây do mất pha động lực",
+   "Động cơ tiếp tục quay nhưng bị mất pha (chạy 2 pha), dòng điện trên hai pha còn lại tăng cao vượt mức định mức, sau một khoảng thời gian rơ-le nhiệt (RN) tác động ngắt mạch điều khiển làm contactor nhả"
+  ],
+  "correct": 3,
+  "explain": "Khi mất 1 pha trong lúc đang chạy, động cơ vẫn quay theo từ trường đập mạch nhưng dòng trên 2 pha còn lại tăng vọt (khoảng √3 lần), làm thanh lưỡng kim của rơ-le nhiệt nóng lên và tác động cắt mạch điều khiển."
+ },
+ {
+  "id": 194,
+  "level": 3,
+  "stem": "Tại sao trong mạch điều khiển dùng contactor xoay chiều 220 VAC có đường dây điều khiển từ tủ điện tới nút nhấn đặt ở hiện trường dài tới 300 mét, đôi khi xảy ra hiện tượng nhấn nút OFF rồi nhưng contactor vẫn KHÔNG nhả ra được?",
+  "opts": [
+   "Do điện trở dây dẫn quá lớn làm tăng điện áp đặt vào cuộn dây contactor",
+   "Do nút nhấn OFF bị biến thành tiếp điểm thường mở vì nhiệt độ môi trường",
+   "Do lò xo phản lực của contactor tăng lực đẩy khi dây dẫn dài ra",
+   "Do điện dung ký sinh giữa các lõi dây cáp điều khiển dài tạo ra dòng điện rò xoay chiều đủ lớn để duy trì từ thông giữ nắp từ của contactor (vì dòng giữ của contactor nhỏ hơn nhiều so với dòng hút ban đầu)"
+  ],
+  "correct": 3,
+  "explain": "Ở trạng thái đã hút kín mạch từ, khe hở không khí bằng 0 nên chỉ cần một dòng điện duy trì rất nhỏ cũng giữ được nắp từ; điện dung ký sinh trên cáp AC dài có thể tạo dòng rò lớn hơn dòng nhả của contactor."
+ },
+ {
+  "id": 195,
+  "level": 3,
+  "stem": "Trong hệ thống điều khiển lò sấy công nghiệp sử dụng bộ điều khiển nhiệt độ PID, cảm biến nhiệt (can nhiệt K), rơ-le bán dẫn SSR và thanh điện trở gia nhiệt 3 pha. Nếu rơ-le bán dẫn SSR bị hư hỏng theo dạng 'đánh thủng' (chập nội bộ triac/thyristor), hiện tượng nguy hiểm nào sẽ xảy ra và khí cụ nào trong tủ điện cần có để bảo vệ an toàn?",
+  "opts": [
+   "SSR tự động chuyển sang chế độ đóng cắt bằng tiếp điểm cơ khí dự phòng",
+   "Thanh điện trở được cấp điện liên tục không thể ngắt bởi bộ điều khiển PID gây quá nhiệt; cần có contactor tổng (kết hợp rơ-le quá nhiệt/cảnh báo giới hạn nhiệt độ độc lập) để cắt nguồn động lực khi quá nhiệt",
+   "Bộ điều khiển PID tự động đảo cực tính dòng điện xoay chiều để làm mát lò",
+   "Thanh điện trở ngừng gia nhiệt hoàn toàn và nhiệt độ lò giảm về nhiệt độ phòng"
+  ],
+  "correct": 1,
+  "explain": "Linh kiện bán dẫn khi hỏng thường bị chập (short-circuit), làm mất khả năng ngắt tải; do đó trong hệ thống nhiệt công nghiệp luôn lắp thêm một contactor an toàn phía trước SSR để ngắt hoàn toàn nguồn điện khi nhiệt độ vượt ngưỡng an toàn."
+ },
+ {
+  "id": 196,
+  "level": 3,
+  "stem": "Một kỹ thuật viên kiểm tra mạch khởi động tuần tự hai bơm nước Bơm 1 (điều khiển bởi K₁) và Bơm 2 (điều khiển bởi K₂). Yêu cầu công nghệ: Bơm 1 chạy trước; sau 10 giây thì Bơm 2 tự động chạy; khi nhấn STOP thì cả hai bơm cùng dừng; nếu Bơm 2 bị quá tải (RN₂ tác động) thì chỉ Bơm 2 dừng còn Bơm 1 vẫn chạy; nếu Bơm 1 bị quá tải (RN₁ tác động) thì cả hai bơm phải dừng. Để đáp ứng đúng yêu cầu này, tiếp điểm thường đóng RN₁ và RN₂ phải được bố trí như thế nào?",
+  "opts": [
+   "RN₁ mắc nối tiếp trên đường nguồn chung trước cả mạch K₁ và mạch K₂; còn RN₂ chỉ mắc nối tiếp riêng trong nhánh cuộn dây K₂",
+   "RN₂ mắc nối tiếp trên đường nguồn chung trước mạch K₁; còn RN₁ mắc riêng trong nhánh cuộn dây K₂",
+   "Cả RN₁ và RN₂ đều mắc nối tiếp trên đường nguồn chung trước mạch K₁",
+   "RN₁ và RN₂ mắc song song với nhau và mắc song song với nút nhấn STOP"
+  ],
+  "correct": 0,
+  "explain": "Đặt RN₁ ở nhánh chung phía trước giúp ngắt cả K₁ và K₂ khi Bơm 1 quá tải; đặt RN₂ riêng ở nhánh K₂ giúp khi Bơm 2 quá tải chỉ ngắt K₂ mà không ảnh hưởng tới K₁."
+ },
+ {
+  "id": 197,
+  "level": 3,
+  "stem": "Trong cấu tạo cơ cấu điện từ của contactor dùng lõi thép hình chữ E và nắp từ di động, tại sao tiết diện trụ giữa của lõi thép chữ E thường được chế tạo lớn gấp đôi tiết diện hai trụ ngoài?",
+  "opts": [
+   "Để tạo chỗ lắp đặt lò xo phản lực bên trong trụ giữa",
+   "Vì từ thông chính sinh ra ở trụ giữa sẽ chia đều thành hai nhánh đi qua hai trụ ngoài nên cần tiết diện gấp đôi để mật độ từ thông đều nhau và tránh bão hòa từ ở trụ giữa",
+   "Để giảm điện trở của buồng dập hồ quang đặt phía trên",
+   "Để tiết kiệm vật liệu thép kỹ thuật điện và giảm trọng lượng contactor"
+  ],
+  "correct": 1,
+  "explain": "Theo định luật bảo toàn từ thông, Φ_giữa = Φ_trái + Φ_phải = 2·Φ_ngoài; để mật độ từ cảm B = Φ/S không vượt quá ngưỡng bão hòa ở trụ giữa thì S_giữa = 2·S_ngoài."
+ },
+ {
+  "id": 198,
+  "level": 3,
+  "stem": "Một contactor điện từ xoay chiều hoạt động trong môi trường nhiều bụi kim loại và hơi ẩm. Sau một thời gian, mặt cực lõi thép tĩnh và nắp di động bị rỉ sét, bám bụi bẩn làm hai mặt cực không thể ép khít hoàn toàn vào nhau khi hút. Ngoài tiếng kêu ù lớn, hậu quả trực tiếp nào sẽ xảy ra đối với cuộn dây contactor?",
+  "opts": [
+   "Cảm kháng X_L tăng lên vô cùng khiến dòng điện qua cuộn dây giảm về 0 A",
+   "Điện trở thuần của dây đồng tăng lên gấp 100 lần làm contactor tự ngắt an toàn",
+   "Cuộn dây tự động chuyển sang hoạt động ở chế độ một chiều (DC)",
+   "Khe hở không khí làm từ trở tăng mạnh, điện cảm L của cuộn dây giảm sâu khiến cảm kháng X_L = 2πfL giảm mạnh, dẫn đến dòng điện qua cuộn dây tăng vọt và làm cháy cuộn dây"
+  ],
+  "correct": 3,
+  "explain": "Với cuộn dây AC, dòng điện bị giới hạn chủ yếu bởi cảm kháng X_L = ωL. Khi lõi từ không khép kín, độ tự cảm L giảm rất mạnh nên dòng điện tăng gấp nhiều lần định mức gây quá nhiệt cháy cuộn dây."
+ },
+ {
+  "id": 199,
+  "level": 3,
+  "stem": "Khi dùng biến tần (VFD) để điều khiển động cơ không đồng bộ 3 pha ở tần số rất thấp (ví dụ f = 5 Hz, tương ứng 10% tần số định mức) trong thời gian dài ở chế độ tải mô-men không đổi, vấn đề kỹ thuật nào cần lưu ý nhất đối với động cơ tiêu chuẩn?",
+  "opts": [
+   "Động cơ tự động đảo chiều quay liên tục theo chu kỳ 5 Hz",
+   "Điện áp đầu ra biến tần tăng vọt lên 1000 V gây đánh thủng cách điện",
+   "Rơ-le nhiệt tác động tức thì do tần số quá thấp",
+   "Quạt làm mát gắn trên trục động cơ quay rất chậm theo tốc độ trục nên hiệu quả tản nhiệt giảm mạnh, dễ gây quá nhiệt cuộn dây động cơ dù dòng điện không vượt định mức"
+  ],
+  "correct": 3,
+  "explain": "Động cơ tự làm mát nhờ cánh quạt đồng trục; khi chạy tần số thấp (5 Hz), tốc độ quạt giảm 10 lần làm lưu lượng gió làm mát giảm mạnh, dễ gây nóng động cơ khi vận hành dài hạn."
+ },
+ {
+  "id": 200,
+  "level": 3,
+  "stem": "Trong một hệ thống điều khiển tự động hóa, người ta cần kết nối 16 cảm biến tiệm cận loại PNP (3 dây, ngõ ra mức cao 24 VDC khi phát hiện vật) vào một PLC chỉ có các ngõ vào số (Digital Input) loại Sink (chân chung COM nối 0 VDC). Cách đấu nối đúng để PLC đọc được tín hiệu từ cảm biến là gì?",
+  "opts": [
+   "Cấp nguồn 220 VAC cho cảm biến và nối trực tiếp vào ngõ vào DI của PLC",
+   "Cấp nguồn +24 VDC và 0 VDC cho cảm biến; nối dây tín hiệu (màu đen) của cảm biến trực tiếp vào chân ngõ vào DI của PLC, chân COM của nhóm DI nối với 0 VDC",
+   "Nối dây tín hiệu của cảm biến vào chân +24 VDC, còn chân COM của PLC nối với dây tín hiệu cảm biến",
+   "Bắt buộc phải dùng thêm 16 contactor 3 pha để chuyển đổi tín hiệu PNP sang NPN"
+  ],
+  "correct": 1,
+  "explain": "Cảm biến PNP xuất mức +24 VDC khi tác động; khi chân COM của PLC nối 0 VDC (kiểu Sink), dòng tín hiệu đi từ cảm biến (+24 V) → chân DI → COM (0 V) tạo mạch kín hợp lệ."
  }
 ]

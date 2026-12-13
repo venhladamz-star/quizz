@@ -155,15 +155,16 @@ Chạm 30 ở trận thứ **24**.
 
 ## 4. Câu hỏi
 
-60 câu bóc từ `source/60-cau-chuong8.docx`.
+Ngân hàng: **199 câu** bóc từ `source/200-cau-chuong8-v3.docx` (200 câu gốc).
 
-| Cấp | Câu | Số lượng |
+| Cấp | Mức độ trong tài liệu | Số câu |
 |---|---|---|
-| Quái 1 | 1–40 | 40 |
-| Quái 2 | 41–55 | 15 |
-| Trùm | 56–60 | 5 |
+| Quái 1 | Cơ bản + Dễ | 124 |
+| Quái 2 | Khá, Khá (trung bình) | 57 |
+| Trùm | Khó | 18 |
 
-- Đáp án **đã xáo** lúc build (đề gốc: A=20, B=34, C=6, D=0 → bấm B được 57%).
+- Đã **loại câu 187** (đáp án sai vật lý — xem `tools/build-questions.py`, hằng `SKIP`).
+- Đáp án **đã xáo** lúc build (đề gốc: 160/200 câu đáp án là A).
 - Mỗi người có bộ bài riêng, **không lặp câu** cho tới khi hết bộ của cấp đó.
 - **Đáp án đúng không bao giờ gửi xuống trình duyệt** — server chấm.
 

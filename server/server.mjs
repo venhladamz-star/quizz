@@ -39,8 +39,8 @@ const Q_BY_ID = new Map(QUESTIONS.map((q) => [q.id, q]));
 const POOLS = { 1: [], 2: [], 3: [] };
 for (const q of QUESTIONS) POOLS[q.level].push(q.id);
 
-if (QUESTIONS.length !== 60) {
-  console.warn(`[cảnh báo] cần 60 câu, đang có ${QUESTIONS.length}`);
+if (QUESTIONS.length < 60) {
+  console.warn(`[cảnh báo] ngân hàng chỉ có ${QUESTIONS.length} câu — nên có ít nhất 60`);
 }
 
 /* ------------------------------------------------------------------- trạng thái */
