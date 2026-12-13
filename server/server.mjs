@@ -66,9 +66,10 @@ function shuffle(list) {
   return a;
 }
 
-/** Chuẩn hoá tên: bỏ khoảng trắng đầu/cuối, gộp khoảng trắng giữa, không phân biệt hoa/thường. */
+/** Chuẩn hoá tên: NFC (để "Lân" gõ bằng bộ gõ khác nhau vẫn là một), bỏ khoảng trắng
+ *  đầu/cuối, gộp khoảng trắng giữa, không phân biệt hoa/thường. */
 function nameKeyOf(name) {
-  return String(name || "").trim().replace(/\s+/g, " ").toLowerCase();
+  return String(name || "").normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
 }
 
 function makeDecks() {
@@ -119,7 +120,7 @@ function snapshot(p, extra = {}) {
 }
 
 function joinPlayer(rawName) {
-  const name = String(rawName || "").trim().replace(/\s+/g, " ");
+  const name = String(rawName || "").normalize("NFC").trim().replace(/\s+/g, " ");
   if (name.length < 2) return { error: "Tên phải có ít nhất 2 ký tự.", code: "NAME_SHORT" };
   if (name.length > 24) return { error: "Tên tối đa 24 ký tự.", code: "NAME_LONG" };
 

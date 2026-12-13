@@ -125,6 +125,7 @@ async function main() {
     ["test-links.mjs", envN],
     ["test-security.mjs", envN],
     ["test-4g.mjs", envN],
+    ["test-load.mjs", envN],
   ];
 
   const results = [];
