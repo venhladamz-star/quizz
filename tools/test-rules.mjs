@@ -9,7 +9,6 @@
 
 const BASE = process.env.BASE || "http://127.0.0.1:8178";
 const KEY = process.env.HOST_CODE || "0001";
-const LIMIT = Number(process.env.LIMIT_MS || 1500);
 
 import fs from "node:fs";
 import path from "node:path";
@@ -43,13 +42,15 @@ async function main() {
   const questions = JSON.parse(fs.readFileSync(QUESTIONS_FILE, "utf8"));
   const byStem = new Map(questions.map((q) => [q.stem, q]));
 
-  // Kiểm tra server đang chạy đúng cấu hình thời gian, tránh kết luận sai.
+  // Lấy giới hạn thời gian từ chính server đang chạy (local hay đã deploy đều đúng),
+  // nhờ vậy bộ test chạy được cả trên domain thật.
   const health = await (await fetch(`${BASE}/health`)).json();
-  if (String(health.limitMs) !== String(LIMIT)) {
-    console.error(`Server ở ${BASE} có limitMs=${health.limitMs}, test cần ${LIMIT}.`);
-    console.error("Bật server bằng: LIMIT_MS=1500 node server/server.mjs");
+  if (!health.ok) {
+    console.error(`Server ở ${BASE} không trả /health.`);
     process.exit(1);
   }
+  const LIMIT = Number(health.limitMs) || Number(process.env.LIMIT_MS) || 15000;
+  console.log(`  server: limit ${LIMIT} ms, ${health.questions} câu, mục tiêu ${health.target}`);
 
   await api("host.reset", { key: KEY });
 

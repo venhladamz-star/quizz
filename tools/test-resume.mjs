@@ -103,6 +103,7 @@ await ctxB2.close();
 /* ------------------------------------------------------- C. hết giờ */
 console.log("\nC. Hết giờ (server 1.5 s/câu)");
 const C = api(FAST);
+const fastHealth = await (await fetch(`${FAST}/health`)).json();
 await C("host.reset", { key: KEY });
 const c = await C("join", { name: "Timeout Test" });
 await C("host.start", { key: KEY });
@@ -118,8 +119,8 @@ await pc.goto(`${FAST}/play.html`, { waitUntil: "domcontentloaded" });
 await pc.waitForSelector(".ans", { timeout: 12000 });
 const first = (await pc.locator("#qstem").innerText()).trim();
 
-// không bấm gì, chờ quá hạn
-await pc.waitForTimeout(4200);
+// không bấm gì, chờ quá hạn (dùng đúng giới hạn của server đang kiểm)
+await pc.waitForTimeout(Number(fastHealth.limitMs) + 2600);
 const second = (await pc.locator("#qstem").innerText()).trim();
 check("hết giờ tự chuyển sang câu khác", first !== second, "vẫn ở câu cũ");
 const score = Number(await pc.locator("#score").innerText());
