@@ -302,6 +302,9 @@ shots/                   ảnh chụp kiểm thử
 - Chạy **HTTP trong LAN**, không phải HTTPS. Không sao vì game không dùng camera/micro.
 - Nếu wifi trường bật **AP isolation** (máy không nói chuyện được với nhau), điện thoại sẽ không vào được → lúc đó mới cần Supabase.
 - Server giữ dữ liệu **trong RAM**: tắt server là mất ván.
+- **Đừng deploy sát giờ chơi.** Trong ~1 phút sau khi Render deploy, hai instance cũ/mới
+  cùng phục vụ; mỗi cái giữ trạng thái riêng nên bảng xếp hạng có thể nhảy lung tung.
+  Deploy xong chờ khoảng 1 phút rồi mới mở `/host`.
 
 ---
 
