@@ -438,7 +438,12 @@ function serveStatic(req, res) {
     const ext = path.extname(file).toLowerCase();
     const type = MIME[ext] || "application/octet-stream";
     const etag = `W/"${st.size}-${Math.floor(st.mtimeMs)}"`;
-    const cache = rel.endsWith(".html") ? "no-store" : "public, max-age=600";
+    // Mã nguồn phải được kiểm tra lại mỗi lần tải (ETag -> 304, rất nhẹ), nếu không
+    // CDN/Cloudflare có thể trả JS cũ 10 phút sau khi deploy -> trộn mã cũ/mới.
+    // Ảnh và font thì cache dài được.
+    const cache = rel.endsWith(".html")
+      ? "no-store"
+      : (COMPRESSIBLE.has(ext) ? "no-cache" : "public, max-age=86400");
     const headers = { "content-type": type, "cache-control": cache, etag, vary: "Accept-Encoding" };
 
     // Trình duyệt đã có bản này -> 304, không gửi lại thân
