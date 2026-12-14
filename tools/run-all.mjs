@@ -129,6 +129,7 @@ async function main() {
     ["test-device.mjs", envN],
     ["test-viewports.mjs", envN],
     ["test-edge.mjs", envN],
+    ["test-offline.mjs", envN],
     ["test-failclosed.mjs", envN],
   ];
 

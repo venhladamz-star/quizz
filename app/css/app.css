@@ -634,9 +634,21 @@ table.board tr.top3 { background: linear-gradient(180deg, #3a2a25, #26201d); }
 .wipe-actions .wipe-go { background: linear-gradient(180deg, #e5654f, #b93a2a); border-color: #f0917f; color: #fff; }
 .wipe-actions .wipe-go[disabled] { opacity: 0.55; cursor: progress; }
 
-@media (max-width: 620px) {
+@media (max-width: 640px) {
   .wipe { display: none; }
+
+  /* Bảng xếp hạng trên điện thoại: ẩn cột thời gian, đưa mốc thời gian xuống
+     dưới tên để cột tên còn chỗ đọc. */
+  table.board { border-spacing: 0 6px; }
+  table.board th, table.board td { padding: 8px 8px; }
+  table.board td:first-child { width: 46px; }
+  table.board td { font-size: 15px; }
+  table.board td.score { font-size: 18px; }
+  table.board th:last-child, table.board td.time { display: none; }
+  table.board .tsub { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 2px; }
 }
+
+.tsub { display: none; }
 
 .list { display: flex; flex-direction: column; gap: 4px; max-height: 320px; overflow: auto; }
 .list .li {

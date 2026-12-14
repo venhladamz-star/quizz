@@ -47,7 +47,7 @@
       const medal = place <= 3 ? ["🥇", "🥈", "🥉"][place - 1] : String(place);
       return `<tr class="${cls}">
         <td class="rank">${medal}</td>
-        <td class="name">${esc(p.name)}</td>
+        <td class="name">${esc(p.name)}<span class="tsub">${stamp(p.scoreAt)}</span></td>
         <td class="score r">${p.score}</td>
         <td class="time r">${stamp(p.scoreAt)}</td>
       </tr>`;

@@ -295,6 +295,7 @@
   let pollTimer = 0;
   let lastPlayer = null;   // ảnh chụp người chơi mới nhất, để màn kết thúc hiện đúng điểm/hạng
   let gameWatch = 0;       // nhịp hỏi server xem ván đã kết thúc chưa
+  let submitRetry = 0;     // hẹn giờ gửi lại câu trả lời khi mất mạng
 
   /** Trong lúc đang chơi, hỏi server mỗi 3 s: ván có bị kết thúc từ máy khác không. */
   function watchGame() {
@@ -388,9 +389,20 @@
         token: Store.token, encounterId: current.id, choice,
       });
     } catch (err) {
+      // Mất mạng đúng lúc gửi: KHÔNG được bỏ rơi câu trả lời (trước đây người chơi
+      // bị kẹt vì nút đã khoá mà không có gì xảy ra). Hiện thông báo và gửi lại.
       console.error(err);
+      showOverlay(`
+        <h2>Mất kết nối</h2>
+        <p class="sub">Đang gửi lại câu trả lời…</p>
+        <p class="hint">Giữ tab này mở. Khi có mạng, câu trả lời sẽ được gửi tiếp.</p>`);
+      clearTimeout(submitRetry);
+      submitRetry = setTimeout(() => submit(choice), 1500);
       return;
     }
+    clearTimeout(submitRetry);
+    hideOverlay();
+
     if (!r.ok) {
       if (r.code === "GAME_OVER") return finish();
       if (r.code === "NO_SESSION") { Store.clear(); location.replace("./"); return; }
@@ -472,6 +484,7 @@
   function finish() {
     clearTimer();
     clearTimeout(gameWatch);
+    clearTimeout(submitRetry);
     const p = lastPlayer || {};
     const place = p.place || 0;
     const medal = place === 1 ? "🥇" : place === 2 ? "🥈" : place === 3 ? "🥉" : "🏁";
