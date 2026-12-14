@@ -11,9 +11,15 @@
   const winnersEl = $("winners");
   const podiumEl = $("podium");
   const joinUrlEl = $("joinUrl");
+  const restEl = $("rest");
 
   const POLL = 400;
-  const TOP = 30;
+  // Số dòng lớn hiện vừa màn hình chiếu; phần còn lại hiện thành dải tên thu gọn
+  // để lớp 65 người ai cũng thấy mình (trước đây cắt cứng ở 30).
+  const bigRows = () => {
+    const h = window.innerHeight || 900;
+    return Math.max(12, Math.min(40, Math.floor((h - 230) / 52)));
+  };
 
   joinUrlEl.textContent = new URL(".", location.href).href;
 
@@ -32,7 +38,9 @@
   let lastStatus = null;
 
   function render(data) {
-    const list = (data.players || []).slice(0, TOP);
+    const all = data.players || [];
+    const big = all.slice(0, bigRows());
+    const rest = all.slice(big.length);
     liveEl.classList.add("on");
 
     if (data.game.status === "lobby") liveText.textContent = "Phòng chờ";
@@ -41,7 +49,7 @@
 
     metaEl.textContent = `${data.count} người chơi · mục tiêu ${data.game.target} điểm`;
 
-    rowsEl.innerHTML = list.map((p, i) => {
+    rowsEl.innerHTML = big.map((p, i) => {
       const place = i + 1;
       const cls = place === 1 ? "top1" : place === 2 ? "top2" : place === 3 ? "top3" : "";
       const medal = place <= 3 ? ["🥇", "🥈", "🥉"][place - 1] : String(place);
@@ -53,9 +61,19 @@
       </tr>`;
     }).join("");
 
-    emptyEl.hidden = list.length > 0;
+    // Phần còn lại: dải tên thu gọn để không ai bị khuất khỏi bảng
+    if (rest.length) {
+      restEl.hidden = false;
+      restEl.innerHTML = rest.map((p, i) => `
+        <span class="chip"><b>${big.length + i + 1}</b>${esc(p.name)}<i>${p.score}</i></span>`).join("");
+    } else {
+      restEl.hidden = true;
+      restEl.innerHTML = "";
+    }
 
-    if (data.game.status === "over" && lastStatus !== "over") showWinners(list);
+    emptyEl.hidden = all.length > 0;
+
+    if (data.game.status === "over" && lastStatus !== "over") showWinners(all);
     if (data.game.status !== "over") winnersEl.hidden = true;
     lastStatus = data.game.status;
   }
@@ -72,6 +90,12 @@
       </div>`).join("");
     winnersEl.hidden = false;
   }
+
+  // Đóng màn Top 3 để thấy lại bảng và nút Reboot
+  $("winnersClose")?.addEventListener("click", () => { winnersEl.hidden = true; });
+  winnersEl.addEventListener("click", (e) => {
+    if (e.target === winnersEl) winnersEl.hidden = true;
+  });
 
   let failures = 0;
 
@@ -99,8 +123,7 @@
   const cancelEl = document.getElementById("wipeCancel");
   const openEl = document.getElementById("wipe");
 
-  if (openEl && dlg) {
-    openEl.addEventListener("click", () => {
+  if (openEl && dlg) {    openEl.addEventListener("click", () => {
       codeEl.value = "";
       errEl.textContent = "";
       dlg.showModal();

@@ -523,6 +523,31 @@ table.board tr.top3 { background: linear-gradient(180deg, #3a2a25, #26201d); }
   font-size: 16px;
 }
 
+/* Phần người chơi ngoài số dòng lớn — dải tên thu gọn, 3 cột */
+.rest {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 14px;
+  margin-top: 6px;
+}
+@media (max-width: 900px) { .rest { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .rest { grid-template-columns: 1fr; } }
+
+.chip {
+  display: grid;
+  grid-template-columns: 2.2em 1fr auto;
+  gap: 6px;
+  align-items: baseline;
+  font-size: 13px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  padding: 3px 8px;
+  overflow: hidden;
+}
+.chip b { color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+.chip i { font-style: normal; color: var(--gold); font-weight: 800; font-variant-numeric: tabular-nums; }
+
 .winners {
   position: fixed;
   inset: 0;
@@ -534,6 +559,7 @@ table.board tr.top3 { background: linear-gradient(180deg, #3a2a25, #26201d); }
 }
 .winners[hidden] { display: none; }
 .winners .box {
+  position: relative;
   background: linear-gradient(180deg, #2b2138, #1a1424);
   border: 3px solid var(--gold);
   border-radius: 22px;
@@ -542,6 +568,26 @@ table.board tr.top3 { background: linear-gradient(180deg, #3a2a25, #26201d); }
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
   max-width: min(92vw, 640px);
 }
+
+/* Nút đóng: không có nó thì màn Top 3 chặn luôn nút Reboot của giáo viên. */
+.winners-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  font: inherit;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.winners-close:hover { color: var(--cream); border-color: var(--sand); }
 .winners h2 { margin: 0 0 18px; font-size: clamp(26px, 5vw, 44px); color: var(--gold); }
 .podium { display: flex; flex-direction: column; gap: 10px; }
 .podium .item {

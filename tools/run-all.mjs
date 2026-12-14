@@ -130,6 +130,7 @@ async function main() {
     ["test-viewports.mjs", envN],
     ["test-edge.mjs", envN],
     ["test-offline.mjs", envN],
+    ["test-lesson.mjs", { ...envN, PLAYERS: "65" }],
     ["test-failclosed.mjs", envN],
   ];
 
