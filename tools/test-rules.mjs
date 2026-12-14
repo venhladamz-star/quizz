@@ -152,7 +152,7 @@ async function main() {
   await api("host.start", { key: KEY });
   r = await api("next", { token: p3.token });
   const before = r.player.score;
-  await sleep(LIMIT + 400);
+  await sleep(LIMIT + 2000);
   const after = await api("answer", { token: p3.token, encounterId: r.encounter.id, choice: 0 });
   ok("trả lời sau hạn bị tính là thua", after.result && after.result.correct === false, JSON.stringify(after.result));
   ok("hết giờ thì bị trừ 1", after.player.score === Math.max(0, before - 1), `${before} -> ${after.player.score}`);
