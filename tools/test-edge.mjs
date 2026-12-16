@@ -144,6 +144,23 @@ check("không tràn ngang khi 30 người", await board.evaluate(() =>
 await board.screenshot({ path: path.join(SHOTS, "23-board-30.png") });
 await ctx3.close();
 
+/* ---------------- F. Trả lời đúng lúc giáo viên Reboot ---------------- */
+console.log("\nF. Trả lời đúng lúc giáo viên Reboot");
+await api("host.reset", { key: KEY });
+const racer = await api("join", { name: "Trả Lời Muộn" });
+await api("host.start", { key: KEY });
+const encR = await api("next", { token: racer.token });
+await api("host.reset", { key: KEY });          // giáo viên reboot khi đang làm câu
+const lateAns = await api("answer", {
+  token: racer.token, encounterId: encR.encounter.id, choice: 0,
+});
+check("trả lời sau Reboot bị từ chối (không hồi sinh người chơi)",
+  lateAns.ok === false, JSON.stringify(lateAns).slice(0, 80));
+const bAfter = await api("board");
+check("bảng vẫn 0 người sau câu trả lời muộn",
+  bAfter.count === 0 && bAfter.game.status === "lobby",
+  `${bAfter.count}/${bAfter.game.status}`);
+
 await api("host.reset", { key: KEY });
 await browser.close();
 console.log(`\n${pass} pass, ${fail} fail`);

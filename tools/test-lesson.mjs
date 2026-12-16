@@ -133,6 +133,19 @@ await board.click("#winnersClose");
 await board.waitForTimeout(400);
 check("nút × đóng được màn Top 3", !(await board.locator("#winners").isVisible()));
 
+// Máy chiếu thật thường 1920×1080: sau khi đóng Top 3, cả 65 người phải hiện
+await board.setViewportSize({ width: 1920, height: 1080 });
+await board.waitForTimeout(700);
+const projRows = await board.locator("#rows tr").count();
+const projChips = await board.locator("#rest .chip").count();
+const projOver = await board.evaluate(() =>
+  document.documentElement.scrollWidth - document.documentElement.clientWidth);
+check("máy chiếu 1920×1080 hiện đủ 65 người", projRows + projChips === PLAYERS,
+  `${projRows} dòng + ${projChips} chip`);
+check("máy chiếu không tràn ngang", projOver <= 1, `tràn ${projOver}px`);
+await board.screenshot({ path: path.join(SHOTS, "28-lesson-projector.png") });
+await board.setViewportSize({ width: 1400, height: 900 });
+
 /* ---------------------------------------- 4. Reboot bằng nút thật */
 console.log("\n4. Giáo viên bấm Reboot trên bảng xếp hạng");
 await board.click("#wipe");
