@@ -50,7 +50,10 @@ const NAMES = Array.from({ length: PLAYERS }, (_, i) => `SV ${String(i + 1).padS
 
 async function playOnce(token) {
   const n = await api("next", { token });
-  if (!n.ok || !n.encounter) return { ok: false, code: n.code };
+  // Ván vừa kết thúc (người khác chạm mốc): server trả over, không kèm câu hỏi.
+  // Đó là tín hiệu dừng bình thường, không phải request lỗi.
+  if (n.over && !n.encounter) return { ok: true, over: true, score: n.player?.score };
+  if (!n.ok || !n.encounter) return { ok: false, code: n.code || "NO_ENCOUNTER" };
   const q = byStem.get(n.encounter.stem);
   if (!q) return { ok: false, code: "NO_QUESTION" };
   const a = await api("answer", { token, encounterId: n.encounter.id, choice: q.correct });

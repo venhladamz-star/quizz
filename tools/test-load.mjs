@@ -38,6 +38,8 @@ async function api(action, payload = {}) {
 /** Gọi next + answer cho một người; trả về điểm sau khi trả lời. */
 async function playOnce(token) {
   const n = await api("next", { token });
+  // Ván vừa kết thúc: over không kèm câu hỏi là tín hiệu dừng, không phải lỗi.
+  if (n.over && !n.encounter) return { ok: true, over: true, score: n.player && n.player.score };
   if (!n.ok || !n.encounter) return { ok: false, reason: n.code || n.error };
   const q = byStem.get(n.encounter.stem);
   if (!q) return { ok: false, reason: "khong thay cau" };
@@ -113,7 +115,7 @@ async function main() {
   check("hạng là 1,2,3 không trùng", JSON.stringify(places) === JSON.stringify([1, 2, 3]), JSON.stringify(places));
 
   const after = await playOnce(rt[0]);
-  check("sau khi kết thúc, trả lời bị chặn", after.ok === false);
+  check("sau khi kết thúc, trả lời bị chặn", after.over === true || after.ok === false, JSON.stringify(after));
 
   /* ------------------------------------- C. bấm Kết thúc 2 lần cùng lúc */
   console.log("\nC. Bấm Kết thúc 2 lần cùng lúc");
