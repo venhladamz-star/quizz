@@ -19,6 +19,6 @@ services:
         # Không nằm trong repo, không phải 0001. Xem giá trị ở Environment.
         generateValue: true
       - key: TARGET
-        value: "30"
+        value: "40"
       - key: LIMIT_MS
         value: "15000"

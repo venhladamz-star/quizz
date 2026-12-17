@@ -104,9 +104,10 @@ while (rounds < MAX_ROUNDS) {
 const boardState = await api("board");
 console.log(`   ${rounds} vòng · ${Date.now() - t1}ms · lỗi request: ${requestErrors}`);
 check("không có request nào lỗi", requestErrors === 0, String(requestErrors));
-check("ván kết thúc khi có người chạm 30", boardState.game.status === "over",
+const target = boardState.game.target;
+check(`ván kết thúc khi có người chạm ${target}`, boardState.game.status === "over",
   `status ${boardState.game.status}, điểm cao nhất ${boardState.players[0]?.score}`);
-check("người dẫn đầu >= 30 điểm", (boardState.players[0]?.score ?? 0) >= 30,
+check(`người dẫn đầu >= ${target} điểm`, (boardState.players[0]?.score ?? 0) >= target,
   String(boardState.players[0]?.score));
 
 const places = boardState.players.map((p) => p.place);

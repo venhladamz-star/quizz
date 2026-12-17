@@ -36,7 +36,7 @@ const HOST_CODE = HOST_CODE_GENERATED
   : RAW_HOST_CODE;
 const HOST_HASH = crypto.createHash("sha256").update(HOST_CODE).digest("hex");
 
-const TARGET = Number(process.env.TARGET || 30);
+const TARGET = Number(process.env.TARGET || 40);
 const LIMIT_MS = Number(process.env.LIMIT_MS || 15000);
 const LEVEL_NAMES = { 1: "Nhớt", 2: "Quỷ lửa", 3: "Trùm" };
 
@@ -224,8 +224,8 @@ function resolveEncounter(enc, choice) {
     p.score += enc.points;
     if (enc.level === 1) p.streak1 += 1;
   } else {
-    enc.points = -1;
-    p.score = Math.max(0, p.score - 1);   // sàn 0
+    enc.points = -enc.level;                       // sai thì trừ đúng bằng điểm của quái
+    p.score = Math.max(0, p.score - enc.level);    // sàn 0
     p.streak1 = 0;
   }
   p.scoreAt = now();

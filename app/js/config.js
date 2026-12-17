@@ -4,5 +4,5 @@ window.APP_CONFIG = {
   // apiBase: "https://<project>.supabase.co/functions/v1/api"
   apiBase: "/api",
   limitMs: 15000,
-  target: 30,
+  target: 40,
 };

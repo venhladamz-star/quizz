@@ -1,7 +1,7 @@
 # Đấu trường trắc nghiệm — Chương 8
 
 Game web 2D: mỗi sinh viên tự đua, trả lời trắc nghiệm để hạ quái.
-Ai chạm **30 điểm** trước thì cả lớp dừng, chốt Top 3.
+Ai chạm **40 điểm** trước thì cả lớp dừng, chốt Top 3.
 
 Toàn bộ chạy trên máy của bạn. Không CDN, không tài khoản, không dịch vụ trả phí.
 
@@ -74,7 +74,7 @@ Cần test nhanh từ xa mà chưa deploy: `node tools/online.mjs` (tạo link t
 2. Mở `/host`, nhập mã, đọc to link cho cả lớp.
 3. Sinh viên nhập tên → chờ trong phòng.
 4. Khi đủ người, bấm **▶ Bắt đầu**.
-5. Hết giờ (có người chạm 30) → bảng xếp hạng tự hiện Top 3.
+5. Hết giờ (có người chạm 40) → bảng xếp hạng tự hiện Top 3.
 6. Tiết sau: bấm **↺ Reboot** ngay trên trang bảng xếp hạng (nhập mã) rồi lặp lại.
 
 ---
@@ -162,10 +162,10 @@ còn lại      -> QUÁI 1   (+1 điểm)
 
 - Vào trận Quái 2: `streak1 = 0`, `count2 += 1`.
 - Xong trận Trùm (thắng hay thua): `count2 = 0`.
-- Sai **hoặc** quá 15 giây: `score = max(0, score − 1)`, `streak1 = 0`.
+- Sai **hoặc** quá 15 giây: `score = max(0, score − bậc quái)` (Quái 1: −1, Quái 2: −2, Trùm: −3), `streak1 = 0`.
 
 **Một chu kỳ** (thắng liên tục): 3×Q1 → Q2 → 3×Q1 → Q2 → 3×Q1 → Q2 → Trùm = **13 trận, 18 điểm**.
-Chạm 30 ở trận thứ **24**.
+Chạm 40 ở trận thứ **30**.
 
 **Xếp hạng khi kết thúc:** điểm giảm dần, bằng điểm thì ai đạt mốc đó **sớm hơn** đứng trên.
 
@@ -199,7 +199,7 @@ python -X utf8 -B tools/build-questions.py     # đổi SEED để ra bộ khác
 | Tấn công | Chặn bởi |
 |---|---|
 | Sửa `score` trong localStorage | Điểm chỉ nằm ở server, không lưu ở máy |
-| Gửi `score: 30` lên API | API chỉ đọc `choice` 1–4 |
+| Gửi `score: 40` lên API | API chỉ đọc `choice` 1–4 |
 | Xem đáp án trong Network | Response không chứa đáp án |
 | Sửa đồng hồ máy | Hạn chót tính bằng giờ server |
 | Trả lời 2 lần | `encounter` đóng sau lần đầu |
@@ -215,7 +215,7 @@ Biến môi trường (không cần, chỉ khi muốn đổi):
 |---|---|---|
 | `PORT` | `8080` | cổng |
 | `HOST_CODE` | **không có mặc định** | mã vào `/host` |
-| `TARGET` | `30` | điểm kết thúc |
+| `TARGET` | `40` | điểm kết thúc |
 | `LIMIT_MS` | `15000` | thời gian mỗi câu |
 
 **`HOST_CODE` fail-closed:** nếu không đặt, server **sinh mã ngẫu nhiên 12 ký tự** cho
@@ -261,7 +261,7 @@ node tools/test-resume.mjs    # F5 giữ điểm, 2 tab, hết giờ tự nộp
 node tools/test-links.mjs     # không có request 404 / lỗi JS, font nạp đúng
 node tools/test-security.mjs  # XSS qua tên, đường dẫn nội bộ, API rác, mã 0001 bị chặn
 node tools/test-4g.mjs        # Pixel 7 + mạng 4G bị bóp: đo dung lượng và độ trễ
-node tools/test-load.mjs      # 40 người vào cùng lúc, tranh chấp mốc 30 điểm
+node tools/test-load.mjs      # 40 người vào cùng lúc, tranh chấp mốc 40 điểm
 node tools/test-device.mjs    # màn hình chọn thiết bị, 2 bố cục
 node tools/test-viewports.mjs # 10 khổ màn hình + toàn vẹn chữ tiếng Việt
 node tools/test-failclosed.mjs# không đặt HOST_CODE -> sinh mã ngẫu nhiên, 0001 bị chặn

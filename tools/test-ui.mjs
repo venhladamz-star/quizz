@@ -106,6 +106,9 @@ for (let i = 0; i < 4; i += 1) {
     await page.waitForSelector(".ans.right", { timeout: 5000 });
     const rightIdx = Number(await page.locator(".ans.right").getAttribute("data-index"));
     check("chọn xong tô xanh đáp án đúng", rightIdx === q.correct, `${rightIdx}/${q.correct}`);
+    const metaTxt = await page.locator("#qmeta").innerText();
+    const m = metaTxt.match(/\+(\d+) nếu đúng · −(\d+) nếu sai/);
+    check("câu hỏi ghi rõ +điểm nếu đúng, −điểm nếu sai", !!m && m[1] === m[2], metaTxt);
   }
   await page.waitForTimeout(i === 0 ? 700 : 1400);
   if (i === 0) await shot(page, "05-hit");

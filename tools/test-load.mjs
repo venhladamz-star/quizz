@@ -84,8 +84,8 @@ async function main() {
   const sortedOk = times.every((t, i) => i === 0 || times[i - 1] <= t);
   check("bảng xếp hạng sắp đúng: điểm giảm dần, cùng điểm thì ai đạt trước đứng trên", sortedOk);
 
-  /* ------------------------------------- B. 3 người cùng chạm 30 */
-  console.log("\nB. 3 người đua tới 30 điểm cùng nhịp");
+  /* ------------------------------------- B. 3 người cùng chạm mốc thắng */
+  console.log(`\nB. 3 người đua tới ${health.target} điểm cùng nhịp`);
   await api("host.reset", { key: KEY });
   const racers = await Promise.all(["Đua 1", "Đua 2", "Đua 3"].map((name) => api("join", { name })));
   const rt = racers.filter((r) => r.ok).map((r) => r.token);
@@ -93,7 +93,7 @@ async function main() {
 
   let rounds = 0;
   let overs = 0;
-  while (rounds < 40) {
+  while (rounds < health.target * 2) {
     rounds += 1;
     const rs = await Promise.all(rt.map(playOnce));
     overs += rs.filter((r) => r.over).length;
@@ -101,13 +101,13 @@ async function main() {
   }
 
   const b2 = await api("board");
-  check("ván kết thúc sau khi có người chạm 30", b2.game.status === "over", b2.game.status);
-  // Mọi máy đều phải nhận tín hiệu dừng, nhưng CHỈ MỘT người được cộng điểm vượt 30.
+  check(`ván kết thúc sau khi có người chạm ${health.target}`, b2.game.status === "over", b2.game.status);
+  // Mọi máy đều phải nhận tín hiệu dừng, nhưng CHỈ MỘT người được cộng điểm vượt mốc.
   check("mọi người đều nhận tín hiệu kết thúc", overs >= 1, String(overs));
-  const crossed = b2.players.filter((p) => p.score >= 30);
-  check("chỉ đúng 1 người vượt 30 (khoá ngay sau người đầu tiên)",
+  const crossed = b2.players.filter((p) => p.score >= health.target);
+  check(`chỉ đúng 1 người vượt ${health.target} (khoá ngay sau người đầu tiên)`,
     crossed.length === 1, JSON.stringify(b2.players.map((p) => p.score)));
-  check("người dẫn đầu đạt >= 30 điểm", b2.players[0].score >= 30, String(b2.players[0].score));
+  check(`người dẫn đầu đạt >= ${health.target} điểm`, b2.players[0].score >= health.target, String(b2.players[0].score));
 
   const places = b2.players.map((p) => p.place);
   check("hạng là 1,2,3 không trùng", JSON.stringify(places) === JSON.stringify([1, 2, 3]), JSON.stringify(places));

@@ -82,7 +82,7 @@ async function main() {
   const c2s = [];
   const s1s = [];
 
-  for (let i = 0; i < 30; i += 1) {
+  for (let i = 0; i < health.target * 2; i += 1) {
     const r = await api("next", { token });
     if (!r.ok || !r.encounter) { ok(`lượt ${i + 1}: có câu hỏi`, false, JSON.stringify(r)); break; }
     const enc = r.encounter;
@@ -110,7 +110,7 @@ async function main() {
   ok("count2 = 3 ngay trước Trùm", c2s[12] === 3, `nhận ${c2s[12]}`);
   ok("sau Trùm quay lại Quái 1", seq[13] === 1, `nhận ${seq[13]}`);
   ok("sau Trùm count2 = 0", c2s[13] === 0, `nhận ${c2s[13]}`);
-  ok("chạm 30 điểm thì dừng", scores[scores.length - 1] >= 30, `nhận ${scores[scores.length - 1]}`);
+  ok(`chạm ${health.target} điểm thì dừng`, scores[scores.length - 1] >= health.target, `nhận ${scores[scores.length - 1]}`);
 
   const board = await api("board");
   ok("ván đã kết thúc", board.game.status === "over", board.game.status);
@@ -130,7 +130,7 @@ async function main() {
   const wrong1 = (q1.correct + 1) % 4;
   let ans = await api("answer", { token: p2.token, encounterId: r.encounter.id, choice: wrong1 });
   ok("sai khi đang 0 điểm -> vẫn 0", ans.player.score === 0, `nhận ${ans.player.score}`);
-  ok("sai trả points = -1", ans.result.points === -1);
+  ok("sai trả points = -bậc quái", ans.result.points === -r.encounter.level, String(ans.result.points));
 
   r = await api("next", { token: p2.token });
   const q2 = byStem.get(r.encounter.stem);
@@ -145,6 +145,18 @@ async function main() {
   const again = await api("answer", { token: p2.token, encounterId: r.encounter.id, choice: q3.correct });
   ok("trả lời 2 lần cùng câu bị chặn", again.code === "ALREADY_ANSWERED", again.code);
 
+  // Chuỗi 3 thắng liên tiếp -> trận kế là Quái 2: sai phải trừ đúng 2 (bằng điểm của quái), không phải 1.
+  r = await api("next", { token: p2.token });
+  const q4 = byStem.get(r.encounter.stem);
+  ans = await api("answer", { token: p2.token, encounterId: r.encounter.id, choice: q4.correct });
+  r = await api("next", { token: p2.token });
+  ok("sau 3 thắng liên tiếp gặp Quái 2", r.encounter.level === 2, `level ${r.encounter.level}`);
+  const q5 = byStem.get(r.encounter.stem);
+  const beforeQ5 = r.player.score;
+  ans = await api("answer", { token: p2.token, encounterId: r.encounter.id, choice: (q5.correct + 1) % 4 });
+  ok("sai ở Quái 2 -> trừ 2", ans.player.score === Math.max(0, beforeQ5 - 2), `${beforeQ5} -> ${ans.player.score}`);
+  ok("Quái 2 sai trả points = -2", ans.result.points === -2, String(ans.result.points));
+
   /* ---------------------------------------------------- D. hết giờ */
   console.log("\nD. Hết giờ");
   await api("host.reset", { key: KEY });
@@ -155,7 +167,7 @@ async function main() {
   await sleep(LIMIT + 2000);
   const after = await api("answer", { token: p3.token, encounterId: r.encounter.id, choice: 0 });
   ok("trả lời sau hạn bị tính là thua", after.result && after.result.correct === false, JSON.stringify(after.result));
-  ok("hết giờ thì bị trừ 1", after.player.score === Math.max(0, before - 1), `${before} -> ${after.player.score}`);
+  ok(`hết giờ thì bị trừ ${r.encounter.level}`, after.player.score === Math.max(0, before - r.encounter.level), `${before} -> ${after.player.score}`);
 
   /* ------------------------------------ E. trả lại trận đang mở */
   console.log("\nE. Không tạo trận trùng");

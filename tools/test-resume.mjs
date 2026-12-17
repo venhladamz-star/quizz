@@ -124,7 +124,7 @@ await pc.waitForTimeout(Number(fastHealth.limitMs) + 2600);
 const second = (await pc.locator("#qstem").innerText()).trim();
 check("hết giờ tự chuyển sang câu khác", first !== second, "vẫn ở câu cũ");
 const score = Number(await pc.locator("#score").innerText());
-check("hết giờ bị trừ 1 (sàn 0)", score === 0, String(score));
+check("hết giờ bị trừ điểm (sàn 0)", score === 0, String(score));
 check("không lỗi JS", errC.length === 0, errC.join(" | "));
 await ctxC.close();
 

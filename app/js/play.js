@@ -264,7 +264,7 @@
     }
     el.pips.classList.toggle("boss", p.count2 >= 3);
     if (el.prog) {
-      const target = (game && game.target) || 30;
+      const target = (game && game.target) || 40;
       el.prog.style.width = `${Math.min(100, (p.score / target) * 100)}%`;
     }
     if (game && game.status === "over") el.tag.textContent = "KẾT THÚC";
@@ -346,7 +346,7 @@
     Arena.reset();
     Arena.setMonster(enc.level);
     el.qstem.textContent = enc.stem;
-    el.qmeta.textContent = `${["", "Quái 1", "Quái 2", "Câu trùm"][enc.level] || "Câu"} · +${enc.level} điểm nếu đúng`;
+    el.qmeta.textContent = `${["", "Quái 1", "Quái 2", "Câu trùm"][enc.level] || "Câu"} · +${enc.level} nếu đúng · −${enc.level} nếu sai`;
 
     el.answers.innerHTML = "";
     enc.opts.forEach((text, i) => {
@@ -438,7 +438,7 @@
     } else {
       Arena.hurt();
       SFX.lose();
-      pop("−1", "loss", 150, 150);
+      pop(`−${res.level || 1}`, "loss", 150, 150);
     }
 
     // Giữ đáp án đúng trên màn hình 1,5 s để học sinh kịp đọc; máy chủ cũ

@@ -163,6 +163,6 @@
   }
 
   function cfg_target() {
-    return (window.APP_CONFIG && window.APP_CONFIG.target) || 30;
+    return (window.APP_CONFIG && window.APP_CONFIG.target) || 40;
   }
 })();
