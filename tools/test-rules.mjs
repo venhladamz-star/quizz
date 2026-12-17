@@ -168,6 +168,11 @@ async function main() {
   const raw = JSON.stringify(r1);
   ok("payload không có trường đáp án", !/"correct"\s*:\s*\d/.test(raw), raw.slice(0, 120));
 
+  const qf = byStem.get(r1.encounter.stem);
+  const ansF = await api("answer", { token: p3.token, encounterId: r1.encounter.id, choice: (qf.correct + 1) % 4 });
+  ok("trả lời xong server mới trả đáp án đúng", ansF.result && ansF.result.correctIndex === qf.correct,
+    JSON.stringify(ansF.result));
+
   /* ------------------------------- G. bằng điểm thì ai tới trước thắng */
   console.log("\nG. Xếp hạng khi bằng điểm");
   await api("host.reset", { key: KEY });

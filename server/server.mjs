@@ -235,7 +235,7 @@ function resolveEncounter(enc, choice) {
 
   if (p.score >= S.game.target && S.game.status === "running") endGame();
 
-  return { correct, expired, points: enc.points };   // không trả đáp án đúng
+  return { correct, expired, points: enc.points, correctIndex: q.correct };   // chỉ lộ đáp án sau khi đã chấm
 }
 
 function endGame() {

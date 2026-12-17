@@ -373,6 +373,16 @@
     });
   }
 
+  /** Tô xanh đáp án đúng sau khi chấm; đáp án đã chọn mà sai thì tô đỏ. */
+  function revealCorrect(res) {
+    if (!Number.isInteger(res.correctIndex)) return;
+    [...el.answers.children].forEach((b) => {
+      const i = Number(b.dataset.index);
+      if (i === res.correctIndex) b.classList.add("right");
+      else if (b.classList.contains("picked")) b.classList.add("wrong");
+    });
+  }
+
   async function choose(index) {
     if (answered || !current) return;
     answered = true;
@@ -419,6 +429,7 @@
     }
 
     const res = r.result;
+    revealCorrect(res);
     if (res.correct) {
       Arena.attack();
       setTimeout(() => Arena.kill(), 140);
@@ -430,7 +441,9 @@
       pop("−1", "loss", 150, 150);
     }
 
-    const delay = res.correct ? 1250 : 1350;
+    // Giữ đáp án đúng trên màn hình 1,5 s để học sinh kịp đọc; máy chủ cũ
+    // (chưa gửi correctIndex) thì giữ nhịp cũ.
+    const delay = Number.isInteger(res.correctIndex) ? 1500 : (res.correct ? 1250 : 1350);
     setTimeout(() => {
       if (r.over) finish();
       else loadNext();

@@ -102,6 +102,11 @@ for (let i = 0; i < 4; i += 1) {
   } catch {
     out.errors.push(`câu ${i + 1}: bấm xong điểm không tăng (trước ${before})`);
   }
+  if (i === 0) {
+    await page.waitForSelector(".ans.right", { timeout: 5000 });
+    const rightIdx = Number(await page.locator(".ans.right").getAttribute("data-index"));
+    check("chọn xong tô xanh đáp án đúng", rightIdx === q.correct, `${rightIdx}/${q.correct}`);
+  }
   await page.waitForTimeout(i === 0 ? 700 : 1400);
   if (i === 0) await shot(page, "05-hit");
   await page.waitForTimeout(1200);
@@ -111,6 +116,20 @@ out.answered = seen;
 out.score = await page.locator("#score").innerText();
 check("4 câu đúng liên tiếp -> đúng 5 điểm", out.score === "5", `nhận ${out.score}`);
 await shot(page, "06-after");
+
+/* ---- 4c. Chọn sai: vẫn tô xanh đáp án đúng, giữ ~2 s ---- */
+await page.waitForSelector(".ans:not([disabled])", { timeout: 30000 });
+const stemW = (await page.locator("#qstem").innerText()).trim();
+const qw = byStem.get(stemW);
+const wrongIdx = (qw.correct + 2) % 4;
+await page.locator(".ans").nth(wrongIdx).click();
+await page.waitForSelector(".ans.right", { timeout: 5000 });
+const rightIdxW = Number(await page.locator(".ans.right").getAttribute("data-index"));
+const wrongIdxShown = Number(await page.locator(".ans.wrong").getAttribute("data-index"));
+check("chọn sai: tô xanh đáp án đúng", rightIdxW === qw.correct, `${rightIdxW}/${qw.correct}`);
+check("chọn sai: đáp án đã chọn bị tô đỏ", wrongIdxShown === wrongIdx, `${wrongIdxShown}/${wrongIdx}`);
+await page.waitForTimeout(900);
+check("đáp án đúng còn hiện sau 0,9 s (1,5 s mới sang câu)", await page.locator(".ans.right").isVisible());
 
 /* ---- 4b. Thêm vài người chơi để bảng xếp hạng có hạng 2, 3 ---- */
 async function bot(name, target) {
