@@ -50,10 +50,10 @@ const Q_BY_ID = new Map(QUESTIONS.map((q) => [q.id, q]));
 const POOLS = { 1: [], 2: [], 3: [] };
 for (const q of QUESTIONS) POOLS[q.level].push(q.id);
 
-// Người chơi đặc biệt "HIỆPTB/hiệptb": 30 câu đầu cố định đúng C1..C30 theo thứ tự.
+// Người chơi đặc biệt "HIỆPTB/hiệptb": 40 câu đầu cố định đúng C1..C40 theo thứ tự.
 // Mọi người chơi khác bốc ngẫu nhiên như cũ.
 const FIXED_PLAYER = foldName(process.env.FIXED_NAME || "hieptb");
-const FIXED_COUNT = Math.max(0, Math.min(Number(process.env.FIXED_COUNT || 30), QUESTIONS.length));
+const FIXED_COUNT = Math.max(0, Math.min(Number(process.env.FIXED_COUNT || 40), QUESTIONS.length));
 const FIXED_IDS = [...QUESTIONS].sort((a, b) => a.id - b.id).slice(0, FIXED_COUNT).map((q) => q.id);
 const FIXED_SET = new Set(FIXED_IDS);
 
@@ -175,7 +175,7 @@ function joinPlayer(rawName) {
     scoreAt: now(),
     joinedAt: now(),
     place: null,
-    // Riêng người chơi HIỆPTB: 30 câu đầu cố định; sau đó bộ random đã loại 30 câu ấy.
+    // Riêng người chơi HIỆPTB: 40 câu đầu cố định; sau đó bộ random đã loại 40 câu ấy.
     fixedCount: foldName(key) === FIXED_PLAYER ? FIXED_IDS.length : 0,
     served: 0,      // số trận đã phát
     decks: makeDecks(foldName(key) === FIXED_PLAYER ? FIXED_SET : null),
@@ -212,7 +212,7 @@ function openEncounter(p, level, q) {
 }
 
 function createEncounter(p) {
-  // Riêng người chơi HIỆPTB: 30 câu đầu cố định C1..C30 theo thứ tự (đều là Quái 1).
+  // Riêng người chơi HIỆPTB: 40 câu đầu cố định C1..C40 theo thứ tự (đều là Quái 1).
   // Từ trận 31 mới chạy chu kỳ quái + bốc ngẫu nhiên như bình thường.
   if (p.served < p.fixedCount) {
     const q = Q_BY_ID.get(FIXED_IDS[p.served]);
