@@ -165,7 +165,7 @@ còn lại      -> QUÁI 1   (+1 điểm)
 - Sai **hoặc** quá 15 giây: `score = max(0, score − bậc quái)` (Quái 1: −1, Quái 2: −2, Trùm: −3), `streak1 = 0`.
 
 **Một chu kỳ** (thắng liên tục): 3×Q1 → Q2 → 3×Q1 → Q2 → 3×Q1 → Q2 → Trùm = **13 trận, 18 điểm**.
-Chạm 40 ở trận thứ **30**.
+Người chơi thường: chạm 40 ở trận thứ **30**. Riêng **HIỆPTB** (30 câu đầu cố định, xem §4): chạm 40 ở trận thứ **38**.
 
 **Xếp hạng khi kết thúc:** điểm giảm dần, bằng điểm thì ai đạt mốc đó **sớm hơn** đứng trên.
 
@@ -183,6 +183,10 @@ Ngân hàng: **199 câu** bóc từ `source/200-cau-chuong8-v3.docx` (200 câu g
 
 - Đã **loại câu 187** (đáp án sai vật lý — xem `tools/build-questions.py`, hằng `SKIP`).
 - Đáp án **đã xáo** lúc build (đề gốc: 160/200 câu đáp án là A).
+- **Riêng người chơi tên `HIỆPTB` / `hiệptb`** (không phân biệt hoa/thường, có dấu hay không dấu):
+  **30 câu đầu cố định** đúng C1..C30 theo thứ tự (đều là Quái 1, +1/−1 điểm). Từ câu 31 trở đi
+  mới bốc ngẫu nhiên từ phần còn lại (không lặp lại 30 câu cố định).
+  **Mọi người chơi khác bốc ngẫu nhiên như cũ.** Đổi tên: `FIXED_NAME`; đổi số câu: `FIXED_COUNT` (0 = tắt).
 - Mỗi người có bộ bài riêng, **không lặp câu** cho tới khi hết bộ của cấp đó.
 - **Đáp án đúng không bao giờ gửi xuống trình duyệt** — server chấm.
 
@@ -216,6 +220,8 @@ Biến môi trường (không cần, chỉ khi muốn đổi):
 | `PORT` | `8080` | cổng |
 | `HOST_CODE` | **không có mặc định** | mã vào `/host` |
 | `TARGET` | `40` | điểm kết thúc |
+| `FIXED_NAME` | `hieptb` | người chơi này được cố định câu đầu (so không dấu, không phân biệt hoa/thường) |
+| `FIXED_COUNT` | `30` | số câu đầu cố định cho người chơi đó (0 = tắt) |
 | `LIMIT_MS` | `15000` | thời gian mỗi câu |
 
 **`HOST_CODE` fail-closed:** nếu không đặt, server **sinh mã ngẫu nhiên 12 ký tự** cho

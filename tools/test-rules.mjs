@@ -99,8 +99,12 @@ async function main() {
     if (ans.over) break;
   }
 
-  ok("13 trận đầu đúng chuỗi quái", JSON.stringify(seq.slice(0, 13)) === JSON.stringify([1, 1, 1, 2, 1, 1, 1, 2, 1, 1, 1, 2, 3]),
+  ok("13 trận đầu đúng chuỗi quái (người chơi thường random như cũ)",
+    JSON.stringify(seq.slice(0, 13)) === JSON.stringify([1, 1, 1, 2, 1, 1, 1, 2, 1, 1, 1, 2, 3]),
     `nhận ${JSON.stringify(seq.slice(0, 13))}`);
+  ok("người chơi thường KHÔNG bị cố định câu đầu",
+    JSON.stringify(seq.slice(0, 4)) !== JSON.stringify([1, 1, 1, 1]),
+    `nhận ${JSON.stringify(seq.slice(0, 4))}`);
 
   ok("điểm sau 13 trận = 18", scores[12] === 18, `nhận ${scores[12]}`);
   ok("điểm sau 3 trận = 3", scores[2] === 3, `nhận ${scores[2]}`);
@@ -233,6 +237,57 @@ async function main() {
   }
   ok(`26 trận, không câu Quái 1 nào lặp (${seenIds.size} câu khác nhau)`, dupes === 0, `lặp ${dupes} lần`);
   ok("số câu Quái 1 khác nhau >= 15", seenIds.size >= 15, String(seenIds.size));
+
+  /* ------------------------------- I. người chơi HIỆPTB cố định 30 câu */
+  console.log("\nI. HIỆPTB: 30 câu đầu cố định");
+  await api("host.reset", { key: KEY });
+  const hpU = await api("join", { name: "HIỆPTB" });
+  const hpNo = await api("join", { name: "hieptb" });
+  await api("host.start", { key: KEY });
+  ok("HIỆPTB (chữ hoa) vào được", hpU.ok === true, JSON.stringify(hpU).slice(0, 80));
+  ok("hieptb (không dấu) vào được", hpNo.ok === true, JSON.stringify(hpNo).slice(0, 80));
+
+  const expected30 = [...questions].sort((a, b) => a.id - b.id).slice(0, 30).map((q) => q.id);
+
+  const noIds = [];
+  for (let i = 0; i < 3; i += 1) {
+    const r = await api("next", { token: hpNo.token });
+    const q = byStem.get(r.encounter.stem);
+    noIds.push(q.id);
+    await api("answer", { token: hpNo.token, encounterId: r.encounter.id, choice: q.correct });
+  }
+  ok("hieptb (không dấu) cũng nhận câu cố định C1..C3",
+    JSON.stringify(noIds) === JSON.stringify(expected30.slice(0, 3)), JSON.stringify(noIds));
+
+  const hpIds = [];
+  const hpLevels = [];
+  const hpScores = [];
+  for (let i = 0; i < 80; i += 1) {
+    const r = await api("next", { token: hpU.token });
+    if (!r.ok || !r.encounter) break;
+    const q = byStem.get(r.encounter.stem);
+    hpIds.push(q.id);
+    hpLevels.push(r.encounter.level);
+    const a = await api("answer", { token: hpU.token, encounterId: r.encounter.id, choice: q.correct });
+    hpScores.push(a.player.score);
+    if (a.over) break;
+  }
+
+  ok("HIỆPTB: 30 câu đầu đúng thứ tự C1..C30",
+    JSON.stringify(hpIds.slice(0, 30)) === JSON.stringify(expected30),
+    `nhận ${JSON.stringify(hpIds.slice(0, 5))}...`);
+  ok("HIỆPTB: 30 câu đầu đều là Quái 1",
+    hpLevels.slice(0, 30).every((l) => l === 1), JSON.stringify([...new Set(hpLevels.slice(0, 30))]));
+  ok("HIỆPTB: đúng hết 30 câu cố định -> 30 điểm", hpScores[29] === 30, `nhận ${hpScores[29]}`);
+
+  const fixed30 = new Set(expected30);
+  ok("HIỆPTB: từ câu 31 bốc ngẫu nhiên, không lặp 30 câu cố định",
+    hpIds.slice(30).every((id) => !fixed30.has(id)), JSON.stringify(hpIds.slice(30)));
+  ok("HIỆPTB: từ trận 31 chuỗi quái theo luật (streak 30 -> Quái 2)",
+    JSON.stringify(hpLevels.slice(30, 38)) === JSON.stringify([2, 1, 1, 1, 2, 1, 1, 1]),
+    JSON.stringify(hpLevels.slice(30, 38)));
+  ok("HIỆPTB: chạm 40 ở trận 38",
+    hpScores.length === 38 && hpScores[37] === 40, `${hpScores.length} trận, ${hpScores[37]} điểm`);
 
   await api("host.reset", { key: KEY });
 

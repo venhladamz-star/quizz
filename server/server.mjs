@@ -46,8 +46,16 @@ const LEVEL_NAMES = { 1: "Nhớt", 2: "Quỷ lửa", 3: "Trùm" };
 const QUESTION_FILE = path.join(ROOT, "data", "questions.json");
 const QUESTIONS = JSON.parse(fs.readFileSync(QUESTION_FILE, "utf8"));
 const Q_BY_ID = new Map(QUESTIONS.map((q) => [q.id, q]));
+
 const POOLS = { 1: [], 2: [], 3: [] };
 for (const q of QUESTIONS) POOLS[q.level].push(q.id);
+
+// Người chơi đặc biệt "HIỆPTB/hiệptb": 30 câu đầu cố định đúng C1..C30 theo thứ tự.
+// Mọi người chơi khác bốc ngẫu nhiên như cũ.
+const FIXED_PLAYER = foldName(process.env.FIXED_NAME || "hieptb");
+const FIXED_COUNT = Math.max(0, Math.min(Number(process.env.FIXED_COUNT || 30), QUESTIONS.length));
+const FIXED_IDS = [...QUESTIONS].sort((a, b) => a.id - b.id).slice(0, FIXED_COUNT).map((q) => q.id);
+const FIXED_SET = new Set(FIXED_IDS);
 
 if (QUESTIONS.length < 60) {
   console.warn(`[cảnh báo] ngân hàng chỉ có ${QUESTIONS.length} câu — nên có ít nhất 60`);
@@ -82,9 +90,23 @@ function nameKeyOf(name) {
   return String(name || "").normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
 }
 
-function makeDecks() {
+/** Bỏ dấu tiếng Việt để so tên: "HIỆPTB", "hiệptb", "hieptb" đều khớp nhau. */
+function foldName(name) {
+  return String(name || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .toLowerCase();
+}
+
+/** Bộ bài ngẫu nhiên của một người. Truyền exclude để loại các câu đã dùng ở phần cố định. */
+function makeDecks(exclude = null) {
   const decks = {};
-  for (const level of [1, 2, 3]) decks[level] = { ids: shuffle(POOLS[level]), pos: 0 };
+  for (const level of [1, 2, 3]) {
+    const pool = exclude ? POOLS[level].filter((id) => !exclude.has(id)) : POOLS[level];
+    decks[level] = { ids: shuffle(pool), pos: 0 };
+  }
   return decks;
 }
 
@@ -153,7 +175,10 @@ function joinPlayer(rawName) {
     scoreAt: now(),
     joinedAt: now(),
     place: null,
-    decks: makeDecks(),
+    // Riêng người chơi HIỆPTB: 30 câu đầu cố định; sau đó bộ random đã loại 30 câu ấy.
+    fixedCount: foldName(key) === FIXED_PLAYER ? FIXED_IDS.length : 0,
+    served: 0,      // số trận đã phát
+    decks: makeDecks(foldName(key) === FIXED_PLAYER ? FIXED_SET : null),
   };
   S.players.set(p.id, p);
   S.byToken.set(p.token, p.id);
@@ -168,14 +193,7 @@ function playerFromToken(token) {
 
 /* -------------------------------------------------------------------- trận đấu */
 
-function createEncounter(p) {
-  const level = nextEnemy(p);
-  // Quái 2 "đã gặp" được tính ngay khi xuất hiện, không phải khi thắng.
-  if (level === 2) {
-    p.streak1 = 0;
-    p.count2 += 1;
-  }
-  const q = drawQuestion(p, level);
+function openEncounter(p, level, q) {
   const enc = {
     id: uuid(),
     playerId: p.id,
@@ -191,6 +209,24 @@ function createEncounter(p) {
   S.encs.set(enc.id, enc);
   S.openByPlayer.set(p.id, enc.id);
   return enc;
+}
+
+function createEncounter(p) {
+  // Riêng người chơi HIỆPTB: 30 câu đầu cố định C1..C30 theo thứ tự (đều là Quái 1).
+  // Từ trận 31 mới chạy chu kỳ quái + bốc ngẫu nhiên như bình thường.
+  if (p.served < p.fixedCount) {
+    const q = Q_BY_ID.get(FIXED_IDS[p.served]);
+    p.served += 1;
+    return openEncounter(p, q.level, q);
+  }
+  p.served += 1;
+  const level = nextEnemy(p);
+  // Quái 2 "đã gặp" được tính ngay khi xuất hiện, không phải khi thắng.
+  if (level === 2) {
+    p.streak1 = 0;
+    p.count2 += 1;
+  }
+  return openEncounter(p, level, drawQuestion(p, level));
 }
 
 function encounterView(enc) {
@@ -508,6 +544,8 @@ const server = http.createServer(async (req, res) => {
         game: S.game.status,
         players: S.players.size,
         questions: QUESTIONS.length,
+        fixedCount: FIXED_IDS.length,
+        fixedPlayer: FIXED_PLAYER,
         limitMs: LIMIT_MS,
         target: TARGET,
         uptime: Math.round(process.uptime()),
@@ -575,7 +613,7 @@ function lanAddresses() {
 }
 
 server.listen(PORT, "0.0.0.0", () => {
-  console.log(`\n  Đấu trường trắc nghiệm — ${QUESTIONS.length} câu, mục tiêu ${TARGET} điểm, ${LIMIT_MS / 1000}s/câu`);
+  console.log(`\n  Đấu trường trắc nghiệm — ${QUESTIONS.length} câu, mục tiêu ${TARGET} điểm, ${LIMIT_MS / 1000}s/câu, ${FIXED_IDS.length} câu đầu cố định cho "${FIXED_PLAYER}"`);
   console.log(`  Máy này:      http://localhost:${PORT}`);
   for (const ip of lanAddresses()) console.log(`  Điện thoại:   http://${ip}:${PORT}`);
   console.log(`  Bảng xếp hạng: http://localhost:${PORT}/board`);
