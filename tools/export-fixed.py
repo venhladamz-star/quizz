@@ -1,6 +1,7 @@
-"""Xuất 40 câu đầu cố định của người chơi HIỆPTB kèm đáp án -> 40-cau-co-dinh-hieptb.docx
+"""Xuất 40 câu đầu cố định (dùng chung cho HIỆPTB, vuduchuy, hoang2f) kèm đáp án
+-> 40-cau-co-dinh-hieptb.docx
 
-Nguồn: data/questions.json (lấy 40 câu id nhỏ nhất — đúng 40 câu server phát cho HIỆPTB).
+Nguồn: data/questions.json (lấy 40 câu id nhỏ nhất — đúng 40 câu server phát cho 3 người chơi cố định).
 Thứ tự phương án A–D giữ y như trên game.
 
 Chạy: python -X utf8 -B tools/export-fixed.py
@@ -132,7 +133,7 @@ def build():
         rpr.append(rfonts)
     rfonts.set(qn("w:eastAsia"), "Arial")
 
-    doc.core_properties.title = "40 câu đầu cố định — HIỆPTB"
+    doc.core_properties.title = "40 câu đầu cố định — HIỆPTB, vuduchuy, hoang2f"
     doc.core_properties.language = "vi-VN"
     doc.core_properties.author = "Đấu trường trắc nghiệm"
 
@@ -140,8 +141,8 @@ def build():
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_after = Pt(2)
-    r = p.add_run("40 CÂU ĐẦU CỐ ĐỊNH — NGƯỜI CHƠI HIỆPTB")
-    r.font.size = Pt(15)
+    r = p.add_run("40 CÂU ĐẦU CỐ ĐỊNH — HIỆPTB · VUDUCHUY · HOANG2F")
+    r.font.size = Pt(13.5)
     r.font.bold = True
     r.font.color.rgb = RGBColor.from_string("2B2138")
 
@@ -156,7 +157,8 @@ def build():
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_after = Pt(10)
     r = p.add_run(
-        "40 câu này đều là Quái 1 (+1 điểm nếu đúng, −1 điểm nếu sai). "
+        "Dùng chung cho 3 người chơi cố định: HIỆPTB, vuduchuy, hoang2f. "
+        "Cả 40 câu đều là Quái 1 (+1 điểm nếu đúng, −1 điểm nếu sai). "
         "Thứ tự phương án A–D giống hệt trên game."
     )
     r.font.size = Pt(9.5)
@@ -246,7 +248,9 @@ def build():
     # Chân trang
     footer_p = sec.footer.paragraphs[0]
     footer_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    fr = footer_p.add_run("Đấu trường trắc nghiệm — 40 câu đầu cố định của HIỆPTB")
+    fr = footer_p.add_run(
+        "Đấu trường trắc nghiệm — 40 câu đầu cố định của HIỆPTB, vuduchuy, hoang2f"
+    )
     fr.font.size = Pt(8)
     fr.font.color.rgb = RGBColor.from_string("888888")
 

@@ -50,9 +50,16 @@ const Q_BY_ID = new Map(QUESTIONS.map((q) => [q.id, q]));
 const POOLS = { 1: [], 2: [], 3: [] };
 for (const q of QUESTIONS) POOLS[q.level].push(q.id);
 
-// Người chơi đặc biệt "HIỆPTB/hiệptb": 40 câu đầu cố định đúng C1..C40 theo thứ tự.
+// 3 người chơi đặc biệt "HIỆPTB", "vuduchuy", "hoang2f" (không phân biệt hoa/thường,
+// có dấu hay không dấu): cùng chung 40 câu đầu cố định đúng C1..C40 theo thứ tự.
 // Mọi người chơi khác bốc ngẫu nhiên như cũ.
-const FIXED_PLAYER = foldName(process.env.FIXED_NAME || "hieptb");
+const FIXED_NAMES_DEFAULT = "hieptb,vuduchuy,hoang2f";
+const FIXED_PLAYERS = new Set(
+  String(process.env.FIXED_NAME || FIXED_NAMES_DEFAULT)
+    .split(",")
+    .map((s) => foldName(s))
+    .filter(Boolean),
+);
 const FIXED_COUNT = Math.max(0, Math.min(Number(process.env.FIXED_COUNT || 40), QUESTIONS.length));
 const FIXED_IDS = [...QUESTIONS].sort((a, b) => a.id - b.id).slice(0, FIXED_COUNT).map((q) => q.id);
 const FIXED_SET = new Set(FIXED_IDS);
@@ -164,6 +171,9 @@ function joinPlayer(rawName) {
     return { error: "Ván đã kết thúc. Chờ giáo viên mở ván mới.", code: "GAME_OVER" };
   }
 
+  // Riêng 3 người chơi cố định (HIỆPTB, vuduchuy, hoang2f): 40 câu đầu cố định;
+  // sau đó bộ random đã loại 40 câu ấy. Người khác random như cũ.
+  const isFixedPlayer = FIXED_PLAYERS.has(foldName(key));
   const p = {
     id: uuid(),
     token: uuid(),
@@ -175,10 +185,9 @@ function joinPlayer(rawName) {
     scoreAt: now(),
     joinedAt: now(),
     place: null,
-    // Riêng người chơi HIỆPTB: 40 câu đầu cố định; sau đó bộ random đã loại 40 câu ấy.
-    fixedCount: foldName(key) === FIXED_PLAYER ? FIXED_IDS.length : 0,
+    fixedCount: isFixedPlayer ? FIXED_IDS.length : 0,
     served: 0,      // số trận đã phát
-    decks: makeDecks(foldName(key) === FIXED_PLAYER ? FIXED_SET : null),
+    decks: makeDecks(isFixedPlayer ? FIXED_SET : null),
   };
   S.players.set(p.id, p);
   S.byToken.set(p.token, p.id);
@@ -212,7 +221,7 @@ function openEncounter(p, level, q) {
 }
 
 function createEncounter(p) {
-  // Riêng người chơi HIỆPTB: 40 câu đầu cố định C1..C40 theo thứ tự (đều là Quái 1).
+  // Riêng 3 người chơi cố định: 40 câu đầu cố định C1..C40 theo thứ tự (đều là Quái 1).
   // Từ trận 31 mới chạy chu kỳ quái + bốc ngẫu nhiên như bình thường.
   if (p.served < p.fixedCount) {
     const q = Q_BY_ID.get(FIXED_IDS[p.served]);
@@ -545,7 +554,7 @@ const server = http.createServer(async (req, res) => {
         players: S.players.size,
         questions: QUESTIONS.length,
         fixedCount: FIXED_IDS.length,
-        fixedPlayer: FIXED_PLAYER,
+        fixedPlayers: [...FIXED_PLAYERS],
         limitMs: LIMIT_MS,
         target: TARGET,
         uptime: Math.round(process.uptime()),
@@ -613,7 +622,7 @@ function lanAddresses() {
 }
 
 server.listen(PORT, "0.0.0.0", () => {
-  console.log(`\n  Đấu trường trắc nghiệm — ${QUESTIONS.length} câu, mục tiêu ${TARGET} điểm, ${LIMIT_MS / 1000}s/câu, ${FIXED_IDS.length} câu đầu cố định cho "${FIXED_PLAYER}"`);
+  console.log(`\n  Đấu trường trắc nghiệm — ${QUESTIONS.length} câu, mục tiêu ${TARGET} điểm, ${LIMIT_MS / 1000}s/câu, ${FIXED_IDS.length} câu đầu cố định cho ${[...FIXED_PLAYERS].join(", ")}`);
   console.log(`  Máy này:      http://localhost:${PORT}`);
   for (const ip of lanAddresses()) console.log(`  Điện thoại:   http://${ip}:${PORT}`);
   console.log(`  Bảng xếp hạng: http://localhost:${PORT}/board`);
